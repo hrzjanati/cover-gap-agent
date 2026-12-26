@@ -10,8 +10,10 @@ One HTML page made of small components, in four languages and two themes.
 - Languages: English, Spanish, French and German as written in Austria (`de-AT`). The page starts in
   the browser's language, or in English. The choice is remembered.
 - Themes: light and dark. The page follows the system until the user chooses.
-- If an analysis finishes while another case is open, that case stays open and a message offers the
-  result.
+- If an analysis finishes while another case is open, or after a reload, the screen stays as it is and
+  a message offers the result.
+- A note that could not be saved stays in its field. The page tries again when the case is opened,
+  signed off or reported, and does not sign off without it.
 - Errors arrive with a code, and the page shows the text for that code.
 
 The [UI guide](../ui-guide.md) has the rules for colour, type, spacing, buttons and upload.

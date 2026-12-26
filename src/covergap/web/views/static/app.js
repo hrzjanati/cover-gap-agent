@@ -22,7 +22,7 @@ import {savedLanguage, saveLanguage} from './helpers/settings.js';
 
 const POLL_MS = 1000;
 const STARTING = {percent: 0, elapsed: 0, total: 0};
-const state = {currentCase: null, area: 'all', cell: null, opened: new Set(), cards: new Map(), source: null, analysing: false};
+const state = {currentCase: null, area: 'all', cell: null, opened: new Set(), cards: new Map(), source: null, analysing: false, ready: null};
 const drafts = new Map();  // notes that are not saved yet, by case and finding
 const failed = new Set();  // drafts whose saving failed: their error stays on the page
 let watching = false;
@@ -65,8 +65,12 @@ function drawHeader() {
     currentCase,
     onHome: () => inOrder(openStart),
     onLanguage: code => inOrder(() => changeLanguage(code)),
-    onReport: () => inOrder(() => api.openReport(currentCase.id)),
+    onReport: () => inOrder(async () => {
+      await saveDrafts(currentCase.id);
+      if (state.currentCase.approved_at) await api.openReport(currentCase.id);
+    }),
     onApprove: () => inOrder(async () => {
+      await saveDrafts(currentCase.id);
       state.currentCase = await api.approve(currentCase.id);
       drawHeader();
       byId('report').focus();
@@ -78,7 +82,7 @@ function drawRisk() {
   const findings = allFindings();
   fill('summary', caseSummary(state.currentCase));
   fill('risk', riskOverview({risk: state.currentCase.risk, findings, selected: state.cell, onSelect: key => select('all', key)}));
-  fill('top', topFindings({findings, onOpen: () => select('all')}));
+  fill('top', topFindings({findings, onOpen: goToFinding}));
 }
 
 function shownFindings() {
@@ -115,34 +119,49 @@ function select(area, cell = null) {
   });
 }
 
+/** Shows a finding, also when a filter was hiding it. */
+async function goToFinding(id) {
+  await select('all');
+  byId(id).querySelector('summary').focus({preventScroll: true});
+  byId(id).scrollIntoView();
+}
+
+const review = (...change) => inOrder(() => save(...change));
+
+/** Saves the notes that are not saved yet, so that no signed report misses one. */
+async function saveDrafts(caseId) {
+  for (const [key, note] of [...drafts]) {
+    const [draftCase, findingId] = key.split('/');
+    if (draftCase === caseId) await save(caseId, findingId, {note});
+  }
+}
+
 /**
  * Saves a decision, a note or both. Without a decision, the finding keeps the one it has. The case may
  * no longer be the open one: leaving a note field to open another case still saves the note.
  */
-function review(caseId, findingId, {decision, note}) {
+async function save(caseId, findingId, {decision, note}) {
   const key = `${caseId}/${findingId}`;
   const isOpen = () => state.currentCase?.id === caseId;
   const find = ({analysis}) => analysis.findings.find(f => f.id === findingId);
-  return inOrder(async () => {
-    const before = isOpen() ? state.currentCase : await api.getCase(caseId);
-    let saved;
-    try {
-      saved = await api.decide(caseId, findingId, decision ?? find(before).decision, note);
-    } catch (error) {
-      failed.add(key);
-      throw error;
-    }
-    failed.delete(key);
-    if (drafts.get(key) === note) drafts.delete(key);
-    if (!failed.size) showMessage('');
-    if (!isOpen()) return;
-    state.currentCase = saved;
-    if (decision) {
-      state.cards.get(findingId)?.show(find(saved));
-      drawRisk();
-    }
-    if (decision || before.approved_at) drawHeader();
-  });
+  const before = isOpen() ? state.currentCase : await api.getCase(caseId);
+  let saved;
+  try {
+    saved = await api.decide(caseId, findingId, decision ?? find(before).decision, note);
+  } catch (error) {
+    failed.add(key);
+    throw error;
+  }
+  failed.delete(key);
+  if (drafts.get(key) === note) drafts.delete(key);
+  if (!failed.size) showMessage('');
+  if (!isOpen()) return;
+  state.currentCase = saved;
+  if (decision) {
+    state.cards.get(findingId)?.show(find(saved));
+    drawRisk();
+  }
+  if (decision || before.approved_at) drawHeader();
 }
 
 function drawCase() {
@@ -163,12 +182,13 @@ function openCase(currentCase) {
   Object.assign(state, {currentCase, area: 'all', cell: null, opened: new Set()});
   drawCase();
   leavePage();
+  inOrder(() => saveDrafts(currentCase.id));  // tries again to save what failed before
 }
 
 /** Moves to a new screen: its top, for the eyes and for a screen reader. */
 function leavePage() {
   failed.clear();
-  fill('notice');
+  drawNotice(null);
   scrollTo(0, 0);
   byId('screen').focus({preventScroll: true});
 }
@@ -194,10 +214,12 @@ async function openStart() {
 }
 
 async function changeLanguage(code) {
+  const {ready} = state;
   await loadLanguage(code);
   saveLanguage(code);
   if (state.currentCase) drawCase();
   else await openStart();
+  drawNotice(ready);
   byId('language').focus();
 }
 
@@ -208,9 +230,10 @@ function setAnalysing(analysing) {
   if (submit) submit.disabled = analysing;
 }
 
-function showResult(result) {
-  if (!state.currentCase) openCase(result);
-  else fill('notice', resultNotice(result.company, () => inOrder(async () => openCase(await api.getCase(result.id)))));
+/** Offers a finished analysis without taking the user away from what they are doing. */
+function drawNotice(ready) {
+  state.ready = ready;
+  fill('notice', ready && resultNotice(ready.company, () => inOrder(async () => openCase(await api.getCase(ready.id)))));
 }
 
 async function analyse(button, form) {
@@ -221,7 +244,7 @@ async function analyse(button, form) {
   await act(async () => {
     try {
       const result = await api.createCase(form);
-      await inOrder(() => showResult(result));
+      await inOrder(() => (state.currentCase ? drawNotice(result) : openCase(result)));
     } finally {
       job.active = false;
       setAnalysing(false);
@@ -245,7 +268,7 @@ async function watch(job = null) {
         setAnalysing(true);
       } else if (progress && !job) {
         setAnalysing(false);
-        if (seen && !state.currentCase) await openStart();
+        if (seen && progress.result) drawNotice(progress.result);
         if (seen && progress.error) showMessage(errorText({...progress.error, message: progress.error.detail}));
         break;
       }

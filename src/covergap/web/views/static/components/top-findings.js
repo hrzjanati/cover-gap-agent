@@ -9,7 +9,10 @@ export function topFindings({findings, onOpen}) {
   return [
     el('h2', {className: 'title-large section'}, t('findings.top')),
     el('ol', {className: 'card'}, top.map(f => el('li', {},
-      el('a', {href: `#${f.id}`, onclick: onOpen}, f.title),
+      el('a', {href: `#${f.id}`, onclick: event => {
+        event.preventDefault();
+        onOpen(f.id);
+      }}, f.title),
       el('div', {className: 'body-medium soft'}, f.broker_angle)))),
   ];
 }

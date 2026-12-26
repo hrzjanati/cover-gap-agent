@@ -50,13 +50,14 @@ class CaseService:
     ) -> Case:
         if not self.busy.acquire(blocking=False):
             raise ConflictError("analysis_running", "Another analysis is running")
-        error = None
+        error = result = None
         self.progress.start()
         try:
             documents = read_documents(files, self.read_document)
             analysis = analyse(documents, make_llm(), self.progress)
             case = Case(company=company, documents=documents, analysis=analysis)
             self.store.save(case)
+            result = {"id": case.id, "company": case.company}
             return case
         except AppError as exc:
             error = exc.payload()
@@ -67,7 +68,7 @@ class CaseService:
             error = failure.payload()
             raise failure from exc
         finally:
-            self.progress.finish(error)
+            self.progress.finish(error, result)
             self.busy.release()
 
     def open_copy(self, saved: Case) -> Case:

@@ -15,6 +15,9 @@ Plain code that stands between the model and the broker.
 
 ## Limits
 
+- A quote is refused if it cuts off a raised footnote number after a year or amount. The model gets one
+  chance to repair it.
+- "250" is accepted on a page that writes "1 250" with a space.
 - It proves that the words exist, not that the model understood them.
 
 ## Code and tests

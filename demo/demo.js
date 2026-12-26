@@ -79,7 +79,7 @@ async function open(file) {
 const listed = c => ({id: c.id, company: c.company, approved: !!c.approved_at, findings: c.analysis.findings.length});
 
 async function api(path, {method = 'GET', body} = {}) {
-  if (path === '/api/progress') return {running: false, error: null};
+  if (path === '/api/progress') return {running: false, error: null, result: null};
   if (path === '/api/sample/real') return open('cranswick.json');
   if (path === '/api/sample') return open('fictional.json');
   if (path === '/api/cases') return [...cases.values()].reverse().map(listed);

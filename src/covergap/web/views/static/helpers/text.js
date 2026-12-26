@@ -12,16 +12,39 @@ export function timeLeft(seconds) {
   return t('progress.minutes', {count: Math.ceil(seconds / 60)});
 }
 
-/** Finds a quote in page text. Allows what the server allows: line breaks, hyphens and quote marks. */
+const LETTER = /\p{L}/u;
+const DIGIT = /\d/;
+const LINE_END = '(?:[^\\S\\n]*\\n\\s*)?';
+
+/** One character of a quote as a pattern. */
+function pattern(char) {
+  if (/['\u2018\u2019]/.test(char)) return "['\u2018\u2019]";
+  if (/["\u201c\u201d]/.test(char)) return '["\u201c\u201d]';
+  if (/[-\u2010\u2013]/.test(char)) return `[-\u2010\u2013]${LINE_END}`;
+  return char.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
+}
+
+/** A word. Between two letters the page may have a hyphen, with or without a line break. */
+const word = chars => [...chars].map((char, i, all) =>
+  (i && LETTER.test(char) && LETTER.test(all[i - 1]) ? '(?:[-\u00ad\u2010\u2013]\\s*)?' : '') + pattern(char)).join('');
+
+/** Finds a quote in page text, with the rules of the server: see contains() and normalise() in text.py. */
 export function findQuote(text, quote) {
-  const letter = char => {
-    if (/['\u2018\u2019]/.test(char)) return "['\u2018\u2019]";
-    if (/["\u201c\u201d]/.test(char)) return '["\u201c\u201d]';
-    if (/[-\u2010-\u2014]/.test(char)) return '[-\u2010-\u2014]?\\s*';
-    return char.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  };
-  const word = part => [...part].map(letter).join('(?:[-\u00ad\u2010]\\s*\\n\\s*)?');
-  return text.match(new RegExp(quote.trim().split(/\s+/).map(word).join('\\s+'), 'i'));
+  const plain = quote.replaceAll('\u00ad', '').replace(/(?<=\p{L})[-\u2010\u2013]\s*(?=\p{L})/gu, '')
+    .replaceAll('\u2014', ' - ').trim();
+  const words = plain.split(/(\s+[-\u2010\u2013]\s+|\s+)/).map((part, i) => {
+    if (i % 2 === 0) return word(part);
+    return part.trim() ? '(?:\\s*\u2014\\s*|\\s+[-\u2010\u2013]\\s+)' : '\\s+';
+  });
+  const [first, last] = [plain[0], plain.at(-1)];
+  let before = '';
+  let after = '';
+  if (DIGIT.test(first)) before = '(?<![\\p{L}\\p{N}_.,/]|\\d-)';
+  else if (LETTER.test(first)) before = '(?<!\\p{L})';
+  if (DIGIT.test(last)) after = '(?![\\p{L}\\p{N}_]|[.,/-]\\d|\\s?%)';
+  else if (LETTER.test(last)) after = '(?!\\p{L})';
+  else if (/\d[.,-]$/.test(plain)) after = '(?!\\d)';
+  return text.match(new RegExp(before + words.join('') + after, 'iu'));
 }
 
 /** 'high caution' becomes 'high_caution', as in the translation keys. */

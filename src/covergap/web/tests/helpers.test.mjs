@@ -57,6 +57,28 @@ test('finds a quote across line breaks, and treats it as text', () => {
   assert.equal(findQuote('abc', 'a.c'), null);
 });
 
+test('marks whole words and whole numbers only, like the server', () => {
+  const at = (text, quote) => findQuote(text, quote)?.index ?? null;
+  assert.equal(at('In 2024, 15 injuries. In 2025, 5 injuries.', '5 injuries'), 31);
+  assert.equal(at('uninsured against flood, insured against flood', 'insured against flood'), 25);
+  assert.equal(at('a rate of 0.45', 'a rate of 0.'), null);
+  assert.equal(at('it fell to 5%', 'it fell to 5'), null);
+  assert.equal(at('our operations1 grew', 'our operations'), 0);
+});
+
+test('accepts the dashes and hyphens that the server accepts', () => {
+  for (const [text, quote] of [['a\u2014b', 'a - b'], ['a \u2013 b', 'a\u2014b'], ['high-risk', 'highrisk'],
+    ['highrisk', 'high-risk'], ['un\u00admarked', 'unmarked'], ['5-\n10 staff', '5-10 staff']]) {
+    assert.equal(findQuote(text, quote)?.[0], text, quote);
+  }
+});
+
+test('stays fast on pages with long gaps', () => {
+  const started = performance.now();
+  findQuote(`a${' '.repeat(5000)}b - c${' '.repeat(5000)}`.repeat(3), 'a - b - c - d');
+  assert.ok(performance.now() - started < 1000);
+});
+
 test('refuses files that the server would refuse', () => {
   use('en');
   const pdf = (name, size = 1) => ({name, size});

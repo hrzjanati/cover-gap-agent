@@ -107,6 +107,53 @@ def test_a_note_that_could_not_be_saved_is_kept(case):
     expect(case.locator("#message")).to_have_text("")
 
 
+def test_no_report_misses_a_note_that_could_not_be_saved(case):
+    for card in range(1, case.locator("#findings article").count() + 1):
+        case.click(f"#R{card}-accepted")
+    expect(case.locator("#approve")).to_be_enabled()
+    case.route("**/findings/*", lambda route: route.abort())
+    case.fill("#R1-note", "Must be in the report")
+    case.click("#approve")
+    expect(case.locator("#message")).to_contain_text("failed")
+    expect(case.locator("#approve")).to_be_visible()
+    case.unroute("**/findings/*")
+    case.click("#approve")
+    with case.expect_popup() as opened:
+        case.click("#report")
+    expect(opened.value.locator("body")).to_contain_text("Must be in the report")
+
+
+def test_a_note_that_could_not_be_saved_is_tried_again_later(case):
+    case.route("**/findings/*", lambda route: route.abort())
+    case.fill("#R1-note", "Second try")
+    case.click("#home")
+    expect(case.locator("#upload")).to_be_visible()
+    case.unroute("**/findings/*")
+    with case.expect_response("**/findings/R1") as saved:
+        case.locator(".case-list button, #screen li button").first.click()
+    assert saved.value.json()["analysis"]["findings"][0]["broker_note"] == "Second try"
+
+
+def test_a_result_is_offered_after_a_reload(page):
+    done = page.request.post(f"{page.url}api/sample/real").json()
+    running = {"running": True, "stage": "reviewing", "done": 0, "total": 1, "percent": 90}
+    running |= {"elapsed": 9, "remaining": 9, "late": False}
+    replies = [running]
+    page.route("**/api/progress", lambda route: route.fulfill(json=replies[-1]))
+    page.reload()
+    expect(page.locator("#progress .card")).to_be_visible()
+    page.fill("#company-name", "Half typed")
+    result = {"id": done["id"], "company": done["company"]}
+    replies.append({"running": False, "error": None, "result": result})
+    expect(page.locator("#notice")).to_contain_text("Cranswick plc is ready")
+    expect(page.locator("#company-name")).to_have_value("Half typed")
+    expect(page.locator("#company-name")).to_be_focused()
+    page.select_option("#language", "es")
+    expect(page.locator("#notice")).to_contain_text("est\u00e1 listo")
+    page.click("#notice button")
+    expect(page.locator("#summary h2")).to_have_text("Cranswick plc")
+
+
 def test_links_to_findings_stop_below_the_header(page):
     case = page
     case.click("#example-real")

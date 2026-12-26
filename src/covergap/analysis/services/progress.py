@@ -20,19 +20,20 @@ class Progress:
         self.lock = threading.Lock()
         self.running = False
         self.error: dict | None = None
+        self.result: dict | None = None
         self.start()
         self.running = False
 
     def start(self) -> None:
         with self.lock:
-            self.running, self.error = True, None
+            self.running, self.error, self.result = True, None, None
             self.stage, self.done, self.total, self.percent = "reading", 0, 0, 0
             self.parts = 0
             self.started = self.stage_started = self.clock()
 
-    def finish(self, error: dict | None = None) -> None:
+    def finish(self, error: dict | None = None, result: dict | None = None) -> None:
         with self.lock:
-            self.running, self.error = False, error
+            self.running, self.error, self.result = False, error, result
 
     def enter(self, stage: str, total: int = 1) -> None:
         with self.lock:
@@ -64,7 +65,7 @@ class Progress:
     def snapshot(self) -> dict:
         with self.lock:
             if not self.running:
-                return {"running": False, "error": self.error}
+                return {"running": False, "error": self.error, "result": self.result}
             elapsed, remaining = self.clock() - self.started, self._remaining()
             percent = int(100 * elapsed / max(elapsed + remaining, 1))
             self.percent = min(max(self.percent, percent), 99)  # never moves backwards

@@ -4,7 +4,7 @@ from covergap.analysis.services.progress import Progress
 def test_percent_never_moves_back_and_time_left_shrinks():
     now = [0.0]
     progress = Progress(workers=8, clock=lambda: now[0])
-    assert progress.snapshot() == {"running": False, "error": None}
+    assert progress.snapshot() == {"running": False, "error": None, "result": None}
     progress.start()
     progress.enter("reading", 20)
     seen = []
@@ -23,4 +23,4 @@ def test_percent_never_moves_back_and_time_left_shrinks():
     assert seen[20]["remaining"] < seen[5]["remaining"]
     assert seen[-1]["late"] and not seen[20]["late"]
     progress.finish("It broke")
-    assert progress.snapshot() == {"running": False, "error": "It broke"}
+    assert progress.snapshot() == {"running": False, "error": "It broke", "result": None}
