@@ -14,9 +14,10 @@ from fastapi.responses import FileResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from .graph import analyse
+from .graph import WORKERS, analyse
 from .ingest import MAX_BYTES, IngestError, read_pdf
 from .llm import ModelError, default_llm
+from .progress import Progress
 from .report import render
 from .schemas import Decision, Document
 from .store import Case, Store
@@ -39,6 +40,7 @@ def create_app(store: Store | None = None, llm_factory=default_llm) -> FastAPI:
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
     store = store or Store()
     busy = threading.Lock()  # one analysis at a time keeps memory and spend bounded
+    progress = Progress(WORKERS)
 
     def load(case_id: str) -> Case:
         case = store.get(case_id)
@@ -49,20 +51,28 @@ def create_app(store: Store | None = None, llm_factory=default_llm) -> FastAPI:
     def run(company: str, documents: list[Document], make_llm) -> Case:
         if not busy.acquire(blocking=False):
             raise HTTPException(409, "Another analysis is running")
+        error = "The analysis failed"
+        progress.start()
         try:
-            case = Case(
-                company=company, documents=documents, analysis=analyse(documents, make_llm())
-            )
+            analysis = analyse(documents, make_llm(), progress)
+            case = Case(company=company, documents=documents, analysis=analysis)
+            store.save(case)
+            error = None
+            return case
         except ModelError as exc:
-            raise HTTPException(502, str(exc)) from exc
+            error = str(exc)
+            raise HTTPException(502, error) from exc
         finally:
+            progress.finish(error)
             busy.release()
-        store.save(case)
-        return case
 
     @app.get("/")
     def index():
         return FileResponse(STATIC / "index.html")
+
+    @app.get("/api/progress")
+    def get_progress():
+        return progress.snapshot()
 
     @app.get("/api/cases")
     def list_cases():

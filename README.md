@@ -36,7 +36,8 @@ policies. A real review would add the insurance schedule and HSE reports.
 rejected them. For the pig handling injuries, the model also cited animal welfare cameras as a
 control, which is weak evidence of worker safety. Quote checks cannot catch that kind of error.
 
-To run it live, download the PDF, add a key and upload the file:
+To run it live, download the PDF, add a key and upload the file. The page shows the stage, the
+percentage done and an estimate of the time left.
 
 ```bash
 cp .env.example .env   # then set AVALAI_API_KEY

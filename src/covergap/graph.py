@@ -9,6 +9,7 @@ from langgraph.graph import END, START, StateGraph
 from . import prompts
 from .evidence import check_fact, check_finding
 from .llm import LLM
+from .progress import Progress
 from .schemas import (
     Analysis,
     Document,
@@ -50,14 +51,18 @@ class State(TypedDict, total=False):
     usage: Usage
 
 
-def build_graph(llm: LLM):
+def build_graph(llm: LLM, progress: Progress):
     def read(jobs: list[tuple[str, str]]) -> tuple[list[tuple[str, DraftFact]], Usage]:
         """Run extraction prompts in parallel, keeping document order."""
+
+        def work(job: tuple[str, str]) -> tuple[DraftFacts, Usage]:
+            result = llm.structured(prompts.EXTRACT_SYSTEM, job[1], DraftFacts)
+            progress.step()
+            return result
+
         drafts, usage = [], Usage()
         with ThreadPoolExecutor(WORKERS) as pool:
-            results = pool.map(
-                lambda job: llm.structured(prompts.EXTRACT_SYSTEM, job[1], DraftFacts), jobs
-            )
+            results = pool.map(work, jobs)
             for (doc_id, _), (result, used) in zip(jobs, results, strict=True):
                 drafts += [(doc_id, fact) for fact in result.facts]
                 usage = usage.add(used)
@@ -69,6 +74,7 @@ def build_graph(llm: LLM):
             for doc in state["documents"]
             for part in split(doc)
         ]
+        progress.enter("reading", len(jobs))
         drafts, usage = read(jobs)
         return {"drafts": drafts, "facts": [], "rejected": [], "repaired": False, "usage": usage}
 
@@ -98,6 +104,7 @@ def build_graph(llm: LLM):
             problems = [f"{r.fact.model_dump_json()} ({r.reason})" for r in failed]
             base = prompts.extract_prompt(doc.name, pages)
             jobs.append((doc.id, prompts.repair_prompt(base, problems)))
+        progress.enter("repairing", len(jobs))
         drafts, usage = read(jobs)
         return {"drafts": drafts, "repaired": True, "usage": state["usage"].add(usage)}
 
@@ -113,6 +120,7 @@ def build_graph(llm: LLM):
             for f in state["facts"]
         ]
         prompt = prompts.assess_prompt(json.dumps(payload, indent=1))
+        progress.enter("assessing")
         result, used = llm.structured(prompts.ASSESS_SYSTEM, prompt, DraftAssessment)
         return {"assessment": result, "usage": state["usage"].add(used)}
 
@@ -139,8 +147,8 @@ def build_graph(llm: LLM):
     return graph.compile()
 
 
-def analyse(documents: list[Document], llm: LLM) -> Analysis:
-    state = build_graph(llm).invoke({"documents": documents})
+def analyse(documents: list[Document], llm: LLM, progress: Progress | None = None) -> Analysis:
+    state = build_graph(llm, progress or Progress(WORKERS)).invoke({"documents": documents})
     return Analysis(
         facts=state["facts"],
         rejected_facts=state["rejected"],

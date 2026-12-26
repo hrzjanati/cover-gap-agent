@@ -55,6 +55,9 @@ def test_missing_credentials_give_a_clear_error(client, monkeypatch, tmp_path):
     response = client.post("/api/cases", data={"company": "A"}, files=files)
     assert response.status_code == 502
     assert "credentials" in response.json()["detail"]
+    progress = client.get("/api/progress").json()
+    assert progress["running"] is False
+    assert "credentials" in progress["error"]
 
 
 def test_real_run_opens_without_a_key_and_links_to_the_source(client):
