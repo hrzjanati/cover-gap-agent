@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Cover gap agent{% endblock %}</title>
+<link rel="stylesheet" href="static/styles.css">
+<script src="static/theme.js"></script>
+{% if demo %}<script type="module" src="demo.js"></script>
+{% endif %}{% block scripts %}{% endblock %}
+</head>
+<body>
+<header id="header"></header>
+<main>
+  <p id="message" role="alert" class="banner error"></p>
+  {% block content %}{% endblock %}
+  <noscript>This page needs JavaScript.</noscript>
+</main>
+</body>
+</html>

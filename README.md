@@ -129,6 +129,7 @@ scored.
 - PDFs need a text layer. There is no OCR, and unreadable pages are listed.
 - Workers are described by job group. The prompt forbids names and medical details, but no code
   filter enforces that, and the source page view shows the original text.
+- The page is translated. Findings, quotes and the report are not.
 - It has no login and listens on localhost only. Do not expose it to a network as it is.
 - Document text goes to the configured model provider: AvalAI and DeepSeek, or Anthropic. Use public
   documents only unless your client has agreed to that. Extracted text stays in a local SQLite file until you delete
@@ -137,8 +138,10 @@ scored.
 
 ## Architecture
 
-MVC in clean architecture layers: `models`, `services`, `views`, `controllers` and `infrastructure`.
-Imports point inwards, and a test enforces it. See [Architecture](docs/architecture.md) and
+Three apps, `analysis`, `cases` and `web`, each with its own MVC layers and tests. Imports point
+inwards, and a test enforces it. The page is made of small components in plain JavaScript, follows
+Material Design 3, and comes in English, Spanish, French and Austrian German, with a light and a dark
+theme. See [Architecture](docs/architecture.md), the [UI guide](docs/ui-guide.md) and
 [all documentation](docs/README.md).
 
 ## Development
@@ -146,7 +149,7 @@ Imports point inwards, and a test enforces it. See [Architecture](docs/architect
 Read [RULES.md](RULES.md) first.
 
 ```bash
-uv run pytest
+uv run pytest                       # needs Node.js and Google Chrome
 uv run ruff check .
 uv run python evals/make_cases.py   # rebuilds the synthetic PDFs
 uv run python demo/build.py site    # builds the online demo

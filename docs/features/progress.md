@@ -16,6 +16,6 @@ Shows the stage, the percentage and the time left while an analysis runs.
 
 | Part | File |
 | --- | --- |
-| Estimate | `services/progress.py` |
-| Display | `views/static/app.js` |
-| Tests | `tests/test_progress.py` |
+| Estimate | `analysis/services/progress.py` |
+| Display | `web/views/static/components/progress-panel.js` |
+| Tests | `analysis/tests/test_progress.py` |

@@ -34,6 +34,8 @@ Choose **Cranswick 2026**. It is saved model output from a public 198-page annua
 - **Care needed by job group** ranks the groups of workers.
 - **Start the conversation here** gives the three findings to raise first.
 
+Use the menu at the top to change the language, and the button beside it for the light or dark theme.
+
 The index is a ranking aid. It is not the probability of an accident or a claim.
 
 ## 3. Check a finding
@@ -68,8 +70,8 @@ cp .env.example .env
 If both are set, AvalAI is used. Git ignores `.env`, so the key stays on your computer. Never commit a
 key.
 
-Restart the app, enter a company name, choose up to six text-based PDFs and select **Analyse
-documents**. The annual report is enough to start. An insurance schedule and HSE reports give better
+Restart the app, enter a company name, add up to six text-based PDFs to the dashed box and select
+**Analyse documents**. The annual report is enough to start. An insurance schedule and HSE reports give better
 answers.
 
 ![Progress of a running analysis](images/progress.jpg)
@@ -88,6 +90,7 @@ agreed to that.
 | The provider rejected the key | Check the key for missing characters |
 | Rate limited or out of credit | Wait a minute, then check the credit with the provider |
 | Could not be reached | Check that your network allows the provider's address |
+| Sample files are not installed | The fictional sample needs a clone of the repository, not an installed package |
 | Another analysis is running | Wait for it to finish. The app runs one at a time |
 | Pages without readable text | The PDF is a scan. Run OCR on it first |
 | Port 8400 is in use | Stop the other copy, or start with `PORT=8401 uv run covergap` |

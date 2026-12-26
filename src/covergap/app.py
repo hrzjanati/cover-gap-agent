@@ -7,22 +7,22 @@ from pathlib import Path
 import uvicorn
 from dotenv import load_dotenv
 from fastapi import FastAPI
-from fastapi.responses import FileResponse
-from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from .controllers.cases import Examples, case_routes, handle_errors
-from .infrastructure.llm import default_llm
-from .infrastructure.pdf import read_pdf
-from .infrastructure.store import Store
-from .infrastructure.stub import StubLLM
-from .models.case import Case
-from .services.cases import CaseService
-from .services.ports import LLM, CaseStore
+from covergap.analysis.infrastructure.llm import default_llm
+from covergap.analysis.infrastructure.pdf import read_pdf
+from covergap.analysis.infrastructure.stub import StubLLM
+from covergap.analysis.services.ports import LLM
+from covergap.cases.controllers.cases import Examples, case_routes, handle_errors
+from covergap.cases.infrastructure.store import Store
+from covergap.cases.models.case import Case
+from covergap.cases.services.cases import CaseService
+from covergap.cases.services.ports import CaseStore
+from covergap.web.controllers.pages import add_pages
+from covergap.web.controllers.same_origin import block_other_sites
 
-STATIC = Path(__file__).parent / "views" / "static"
 SAMPLE = Path(__file__).parents[2] / "evals" / "cases" / "fennbridge"
-REAL_RUN = Path(__file__).parent / "samples" / "cranswick-2026.json"
+REAL_RUN = Path(__file__).parent / "cases" / "samples" / "cranswick-2026.json"
 EXAMPLES = Examples(
     company="Fennbridge Foods Ltd (fictional)",
     files=lambda: [(p.name, p.read_bytes()) for p in sorted(SAMPLE.glob("*.pdf"))],
@@ -37,15 +37,11 @@ def create_app(
     app = FastAPI(title="Cover gap agent")
     hosts = os.getenv("COVERGAP_HOSTS", "localhost,127.0.0.1,testserver").split(",")
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
+    block_other_sites(app)
     handle_errors(app)
     service = CaseService(store or Store(), read_pdf)
     app.include_router(case_routes(service, llm_factory, EXAMPLES))
-    app.mount("/static", StaticFiles(directory=STATIC), name="static")
-
-    @app.get("/")
-    def index() -> FileResponse:
-        return FileResponse(STATIC / "index.html")
-
+    add_pages(app)
     return app
 
 

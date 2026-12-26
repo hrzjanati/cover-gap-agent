@@ -1,39 +1,26 @@
 """Builds the static demo for GitHub Pages: uv run python demo/build.py site"""
 
+import shutil
 import sys
 from pathlib import Path
 
-from covergap.app import REAL_RUN, SAMPLE, STATIC
-from covergap.infrastructure.pdf import read_pdf
-from covergap.infrastructure.stub import StubLLM
-from covergap.models.case import Case
-from covergap.services.analysis import analyse
+from covergap.analysis.infrastructure.pdf import read_pdf
+from covergap.analysis.services.analysis import analyse, read_documents
+from covergap.app import EXAMPLES
+from covergap.cases.models.case import Case
+from covergap.web.views.pages import STATIC, render_page
 
 
 def build(target: Path) -> None:
-    target.mkdir(parents=True, exist_ok=True)
-    page = (STATIC / "index.html").read_text()
-    if page.count("</head>") != 1:
-        raise SystemExit("index.html needs exactly one </head>")
-    page = page.replace("</head>", '<script src="demo.js"></script>\n</head>')
-    (target / "index.html").write_text(page)
-    (target / "static").mkdir(exist_ok=True)
-    for name in ("styles.css", "app.js"):
-        (target / "static" / name).write_text((STATIC / name).read_text())
-    (target / "demo.js").write_text(Path(__file__).with_name("demo.js").read_text())
+    shutil.copytree(STATIC, target / "static", dirs_exist_ok=True)
+    shutil.copy(Path(__file__).with_name("demo.js"), target)
+    (target / "index.html").write_text(render_page("index.html", demo=True))
 
-    documents = [
-        read_pdf(p.read_bytes(), p.name, f"D{i}")
-        for i, p in enumerate(sorted(SAMPLE.glob("*.pdf")), 1)
-    ]
-    fictional = Case(
-        company="Fennbridge Foods Ltd (fictional)",
-        documents=documents,
-        analysis=analyse(documents, StubLLM()),
-    )
-    real = Case.model_validate_json(REAL_RUN.read_text())
+    documents = read_documents(EXAMPLES.files(), read_pdf)
+    analysis = analyse(documents, EXAMPLES.make_llm())
+    fictional = Case(company=EXAMPLES.company, documents=documents, analysis=analysis)
     (target / "fictional.json").write_text(fictional.model_dump_json())
-    (target / "cranswick.json").write_text(real.model_dump_json())
+    (target / "cranswick.json").write_text(EXAMPLES.saved_run().model_dump_json())
 
 
 if __name__ == "__main__":

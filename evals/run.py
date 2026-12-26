@@ -11,18 +11,18 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from covergap.infrastructure.llm import default_llm
-from covergap.infrastructure.pdf import read_pdf
-from covergap.models.schemas import Analysis, Document
-from covergap.services.analysis import analyse
-from covergap.services.evidence import normalise
+from covergap.analysis.infrastructure.llm import default_llm
+from covergap.analysis.infrastructure.pdf import read_pdf
+from covergap.analysis.models.schemas import Analysis, Document
+from covergap.analysis.services.analysis import analyse, read_documents
+from covergap.analysis.services.evidence import normalise
 
 HERE = Path(__file__).parent
 
 
 def load_case(name: str) -> list[Document]:
     paths = sorted((HERE / "cases" / name).glob("*.pdf"))
-    return [read_pdf(p.read_bytes(), p.name, f"D{i}") for i, p in enumerate(paths, start=1)]
+    return read_documents([(p.name, p.read_bytes()) for p in paths], read_pdf)
 
 
 def ratio(hits: int, total: int) -> float | None:

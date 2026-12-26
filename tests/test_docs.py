@@ -5,13 +5,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
 SOURCE = ROOT / "src" / "covergap"
+SHARED = {"__init__.py", "conftest.py"}
 
 
 def test_every_source_file_is_documented():
     pages = [p for p in (ROOT / "docs" / "features").glob("*.md") if p.name != "_template.md"]
     text = "\n".join(p.read_text() for p in pages)
     files = [p for p in SOURCE.rglob("*") if p.suffix in {".py", ".js", ".css", ".html"}]
-    names = {str(p.relative_to(SOURCE)) for p in files if p.name != "__init__.py"}
+    names = {str(p.relative_to(SOURCE)) for p in files if p.name not in SHARED}
     assert not sorted(n for n in names if f"`{n}`" not in text)
 
 

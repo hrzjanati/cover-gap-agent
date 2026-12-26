@@ -20,6 +20,7 @@ Shows the broker where to look first.
 
 | Part | File |
 | --- | --- |
-| Calculation | `models/risk.py` |
-| Charts | `views/static/app.js`, `views/static/styles.css` |
-| Tests | `tests/test_risk.py` |
+| Calculation | `cases/models/risk.py` |
+| Charts | `web/views/static/components/risk-overview.js`, `web/views/static/components/risk-matrix.js`, `web/views/static/components/gauge.js`, `web/views/static/components/tooltip.js`, `web/views/static/components/scoring-notes.js` |
+| Shared vocabulary | `web/views/static/helpers/risk.js` |
+| Tests | `cases/tests/test_risk.py` |

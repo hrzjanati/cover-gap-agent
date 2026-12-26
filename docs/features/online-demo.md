@@ -8,7 +8,7 @@ Two ways to see the agent without installing it.
   answers the page's requests in the browser. Decisions disappear when the tab closes.
 - **Codespaces:** the full app on the visitor's own GitHub account. They add their own key if they want
   to analyse PDFs.
-- Every push to `main` publishes the demo again.
+- Every push to `main` publishes the demo again, after the tests pass.
 
 ## Limits
 
@@ -20,6 +20,7 @@ Two ways to see the agent without installing it.
 | Part | File |
 | --- | --- |
 | Build | `demo/build.py` |
+| Notice in place of the upload form | `web/views/static/components/demo-notice.js` |
 | Stand-in for the server | `demo/demo.js` |
 | Publishing | `.github/workflows/pages.yml` |
 | Codespaces | `.devcontainer/devcontainer.json` |

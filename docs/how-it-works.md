@@ -97,9 +97,9 @@ The agent does not check compliance with any of these. It uses them to frame the
 
 | Step | File |
 | --- | --- |
-| Workflow | [`services/analysis.py`](../src/covergap/services/analysis.py) |
-| Instructions to the model | [`services/prompts.py`](../src/covergap/services/prompts.py) |
-| Quote checks and cover rules | [`services/evidence.py`](../src/covergap/services/evidence.py) |
-| Risk index | [`models/risk.py`](../src/covergap/models/risk.py) |
-| Model provider | [`infrastructure/llm.py`](../src/covergap/infrastructure/llm.py) |
+| Workflow | [`analysis/services/analysis.py`](../src/covergap/analysis/services/analysis.py) |
+| Instructions to the model | [`analysis/services/prompts.py`](../src/covergap/analysis/services/prompts.py) |
+| Quote checks and cover rules | [`analysis/services/evidence.py`](../src/covergap/analysis/services/evidence.py) |
+| Risk index | [`cases/models/risk.py`](../src/covergap/cases/models/risk.py) |
+| Model provider | [`analysis/infrastructure/llm.py`](../src/covergap/analysis/infrastructure/llm.py) |
 | Labelled test cases and scorer | [`evals/`](../evals) |
