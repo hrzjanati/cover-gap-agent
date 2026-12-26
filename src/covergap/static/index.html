@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cover gap agent</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f5,#151816);--panel:light-dark(#fff,#1d211f);
+--ink:light-dark(#1b211e,#e8ece9);--soft:light-dark(#5b655f,#a0aaa4);--line:light-dark(#dce1dd,#323835);
+--accent:light-dark(#0b5d4a,#6fcfb3);--on:light-dark(#fff,#10231d);--mark:light-dark(#ffe58a,#6b5711);
+--bad:light-dark(#a3301c,#f29a86);--warn:light-dark(#7d5300,#e6bd68)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header,main{max-width:1240px;margin:auto;padding:20px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{font-size:20px;margin:0}h2{font-size:16px;margin:26px 0 10px}h3{font-size:15px;margin:0;line-height:1.35}
+p{margin:6px 0}.soft{color:var(--soft)}.small{font-size:13px}
+button,input,textarea{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:7px 13px;cursor:pointer}
+button:hover{border-color:var(--accent)}button:disabled{opacity:.5;cursor:default}
+button.primary,button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input,textarea{width:100%;border:1px solid var(--line);border-radius:7px;background:var(--bg);padding:8px 10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.start{display:grid;gap:16px;grid-template-columns:1fr 1fr}.start label{display:block;margin:10px 0}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.source{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
+.finding{margin-bottom:12px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.meta{margin:6px 0 10px;font-size:13px;color:var(--soft)}
+.status-not_evidenced{color:var(--bad);font-weight:600}.status-unclear{color:var(--warn);font-weight:600}
+.status-evidenced{color:var(--accent);font-weight:600}
+.cite{display:block;width:100%;text-align:left;margin-top:6px;font-size:13px;padding:7px 10px}
+.cite span{color:var(--soft)}.actions{margin-top:12px}.actions textarea{margin-top:8px;min-height:38px;resize:vertical}
+.page{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}mark{background:var(--mark);color:inherit;padding:1px 0}
+.notice{border-left:3px solid var(--warn);padding:6px 12px;margin:0 0 16px}
+.error{color:var(--bad)}ul{padding-left:20px;margin:6px 0}.case{display:flex;gap:8px;margin-top:8px}.case button:first-child{flex:1;text-align:left}
+@media(max-width:820px){.cols,.start{grid-template-columns:minmax(0,1fr)}.source{position:static;max-height:none}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Cover gap agent</h1><div class="soft small">Finds possible cover gaps. Every claim links to its source page.</div></div>
+  <div class="row"><button id="home" hidden>All cases</button><button id="report" hidden>Open report</button>
+  <button id="approve" class="primary" hidden>Sign off</button></div>
+</header>
+<main>
+  <p id="message" role="status" class="error"></p>
+  <section id="start" class="start">
+    <form id="upload" class="panel"><h3>New case</h3>
+      <label>Company <input name="company" required maxlength="200"></label>
+      <label>PDFs: annual report, HSE reports, insurance schedule <input name="files" type="file" accept="application/pdf" multiple required></label>
+      <button class="primary">Analyse documents</button>
+      <p class="soft small">Text is sent to the Claude API. Upload only documents you may share.</p></form>
+    <div class="panel"><h3>Cases</h3>
+      <p class="soft small">The sample is a fictional company with hand-written findings. It needs no API key.</p>
+      <button id="sample">Open sample case</button><div id="cases"></div></div>
+  </section>
+  <section id="case" hidden>
+    <p id="stub" class="notice small">Sample mode: these findings were written by hand to show the interface. They are not model output.</p>
+    <h2 id="company" style="margin-top:0"></h2><div id="summary" class="soft small"></div>
+    <div class="cols"><div id="findings"></div>
+      <aside class="panel source" aria-live="polite"><h3 id="srcTitle">Source</h3><div id="srcText" class="page soft">Select a quote to see it on its page.</div></aside></div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);let current=null;
+const words=s=>s.replaceAll('_',' ');
+function el(tag,props={},...kids){const n=Object.assign(document.createElement(tag),props);n.append(...kids.filter(k=>k!=null));return n}
+async function api(path,options={}){
+  const r=await fetch(path,options);
+  if(!r.ok){const b=await r.json().catch(()=>({}));throw Error(typeof b.detail==='string'?b.detail:'The request failed')}
+  return r.status===204?null:r.json()}
+async function act(button,label,work){
+  const old=button?.textContent;$('message').textContent='';
+  if(button){button.disabled=true;button.textContent=label}
+  try{await work()}catch(e){$('message').textContent=e.message}
+  finally{if(button?.isConnected){button.disabled=false;button.textContent=old}}
+  if(current)syncHeader()}
+function syncHeader(){
+  const pending=current?current.analysis.findings.filter(f=>f.decision==='pending').length:0;
+  $('home').hidden=!current;$('report').hidden=!current?.approved_at;
+  $('approve').hidden=!current||!!current.approved_at;
+  $('approve').disabled=pending>0;$('approve').textContent=pending?`${pending} left to review`:'Sign off'}
+async function home(){
+  current=null;$('case').hidden=true;$('start').hidden=false;syncHeader();
+  $('cases').replaceChildren(...(await api('/api/cases')).map(c=>el('div',{className:'case'},
+    el('button',{textContent:`${c.company}: ${c.findings} findings${c.approved?', signed off':''}`,onclick:async()=>show(await api('/api/cases/'+c.id))}),
+    el('button',{textContent:'Delete',onclick:async()=>{if(confirm(`Delete ${c.company}?`)){await api('/api/cases/'+c.id,{method:'DELETE'});home()}}}))))}
+function openSource(fact){
+  const doc=current.documents.find(d=>d.id===fact.doc_id),text=doc.pages.find(p=>p.number===fact.page).text;
+  const pattern=fact.quote.trim().split(/\s+/).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/['\u2018\u2019]/g,"['\u2018\u2019]")).join('\\s+');
+  const hit=text.match(new RegExp(pattern,'i'));
+  $('srcTitle').textContent=`${doc.name}, page ${fact.page}`;$('srcText').className='page';
+  if(hit){const m=el('mark',{textContent:hit[0]});$('srcText').replaceChildren(text.slice(0,hit.index),m,text.slice(hit.index+hit[0].length))}
+  else $('srcText').textContent=text;
+  $('srcTitle').parentElement.scrollIntoView({block:'nearest'})}
+function card(f){
+  const facts=Object.fromEntries(current.analysis.facts.map(x=>[x.id,x]));
+  const cites=[['Exposure',f.risk_fact_ids],['Control',f.control_fact_ids],['Cover',f.cover_fact_ids]].flatMap(([k,ids])=>ids.map(id=>{
+    const x=facts[id];return el('button',{className:'cite',onclick:()=>openSource(x)},el('span',{textContent:`${k}, p. ${x.page}: `}),x.quote)}));
+  const note=el('textarea',{value:f.broker_note,placeholder:'Broker note (optional)',maxLength:2000});note.setAttribute('aria-label','Broker note for '+f.title);
+  const save=decision=>act(null,'',async()=>{current=await api(`/api/cases/${current.id}/findings/${f.id}`,{method:'PATCH',headers:{'content-type':'application/json'},body:JSON.stringify({decision,broker_note:note.value})});render()});
+  const choice=(d,t)=>{const b=el('button',{textContent:t,onclick:()=>save(d)});b.setAttribute('aria-pressed',f.decision===d);return b};
+  note.onchange=()=>{if(note.value!==f.broker_note)save(f.decision)};
+  return el('article',{className:'panel finding'},el('h3',{textContent:f.title}),
+    el('div',{className:'meta'},el('span',{className:'status-'+f.cover_status,textContent:`${words(f.cover)}: ${words(f.cover_status)}`}),
+      ` · severity ${f.severity} · likelihood ${f.likelihood}${f.job_group?' · '+f.job_group:''}`),
+    el('p',{textContent:f.rationale}),el('p',{className:'soft',textContent:'Possible loss: '+f.potential_loss}),
+    f.question?el('p',{textContent:'Ask the client: '+f.question}):null,
+    ...f.warnings.map(w=>el('p',{className:'small error',textContent:w})),...cites,
+    el('div',{className:'actions'},el('div',{className:'row'},choice('accepted','Accept'),choice('rejected','Reject')),note))}
+function render(){
+  const a=current.analysis;$('stub').hidden=!a.engine.startsWith('stub');$('company').textContent=current.company;
+  $('summary').textContent=`${a.findings.length} findings from ${a.facts.length} verified facts. ${a.rejected_facts.length} ${a.rejected_facts.length===1?'quote':'quotes'} failed the evidence check. Engine: ${a.engine}.`;
+  const out=[];
+  for(const [m,t] of [['workforce','Workforce and HSE'],['operations','Assets and operations']]){
+    const list=a.findings.filter(f=>f.module===m);if(list.length)out.push(el('h2',{textContent:t}),...list.map(card))}
+  const list=(t,items)=>items.length?[el('h2',{textContent:t}),el('div',{className:'panel'},el('ul',{},...items.map(i=>el('li',{textContent:i}))))]:[];
+  out.push(...list('Missing information',a.missing_information),
+    ...list('Rejected by the evidence check',[...a.rejected_facts.map(r=>`"${r.fact.quote}": ${r.reason}`),...a.dropped_findings]),
+    ...list('Pages without readable text',current.documents.flatMap(d=>d.pages.filter(p=>p.text.trim().length<20).map(p=>`${d.name}, page ${p.number}`))));
+  $('findings').replaceChildren(...out);syncHeader()}
+function show(c){current=c;$('start').hidden=true;$('case').hidden=false;$('srcTitle').textContent='Source';
+  $('srcText').className='page soft';$('srcText').textContent='Select a quote to see it on its page.';render();scrollTo(0,0)}
+$('home').onclick=home;
+$('sample').onclick=e=>act(e.target,'Opening',async()=>show(await api('/api/sample',{method:'POST'})));
+$('upload').onsubmit=e=>{e.preventDefault();act(e.submitter,'Analysing, this can take minutes',async()=>show(await api('/api/cases',{method:'POST',body:new FormData(e.target)})))};
+$('approve').onclick=()=>act(null,'',async()=>{current=await api(`/api/cases/${current.id}/approve`,{method:'POST'});render()});
+$('report').onclick=()=>open(`/api/cases/${current.id}/report.md`,'_blank','noopener');
+home().catch(e=>$('message').textContent=e.message);
+</script>
+</body>
+</html>

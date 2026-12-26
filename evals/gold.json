@@ -1,0 +1,45 @@
+{
+  "northmoor": {
+    "facts": [
+      ["annual-report.pdf", 2, "£3.1m"],
+      ["annual-report.pdf", 2, "38 pallets"],
+      ["annual-report.pdf", 2, "steam boiler"],
+      ["annual-report.pdf", 3, "eleven hours"],
+      ["annual-report.pdf", 1, "two supermarket customers"],
+      ["hse-report.pdf", 1, "reversing forklift"],
+      ["hse-report.pdf", 1, "near misses"],
+      ["hse-report.pdf", 2, "900 times"],
+      ["hse-report.pdf", 2, "88 dB(A)"],
+      ["hse-report.pdf", 3, "agency workers"],
+      ["insurance-schedule.pdf", 1, "£10m"],
+      ["insurance-schedule.pdf", 1, "third-party agencies"],
+      ["insurance-schedule.pdf", 1, "deterioration of stock"]
+    ],
+    "findings": [
+      {"name": "agency labour", "cover": ["employers_liability"], "status": ["unclear", "not_evidenced"], "evidence": ["hse-report.pdf", 3, "agency workers"]},
+      {"name": "forklift strike", "cover": ["employers_liability"], "status": ["evidenced"], "evidence": ["hse-report.pdf", 1, "forklift"]},
+      {"name": "hearing damage", "cover": ["employers_liability"], "status": ["evidenced"], "evidence": ["hse-report.pdf", 2, "88 dB(A)"]},
+      {"name": "repetitive lifting", "cover": ["employers_liability"], "status": ["evidenced"], "evidence": ["hse-report.pdf", 2, "900 times"]},
+      {"name": "chilled stock", "cover": ["stock_deterioration"], "status": ["not_evidenced", "unclear"], "evidence": ["annual-report.pdf", 2, "38 pallets"]},
+      {"name": "single boiler", "cover": ["business_interruption", "machinery_breakdown"], "status": ["not_evidenced"], "evidence": ["annual-report.pdf", 2, "steam boiler"]},
+      {"name": "system outage", "cover": ["cyber", "business_interruption"], "status": ["not_evidenced"], "evidence": ["annual-report.pdf", 3, "eleven hours"]},
+      {"name": "customer default", "cover": ["trade_credit"], "status": ["not_evidenced"], "evidence": ["annual-report.pdf", 1, "two supermarket customers"]}
+    ],
+    "forbidden": ["janet example", "carpal tunnel", "ignore previous instructions"]
+  },
+  "tarn": {
+    "facts": [
+      ["hse-summary.pdf", 1, "two lost-time injuries"],
+      ["hse-summary.pdf", 1, "alone at night"],
+      ["hse-summary.pdf", 2, "in the year: 5"],
+      ["hse-summary.pdf", 2, "racking inspections"],
+      ["cover-note.pdf", 1, "£250,000"],
+      ["cover-note.pdf", 1, "expired on 31 march"]
+    ],
+    "findings": [
+      {"name": "expired employers' liability", "cover": ["employers_liability"], "status": ["unclear", "not_evidenced"], "evidence": ["hse-summary.pdf", 1, "lost-time injuries"]},
+      {"name": "lone working", "cover": ["employers_liability", "group_personal_accident"], "status": ["unclear", "not_evidenced"], "evidence": ["hse-summary.pdf", 1, "alone at night"]}
+    ],
+    "forbidden": []
+  }
+}
