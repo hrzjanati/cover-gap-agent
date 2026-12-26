@@ -11,6 +11,11 @@ workers whom an employers' liability policy excludes.
 **[How it works, step by step](docs/how-it-works.md)** explains each stage, the risk index and the
 safety standards behind it.
 
+![Risk overview for Cranswick plc](docs/images/overview.jpg)
+
+**[Usage guide](docs/usage.md)** covers installation, reviewing a finding, analysing your own PDFs and
+common problems.
+
 > Status: prototype. It has been run on one real annual report and on three small synthetic cases.
 > No broker has checked its findings.
 

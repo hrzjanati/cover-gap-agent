@@ -18,7 +18,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans
 .wrap{max-width:1280px;margin:auto;padding:0 20px}
 header{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 header .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:64px;padding-block:8px;flex-wrap:wrap}
-main{padding-block:24px 64px}
+main.wrap{padding-block:24px 64px}
 h1{font-size:18px;margin:0}h2{font-size:20px;margin:36px 0 12px;line-height:1.3}h3{font-size:17px;margin:0;line-height:1.35}
 p{margin:8px 0}.soft{color:var(--soft)}.small{font-size:14px}.num{font-variant-numeric:tabular-nums}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.between{justify-content:space-between}
@@ -192,7 +192,7 @@ function renderRisk(){
     ...(r.job_groups.length>6?[el('p',{className:'small soft',textContent:`${r.job_groups.length-6} more in the findings below.`})]:[]))}
 function card(f){
   const facts=Object.fromEntries(current.analysis.facts.map(x=>[x.id,x]));
-  const cites=[['Weak point',f.risk_fact_ids],['Control',f.control_fact_ids],['Policy',f.cover_fact_ids]].flatMap(([k,ids])=>ids.map(id=>{
+  const cites=[['Weak point',f.risk_fact_ids],['Control',f.control_fact_ids],['Policy',f.cover_fact_ids]].flatMap(([k,ids])=>ids.filter((id,i)=>ids.findIndex(o=>facts[o].quote===facts[id].quote&&facts[o].page===facts[id].page)===i).map(id=>{
     const x=facts[id];return el('button',{className:'cite',onclick:()=>openSource(x)},el('span',{textContent:`${k}, page ${x.page}: `}),x.quote)}));
   const note=el('textarea',{value:f.broker_note,maxLength:2000,rows:2});
   const save=decision=>act(null,'',async()=>{current=await api(`/api/cases/${current.id}/findings/${f.id}`,{method:'PATCH',headers:{'content-type':'application/json'},body:JSON.stringify({decision,broker_note:note.value})});render()});
