@@ -7,9 +7,9 @@ from pathlib import Path
 import pytest
 
 from covergap.app import REAL_RUN
-from covergap.report import render
-from covergap.schemas import Decision
-from covergap.store import Case
+from covergap.models.case import Case
+from covergap.models.schemas import Decision
+from covergap.views.report import render
 
 DEMO = Path(__file__).parents[1] / "demo" / "demo.js"
 SCRIPT = """

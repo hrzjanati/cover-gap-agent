@@ -11,11 +11,11 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from covergap.evidence import normalise
-from covergap.graph import analyse
-from covergap.ingest import read_pdf
-from covergap.llm import default_llm
-from covergap.schemas import Analysis, Document
+from covergap.infrastructure.llm import default_llm
+from covergap.infrastructure.pdf import read_pdf
+from covergap.models.schemas import Analysis, Document
+from covergap.services.analysis import analyse
+from covergap.services.evidence import normalise
 
 HERE = Path(__file__).parent
 

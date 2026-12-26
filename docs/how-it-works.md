@@ -12,7 +12,7 @@ The examples below come from the saved run on the
 
 ## 1. Read the PDFs
 
-`ingest.py` takes the text of each page and keeps the page number. Scanned pages have no text, so
+`infrastructure/pdf.py` takes the text of each page and keeps the page number. Scanned pages have no text, so
 they are listed for the broker instead of being skipped silently. The PDF itself is not stored.
 
 ## 2. Extract facts, each with a quote
@@ -25,7 +25,7 @@ existing insurance. Every fact needs an exact quote and its page number.
 
 ## 3. Check every quote with code
 
-`evidence.py` looks for the quote on the page that the model named. It allows for line breaks and
+`services/evidence.py` looks for the quote on the page that the model named. It allows for line breaks and
 different quotation marks, but not for changed words. A quote that fails gets one repair attempt.
 Every failed attempt stays visible on the page.
 
@@ -60,7 +60,7 @@ again. Facts that remain unused are shown to the broker.
 
 ## 7. Score and rank
 
-`risk.py` multiplies severity (1 to 3) by likelihood (1 to 3). The model gives the first estimate on
+`models/risk.py` multiplies severity (1 to 3) by likelihood (1 to 3). The model gives the first estimate on
 a fixed scale, and the arithmetic is code.
 
 | Area | What it holds |
@@ -97,9 +97,9 @@ The agent does not check compliance with any of these. It uses them to frame the
 
 | Step | File |
 | --- | --- |
-| Workflow | [`graph.py`](../src/covergap/graph.py) |
-| Instructions to the model | [`prompts.py`](../src/covergap/prompts.py) |
-| Quote checks and cover rules | [`evidence.py`](../src/covergap/evidence.py) |
-| Risk index | [`risk.py`](../src/covergap/risk.py) |
-| Model provider | [`llm.py`](../src/covergap/llm.py) |
+| Workflow | [`services/analysis.py`](../src/covergap/services/analysis.py) |
+| Instructions to the model | [`services/prompts.py`](../src/covergap/services/prompts.py) |
+| Quote checks and cover rules | [`services/evidence.py`](../src/covergap/services/evidence.py) |
+| Risk index | [`models/risk.py`](../src/covergap/models/risk.py) |
+| Model provider | [`infrastructure/llm.py`](../src/covergap/infrastructure/llm.py) |
 | Labelled test cases and scorer | [`evals/`](../evals) |

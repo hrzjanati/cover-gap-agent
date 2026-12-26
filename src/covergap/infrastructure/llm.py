@@ -1,15 +1,14 @@
 """The only module that talks to a model provider."""
 
 import os
-from typing import Protocol, TypeVar
 
 import anthropic
 import openai
 from pydantic import BaseModel, ValidationError
 
-from .schemas import Usage
+from ..models.schemas import Usage
+from ..services.ports import LLM, ModelError, T
 
-T = TypeVar("T", bound=BaseModel)
 CLAUDE_MODEL = "claude-opus-5-6"
 DEEPSEEK_MODEL = "deepseek-v4.1-flash"
 AVALAI_URL = "https://api.avalai.ir/v1"
@@ -25,16 +24,6 @@ def strict_schema(schema: type[BaseModel]) -> dict:
             for field in node["properties"].values():
                 field.pop("default", None)
     return root
-
-
-class ModelError(RuntimeError):
-    pass
-
-
-class LLM(Protocol):
-    name: str
-
-    def structured(self, system: str, prompt: str, schema: type[T]) -> tuple[T, Usage]: ...
 
 
 class ClaudeLLM:

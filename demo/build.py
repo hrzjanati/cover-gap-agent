@@ -4,10 +4,10 @@ import sys
 from pathlib import Path
 
 from covergap.app import REAL_RUN, SAMPLE, STATIC
-from covergap.graph import analyse
-from covergap.ingest import read_pdf
-from covergap.store import Case
-from covergap.stub import StubLLM
+from covergap.infrastructure.pdf import read_pdf
+from covergap.infrastructure.stub import StubLLM
+from covergap.models.case import Case
+from covergap.services.analysis import analyse
 
 
 def build(target: Path) -> None:
@@ -17,6 +17,9 @@ def build(target: Path) -> None:
         raise SystemExit("index.html needs exactly one </head>")
     page = page.replace("</head>", '<script src="demo.js"></script>\n</head>')
     (target / "index.html").write_text(page)
+    (target / "static").mkdir(exist_ok=True)
+    for name in ("styles.css", "app.js"):
+        (target / "static" / name).write_text((STATIC / name).read_text())
     (target / "demo.js").write_text(Path(__file__).with_name("demo.js").read_text())
 
     documents = [

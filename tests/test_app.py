@@ -2,7 +2,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from covergap.app import SAMPLE, create_app
-from covergap.store import Store
+from covergap.infrastructure.store import Store
 
 
 @pytest.fixture

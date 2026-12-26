@@ -34,5 +34,11 @@ dev = [
 [tool.ruff]
 line-length = 100
 
+[tool.ruff.lint]
+extend-select = ["B", "C4", "I", "N", "RUF", "S", "SIM", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S603", "S607"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]

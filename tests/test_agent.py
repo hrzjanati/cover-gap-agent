@@ -5,12 +5,10 @@ from types import SimpleNamespace
 import pytest
 from run import score
 
-from covergap.evidence import INFERRED, check_fact, check_finding
-from covergap.graph import analyse, split
-from covergap.ingest import IngestError, read_pdf
-from covergap.llm import AvalAILLM
-from covergap.prompts import EXTRACT_SYSTEM, REVIEW_SYSTEM
-from covergap.schemas import (
+from covergap.infrastructure.llm import AvalAILLM
+from covergap.infrastructure.pdf import read_pdf
+from covergap.infrastructure.stub import ASSESSMENT, StubLLM
+from covergap.models.schemas import (
     Document,
     DraftAssessment,
     DraftFact,
@@ -20,7 +18,10 @@ from covergap.schemas import (
     Page,
     Usage,
 )
-from covergap.stub import ASSESSMENT, StubLLM
+from covergap.services.analysis import analyse, split
+from covergap.services.evidence import INFERRED, check_fact, check_finding
+from covergap.services.ports import DocumentError
+from covergap.services.prompts import EXTRACT_SYSTEM, REVIEW_SYSTEM
 
 DOC = Document(
     id="D1",
@@ -160,7 +161,7 @@ def test_scorer_reports_misses_and_leaks(fennbridge):
 def test_gold_evidence_exists_in_the_documents():
     from run import load_case
 
-    from covergap.evidence import normalise
+    from covergap.services.evidence import normalise
 
     gold = json.loads((Path(__file__).parents[1] / "evals/gold.json").read_text())
     for name, target in gold.items():
@@ -170,7 +171,7 @@ def test_gold_evidence_exists_in_the_documents():
 
 
 def test_non_pdf_is_refused():
-    with pytest.raises(IngestError, match="not a PDF"):
+    with pytest.raises(DocumentError, match="not a PDF"):
         read_pdf(b"hello", "x.pdf", "D1")
 
 

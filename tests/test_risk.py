@@ -1,6 +1,6 @@
-from covergap.risk import profile
-from covergap.schemas import Finding
-from covergap.stub import ASSESSMENT
+from covergap.infrastructure.stub import ASSESSMENT
+from covergap.models.risk import profile
+from covergap.models.schemas import Finding
 
 
 def finding(**changes):

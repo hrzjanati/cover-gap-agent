@@ -7,3 +7,9 @@ data/
 .ruff_cache/
 dist/
 site/
+.DS_Store
+.env.*
+!.env.example
+.coverage
+.idea/
+.vscode/

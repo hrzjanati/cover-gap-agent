@@ -3,7 +3,7 @@
 import re
 import unicodedata
 
-from .schemas import (
+from ..models.schemas import (
     Cover,
     CoverStatus,
     Document,

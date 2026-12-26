@@ -1,4 +1,4 @@
-from covergap.progress import Progress
+from covergap.services.progress import Progress
 
 
 def test_percent_never_moves_back_and_time_left_shrinks():

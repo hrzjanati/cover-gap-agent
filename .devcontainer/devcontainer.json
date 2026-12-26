@@ -1,6 +1,7 @@
 {
   "name": "Cover gap agent",
   "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "features": { "ghcr.io/devcontainers/features/sshd:1": {} },
   "postCreateCommand": "pip install --user uv && ~/.local/bin/uv sync --locked",
   "postAttachCommand": "~/.local/bin/uv run covergap",
   "containerEnv": { "COVERGAP_HOSTS": "localhost,127.0.0.1,*.app.github.dev" },

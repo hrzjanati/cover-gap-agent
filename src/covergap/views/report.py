@@ -1,7 +1,7 @@
 """Markdown report. Only findings a broker accepted are included."""
 
-from .schemas import Decision, Module
-from .store import Case
+from ..models.case import Case
+from ..models.schemas import Decision, Module
 
 
 def _label(value: str) -> str:

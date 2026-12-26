@@ -9,11 +9,11 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from covergap.graph import analyse
-from covergap.ingest import read_pdf
-from covergap.llm import default_llm
-from covergap.schemas import Analysis
-from covergap.store import Case
+from covergap.infrastructure.llm import default_llm
+from covergap.infrastructure.pdf import read_pdf
+from covergap.models.case import Case
+from covergap.models.schemas import Analysis
+from covergap.services.analysis import analyse
 
 
 def cited_only(analysis: Analysis) -> Analysis:

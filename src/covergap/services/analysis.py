@@ -6,11 +6,7 @@ from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from . import prompts
-from .evidence import check_fact, check_finding, rank, unused_workforce
-from .llm import LLM
-from .progress import Progress
-from .schemas import (
+from ..models.schemas import (
     Analysis,
     Document,
     DraftAssessment,
@@ -22,6 +18,10 @@ from .schemas import (
     RejectedFact,
     Usage,
 )
+from . import prompts
+from .evidence import check_fact, check_finding, rank, unused_workforce
+from .ports import LLM
+from .progress import Progress
 
 PART_CHARS = 40_000  # long reports are read in parts, so details in the middle are not skipped
 WORKERS = 8

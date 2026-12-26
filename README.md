@@ -135,7 +135,15 @@ scored.
   the case. Uploaded PDFs are not kept.
 - It does not price risk, confirm cover or give advice.
 
+## Architecture
+
+MVC in clean architecture layers: `models`, `services`, `views`, `controllers` and `infrastructure`.
+Imports point inwards, and a test enforces it. See [Architecture](docs/architecture.md) and
+[all documentation](docs/README.md).
+
 ## Development
+
+Read [RULES.md](RULES.md) first.
 
 ```bash
 uv run pytest

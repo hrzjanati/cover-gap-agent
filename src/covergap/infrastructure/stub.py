@@ -4,8 +4,8 @@ This is NOT model output. It lets people open the interface and lets tests run w
 One quote is wrong on purpose, to show the evidence check rejecting it.
 """
 
-from .prompts import EXTRACT_SYSTEM
-from .schemas import DraftAssessment, DraftFacts, Usage
+from ..models.schemas import DraftAssessment, DraftFacts, Usage
+from ..services.prompts import EXTRACT_SYSTEM
 
 W, O = "workforce", "operations"
 
