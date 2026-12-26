@@ -5,76 +5,128 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cover gap agent</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f7f5,#151816);--panel:light-dark(#fff,#1d211f);
---ink:light-dark(#1b211e,#e8ece9);--soft:light-dark(#5b655f,#a0aaa4);--line:light-dark(#dce1dd,#323835);
---accent:light-dark(#0b5d4a,#6fcfb3);--on:light-dark(#fff,#10231d);--mark:light-dark(#ffe58a,#6b5711);
---bad:light-dark(#a3301c,#f29a86);--warn:light-dark(#7d5300,#e6bd68)}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
-header,main{max-width:1240px;margin:auto;padding:20px}
-header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-h1{font-size:20px;margin:0}h2{font-size:16px;margin:26px 0 10px}h3{font-size:15px;margin:0;line-height:1.35}
-p{margin:6px 0}.soft{color:var(--soft)}.small{font-size:13px}
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6f8,#121416);--panel:light-dark(#fff,#1b1e21);--sunk:light-dark(#eef1f5,#24282c);
+--ink:light-dark(#1a1f26,#e9ecef);--soft:light-dark(#566170,#a3acb6);--line:light-dark(#d9dfe6,#343a40);
+--accent:light-dark(#1b64be,#84b9f3);--on:light-dark(#fff,#0f1c2b);--mark:light-dark(#ffe58a,#6b5711);
+--warn:light-dark(#8a5200,#f0bd62);--bad:light-dark(#a92a2b,#f2a09f);--good:light-dark(#006c10,#6fd07d);
+--s1:light-dark(#cce3fd,#0e3d7e);--s2:light-dark(#b6d5f8,#0f4a96);--s3:light-dark(#84b9f3,#1757ac);
+--s4:light-dark(#519ced,#2370cd);--s6:light-dark(#2370cd,#6aabf1);--s9:light-dark(#0f4a96,#b6d5f8);
+--lo:light-dark(#14202e,#fff);--hi:light-dark(#fff,#0f1c2b)}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.wrap{max-width:1280px;margin:auto;padding:0 20px}
+header{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:64px;padding-block:8px;flex-wrap:wrap}
+main{padding-block:24px 64px}
+h1{font-size:18px;margin:0}h2{font-size:20px;margin:36px 0 12px;line-height:1.3}h3{font-size:17px;margin:0;line-height:1.35}
+p{margin:8px 0}.soft{color:var(--soft)}.small{font-size:14px}.num{font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.between{justify-content:space-between}
 button,input,textarea{font:inherit;color:inherit}
-button{border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:7px 13px;cursor:pointer}
-button:hover{border-color:var(--accent)}button:disabled{opacity:.5;cursor:default}
+button,summary{min-height:44px;cursor:pointer}
+button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 16px;transition:background-color .15s,border-color .15s}
+button:hover{border-color:var(--accent)}button:active{background:var(--sunk)}button:disabled{opacity:.55;cursor:default}
 button.primary,button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-input,textarea{width:100%;border:1px solid var(--line);border-radius:7px;background:var(--bg);padding:8px 10px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
-.start{display:grid;gap:16px;grid-template-columns:1fr 1fr}.start label{display:block;margin:10px 0}
-.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
-.source{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
-.finding{margin-bottom:12px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.meta{margin:6px 0 10px;font-size:13px;color:var(--soft)}
-.status-not_evidenced{color:var(--bad);font-weight:600}.status-unclear{color:var(--warn);font-weight:600}
-.status-evidenced{color:var(--accent);font-weight:600}
-.cite{display:block;width:100%;text-align:left;margin-top:6px;font-size:13px;padding:7px 10px}
-.cite span{color:var(--soft)}.actions{margin-top:12px}.actions textarea{margin-top:8px;min-height:38px;resize:vertical}
-.page{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}mark{background:var(--mark);color:inherit;padding:1px 0}
-.notice{border-left:3px solid var(--warn);padding:6px 12px;margin:0 0 16px}
-.error{color:var(--bad)}ul{padding-left:20px;margin:6px 0}.case{display:flex;gap:8px;margin-top:8px}.case button:first-child{flex:1;text-align:left}
-@media(max-width:820px){.cols,.start{grid-template-columns:minmax(0,1fr)}.source{position:static;max-height:none}}
-a{color:var(--accent)}
-#progress{margin-bottom:16px}progress{width:100%;height:10px;accent-color:var(--accent);margin:10px 0 4px}
-#pct{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input,textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:10px 12px;min-height:44px}
+label{display:block;margin:14px 0;font-weight:600}label input,label textarea{font-weight:400;margin-top:6px}
+a{color:var(--accent)}ul,ol{padding-left:22px;margin:8px 0}li+li{margin-top:8px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.start{display:grid;gap:20px;grid-template-columns:1fr 1fr;align-items:start}
+.case{display:flex;gap:8px;margin-top:8px}.case button:first-child{flex:1;text-align:left}
+.notice{border-left:3px solid var(--warn);padding:4px 14px;margin:0 0 20px;max-width:75ch}
+.error{color:var(--bad)}#message:not(:empty){margin:0 0 20px}
+progress{width:100%;height:10px;accent-color:var(--accent);margin:10px 0 4px}
+.big{font-size:44px;font-weight:650;line-height:1.1}
+.risk{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+.risk h3{margin-bottom:12px}
+.gauge{margin-top:14px}.gauge .track{height:8px;border-radius:4px;background:var(--sunk);overflow:hidden;margin-top:6px}
+.gauge .fill{height:100%;border-radius:0 4px 4px 0;background:var(--s6)}
+.matrix{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed;font-size:14px}
+.matrix th{font-weight:500;color:var(--soft);padding:4px;text-align:center}.matrix tbody th{text-align:right;width:70px;padding-right:8px}
+.matrix td{padding:0;height:60px;border-radius:6px;text-align:center}
+.matrix button{width:100%;height:60px;border:0;border-radius:6px;background:none;color:inherit;font-weight:650;font-size:18px;padding:0}
+.matrix button:hover{box-shadow:inset 0 0 0 2px var(--ink)}.matrix button[aria-pressed=true]{background:none;color:inherit;box-shadow:inset 0 0 0 3px var(--ink)}
+.c1{background:var(--s1);color:var(--lo)}.c2{background:var(--s2);color:var(--lo)}.c3{background:var(--s3);color:var(--lo)}
+.c4{background:var(--s4);color:light-dark(#0f1c2b,#fff)}.c6{background:var(--s6);color:var(--hi)}.c9{background:var(--s9);color:var(--hi)}
+#tip{position:fixed;z-index:9;max-width:300px;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:8px;font-size:14px;pointer-events:none}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.source{position:sticky;top:84px;max-height:calc(100vh - 104px);overflow:auto}
+.finding{margin-bottom:16px;scroll-margin-top:84px}.finding.done{border-left:4px solid var(--good)}.finding.no{border-left:4px solid var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tag{font-size:14px;background:var(--sunk);border-radius:6px;padding:3px 9px}
+.tag.unclear,.tag.not_evidenced{color:var(--warn)}.tag.evidenced{color:var(--good)}
+.ask{background:var(--sunk);border-radius:8px;padding:10px 14px;margin:12px 0}
+details{border-top:1px solid var(--line);margin-top:12px}summary{display:flex;align-items:center;font-weight:600;color:var(--accent)}
+summary::before{content:"";width:8px;height:8px;border:solid;border-width:0 2px 2px 0;transform:rotate(-45deg);margin:0 12px 0 4px;transition:transform .15s}
+details[open]>summary::before{transform:rotate(45deg)}
+.cite{display:block;width:100%;text-align:left;margin-top:8px;font-size:14px}.cite span{color:var(--soft);font-weight:600}
+.actions{border-top:1px solid var(--line);margin-top:12px;padding-top:14px}
+.page{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}mark{background:var(--mark);color:inherit;padding:1px 0}
+@media(max-width:1000px){.risk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#groups{grid-column:1/-1}}
+@media(max-width:820px){.risk,.cols,.start{grid-template-columns:minmax(0,1fr)}#groups{grid-column:auto}.source{position:static;max-height:none}.wrap{padding-inline:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header>
-  <div><h1>Cover gap agent</h1><div class="soft small">Finds possible cover gaps. Every claim links to its source page.</div></div>
+<header><div class="wrap">
+  <div><h1>Cover gap agent</h1><div class="soft small">Weak points, the cover they touch and the page that proves it</div></div>
   <div class="row"><button id="home" hidden>All cases</button><button id="report" hidden>Open report</button>
   <button id="approve" class="primary" hidden>Sign off</button></div>
-</header>
-<main>
-  <p id="message" role="status" class="error"></p>
-  <section id="progress" class="panel" hidden>
-    <div class="row" style="justify-content:space-between"><h3 id="stage"></h3><span id="pct"></span></div>
+</div></header>
+<main class="wrap">
+  <p id="message" role="alert" class="error"></p>
+  <section id="progress" class="panel" style="margin-bottom:20px" hidden>
+    <div class="row between"><h3 id="stage"></h3><span id="pct" class="num" style="font-size:24px;font-weight:650"></span></div>
     <progress id="bar" max="100" aria-labelledby="stage"></progress>
-    <div class="row small soft" style="justify-content:space-between"><span id="left"></span><span id="elapsed"></span></div>
+    <div class="row small soft between num"><span id="left"></span><span id="elapsed"></span></div>
     <p class="small soft">You can leave this page open or reload it. The analysis keeps running and the result is saved.</p>
   </section>
   <section id="start" class="start">
-    <form id="upload" class="panel"><h3>New case</h3>
-      <label>Company <input name="company" required maxlength="200"></label>
-      <label>PDFs: annual report, HSE reports, insurance schedule <input name="files" type="file" accept="application/pdf" multiple required></label>
+    <form id="upload" class="panel"><h3>Analyse a company</h3>
+      <label>Company name<input name="company" required maxlength="200" autocomplete="off"></label>
+      <label>PDF documents<input name="files" type="file" accept="application/pdf" multiple required aria-describedby="help"></label>
+      <p id="help" class="soft small">Use the annual report. Add HSE reports and the insurance schedule if you have them. Up to 6 files.</p>
       <button class="primary">Analyse documents</button>
       <p class="soft small">Text is sent to the configured model provider. Upload only documents you may share.</p></form>
-    <div class="panel"><h3>Cases</h3>
-      <p class="soft small">Neither example needs an API key. The first is a saved model run on a public report. The second is a fictional company with hand-written findings.</p>
-      <div class="row"><button id="real" class="primary">Open Cranswick 2026 run</button><button id="sample">Open fictional sample</button></div><div id="cases"></div></div>
+    <div class="panel"><h3>Open an example</h3>
+      <p class="soft small">No API key needed. Cranswick is a saved model run on a public report. The other is a fictional company with hand-written findings.</p>
+      <div class="row"><button id="real" class="primary">Cranswick 2026</button><button id="sample">Fictional sample</button></div>
+      <div id="saved" hidden><h3 style="margin-top:24px">Your cases</h3><div id="cases"></div></div></div>
   </section>
   <section id="case" hidden>
-    <p id="stub" class="notice small">Sample mode: these findings were written by hand to show the interface. They are not model output.</p>
-    <p id="public" class="notice small">Saved model run on a public annual report. "Not evidenced" means that this report does not mention the cover. It does not mean that the company is uninsured.</p>
-    <h2 id="company" style="margin-top:0"></h2><div id="summary" class="soft small"></div>
+    <div class="row between"><div><h2 id="company" style="margin:0;font-size:26px"></h2><div id="summary" class="soft small"></div></div>
+      <div id="reviewed" class="small num"></div></div>
+    <p id="stub" class="notice small" style="margin-top:16px">Sample mode: these findings were written by hand to show the interface. They are not model output.</p>
+    <p id="public" class="notice small" style="margin-top:16px">Saved model run on a public annual report. "Not found in these documents" means only that this report does not mention the cover. It does not mean that the company is uninsured.</p>
+    <h2>Risk at a glance</h2>
+    <div class="risk">
+      <div class="panel" id="gauges"></div>
+      <div class="panel"><h3>Severity and likelihood</h3><div id="matrix"></div></div>
+      <div class="panel" id="groups"></div></div>
+    <details class="small"><summary>How this is scored, and which standards apply</summary>
+      <p>Severity (1 to 3) times likelihood (1 to 3), first estimated by the model from what the documents say. High severity means death, permanent harm or a loss that could stop a site. High likelihood means incidents repeat or rise, or a control is failing. Each index is the average of the three worst findings, as a share of the maximum. 60 or more is high caution, 30 or more is extra care. Rejected findings do not count. The index ranks what to look at first. <strong>It is not the probability of an accident or a claim.</strong></p>
+      <ul><li><a href="https://www.legislation.gov.uk/ukpga/1974/37/section/2" target="_blank" rel="noopener">Health and Safety at Work etc. Act 1974, section 2</a>: the employer's general duty to employees in Great Britain.</li>
+      <li><a href="https://www.legislation.gov.uk/uksi/1999/3242/regulation/3" target="_blank" rel="noopener">Management of Health and Safety at Work Regulations 1999, regulation 3</a>: a suitable and sufficient risk assessment, for employees and for others affected by the work.</li>
+      <li><a href="https://www.hse.gov.uk/simple-health-safety/risk/steps-needed-to-manage-risk.htm" target="_blank" rel="noopener">HSE, managing risks at work</a>: judge how likely harm is and how serious it could be.</li>
+      <li><a href="https://www.hse.gov.uk/riddor/types-of-reportable-incidents.htm" target="_blank" rel="noopener">RIDDOR</a>: injuries, diseases and dangerous occurrences that must be reported.</li>
+      <li><a href="https://www.iso.org/insights/iso-45001-explained" target="_blank" rel="noopener">ISO 45001</a>: the international standard for safety management systems. Certification is voluntary.</li>
+      <li><a href="https://www.ilo.org/topics-and-sectors/safety-and-health-work/safe-and-healthy-working-environment-fundamental-principle-and-right-work" target="_blank" rel="noopener">ILO Conventions 155 and 187</a>: the global baseline for a safe and healthy workplace.</li></ul>
+      <p>This tool does not check legal compliance and does not replace the employer's own risk assessment.</p></details>
+    <div id="top"></div>
+    <h2>Findings</h2>
+    <div class="row" id="filters" role="group" aria-label="Filter findings" style="margin-bottom:16px"></div>
     <div class="cols"><div id="findings"></div>
       <aside class="panel source" aria-live="polite"><h3 id="srcTitle">Source</h3><div id="srcText" class="page soft">Select a quote to see it on its page.</div></aside></div>
   </section>
 </main>
+<div id="tip" role="tooltip" hidden></div>
 <script>
-const $=id=>document.getElementById(id);let current=null;
-const words=s=>s.replaceAll('_',' ');
+const $=id=>document.getElementById(id);let current=null,filter='all',cell=null;const opened=new Set();
+const words=s=>s.replaceAll('_',' '),cap=s=>s[0].toUpperCase()+s.slice(1);
+const cover={evidenced:'evidenced',unclear:'unclear',not_evidenced:'not found in these documents'};
+const LEVELS={low:1,medium:2,high:3},GOODS=['product_liability','stock_deterioration','marine_cargo'];
+const AREA={people:'People (HSE)',goods:'Goods and products',operations:'Sites and operations'};
+const area=f=>f.module==='workforce'?'people':GOODS.includes(f.cover)?'goods':'operations';
 function el(tag,props={},...kids){const n=Object.assign(document.createElement(tag),props);n.append(...kids.filter(k=>k!=null));return n}
 async function api(path,options={}){
   const r=await fetch(path,options);
@@ -83,60 +135,102 @@ async function api(path,options={}){
 async function act(button,label,work){
   const old=button?.textContent;$('message').textContent='';
   if(button){button.disabled=true;button.textContent=label}
-  try{await work()}catch(e){$('message').textContent=e.message}
+  try{await work()}catch(e){$('message').textContent=e.message;scrollTo(0,0)}
   finally{if(button?.isConnected){button.disabled=false;button.textContent=old}}
   if(current)syncHeader()}
 function syncHeader(){
-  const pending=current?current.analysis.findings.filter(f=>f.decision==='pending').length:0;
+  const all=current?.analysis.findings??[],pending=all.filter(f=>f.decision==='pending').length;
   $('home').hidden=!current;$('report').hidden=!current?.approved_at;
   $('approve').hidden=!current||!!current.approved_at;
-  $('approve').disabled=pending>0;$('approve').textContent=pending?`${pending} left to review`:'Sign off'}
+  $('approve').disabled=pending>0;$('approve').textContent=pending?`${pending} left to review`:'Sign off';
+  $('reviewed').textContent=`${all.length-pending} of ${all.length} reviewed`}
 async function home(){
   current=null;$('case').hidden=true;$('start').hidden=false;syncHeader();
-  $('cases').replaceChildren(...(await api('/api/cases')).map(c=>el('div',{className:'case'},
-    el('button',{textContent:`${c.company}: ${c.findings} findings${c.approved?', signed off':''}`,onclick:async()=>show(await api('/api/cases/'+c.id))}),
-    el('button',{textContent:'Delete',onclick:async()=>{if(confirm(`Delete ${c.company}?`)){await api('/api/cases/'+c.id,{method:'DELETE'});home()}}}))))}
+  const cases=await api('/api/cases');$('saved').hidden=!cases.length;
+  $('cases').replaceChildren(...cases.map(c=>{
+    const del=el('button',{textContent:'Delete',onclick:async()=>{if(confirm(`Delete ${c.company}?`)){await api('/api/cases/'+c.id,{method:'DELETE'});home()}}});
+    del.setAttribute('aria-label','Delete '+c.company);
+    return el('div',{className:'case'},el('button',{textContent:`${c.company}: ${c.findings} findings${c.approved?', signed off':''}`,onclick:async()=>show(await api('/api/cases/'+c.id))}),del)}))}
 function openSource(fact){
   const doc=current.documents.find(d=>d.id===fact.doc_id),text=doc.pages.find(p=>p.number===fact.page)?.text;
-  if(text===undefined){$('srcTitle').textContent=`${doc.name}, page ${fact.page}`;$('srcText').className='page';
-    $('srcText').replaceChildren(el('mark',{textContent:fact.quote}),'\n\n',el('a',{href:`${doc.source_url}#page=${fact.page}`,target:'_blank',rel:'noopener',textContent:`Open page ${fact.page} of the published PDF`}));return}
-  const pattern=fact.quote.trim().split(/\s+/).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/['\u2018\u2019]/g,"['\u2018\u2019]")).join('\\s+');
-  const hit=text.match(new RegExp(pattern,'i'));
   $('srcTitle').textContent=`${doc.name}, page ${fact.page}`;$('srcText').className='page';
-  if(hit){const m=el('mark',{textContent:hit[0]});$('srcText').replaceChildren(text.slice(0,hit.index),m,text.slice(hit.index+hit[0].length))}
-  else $('srcText').textContent=text;
-  $('srcTitle').parentElement.scrollIntoView({block:'nearest'})}
+  if(text===undefined)$('srcText').replaceChildren(el('mark',{textContent:fact.quote}),'\n\n',el('a',{href:`${doc.source_url}#page=${fact.page}`,target:'_blank',rel:'noopener',textContent:`Open page ${fact.page} of the published PDF`}));
+  else{
+    const pattern=fact.quote.trim().split(/\s+/).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/['\u2018\u2019]/g,"['\u2018\u2019]")).join('\\s+');
+    const hit=text.match(new RegExp(pattern,'i'));
+    if(hit)$('srcText').replaceChildren(text.slice(0,hit.index),el('mark',{textContent:hit[0]}),text.slice(hit.index+hit[0].length));
+    else $('srcText').textContent=text}
+  const pane=$('srcTitle').parentElement;
+  if(matchMedia('(max-width:820px)').matches)pane.scrollIntoView();else pane.scrollTop=Math.max(0,($('srcText').querySelector('mark')?.offsetTop??0)-80)}
+function gaugeRow(name,g){
+  const fill=el('div',{className:'fill'});fill.style.width=(g.index??0)+'%';
+  return el('div',{className:'gauge'},el('div',{className:'row between small'},el('span',{textContent:name}),
+    el('span',{className:'num'},g.index==null?(g.findings?'Not scored':'No findings'):el('strong',{textContent:g.index+'%'}),g.index==null?'':` ${g.caution}`)),el('div',{className:'track'},fill))}
+function tip(target,text){
+  const on=()=>{const b=target.getBoundingClientRect();$('tip').textContent=text;$('tip').hidden=false;
+    const w=$('tip').offsetWidth,h=$('tip').offsetHeight;
+    $('tip').style.left=Math.max(8,Math.min(innerWidth-w-8,b.left+b.width/2-w/2))+'px';$('tip').style.top=(b.top-h-8<8?b.bottom+8:b.top-h-8)+'px'};
+  target.onmouseenter=target.onfocus=on;target.onmouseleave=target.onblur=()=>$('tip').hidden=true}
+function renderRisk(){
+  const r=current.risk,o=r.overall;
+  $('gauges').replaceChildren(el('h3',{textContent:'Risk index'}),el('div',{className:'row'},el('span',{className:'big num',textContent:o.index==null?'-':o.index+'%'}),
+    el('span',{className:'small',textContent:cap(o.caution)+' overall'})),
+    ...r.areas.map(g=>gaugeRow(AREA[g.name],g)),el('p',{className:'small soft',textContent:'A ranking aid. Not the probability of an accident.'}));
+  const live=current.analysis.findings.filter(f=>f.decision!=='rejected'),table=el('table',{className:'matrix'});
+  const names=['low','medium','high'];
+  table.append(el('thead',{},el('tr',{},el('th',{scope:'col',textContent:'Severity'}),...names.map(n=>el('th',{scope:'col',textContent:cap(n)})))));
+  table.append(el('tbody',{},...[...names].reverse().map(s=>el('tr',{},el('th',{scope:'row',textContent:cap(s)}),...names.map(l=>{
+    const here=live.filter(f=>f.severity===s&&f.likelihood===l),td=el('td',{className:'c'+LEVELS[s]*LEVELS[l]});
+    if(here.length){const key=s+l,b=el('button',{textContent:here.length,onclick:()=>{cell=cell===key?null:key;$('tip').hidden=true;render()}});
+      b.setAttribute('aria-pressed',cell===key);b.setAttribute('aria-label',`${here.length} findings, severity ${s}, likelihood ${l}. Filter the list`);
+      tip(b,here.map(f=>f.title).slice(0,5).join('; ')+(here.length>5?`; and ${here.length-5} more`:''));td.append(b)}
+    return td})))));
+  $('matrix').replaceChildren(table,el('p',{className:'small soft',style:'text-align:center',textContent:'Likelihood across. Select a number to filter the findings.'}),
+    ...(r.unscored?[el('p',{className:'small soft',textContent:`${r.unscored} not placed, because a level is unknown.`})]:[]));
+  $('groups').replaceChildren(el('h3',{textContent:'Care needed by job group'}),
+    ...(r.job_groups.length?r.job_groups.slice(0,6).map(g=>gaugeRow(g.name,g)):[el('p',{className:'soft',textContent:'No workforce findings.'})]),
+    ...(r.job_groups.length>6?[el('p',{className:'small soft',textContent:`${r.job_groups.length-6} more in the findings below.`})]:[]))}
 function card(f){
   const facts=Object.fromEntries(current.analysis.facts.map(x=>[x.id,x]));
-  const cites=[['Exposure',f.risk_fact_ids],['Control',f.control_fact_ids],['Cover',f.cover_fact_ids]].flatMap(([k,ids])=>ids.map(id=>{
-    const x=facts[id];return el('button',{className:'cite',onclick:()=>openSource(x)},el('span',{textContent:`${k}, p. ${x.page}: `}),x.quote)}));
-  const note=el('textarea',{value:f.broker_note,placeholder:'Broker note (optional)',maxLength:2000});note.setAttribute('aria-label','Broker note for '+f.title);
+  const cites=[['Weak point',f.risk_fact_ids],['Control',f.control_fact_ids],['Policy',f.cover_fact_ids]].flatMap(([k,ids])=>ids.map(id=>{
+    const x=facts[id];return el('button',{className:'cite',onclick:()=>openSource(x)},el('span',{textContent:`${k}, page ${x.page}: `}),x.quote)}));
+  const note=el('textarea',{value:f.broker_note,maxLength:2000,rows:2});
   const save=decision=>act(null,'',async()=>{current=await api(`/api/cases/${current.id}/findings/${f.id}`,{method:'PATCH',headers:{'content-type':'application/json'},body:JSON.stringify({decision,broker_note:note.value})});render()});
   const choice=(d,t)=>{const b=el('button',{textContent:t,onclick:()=>save(d)});b.setAttribute('aria-pressed',f.decision===d);return b};
   note.onchange=()=>{if(note.value!==f.broker_note)save(f.decision)};
-  return el('article',{className:'panel finding'},el('h3',{textContent:f.title}),
-    el('div',{className:'meta'},el('span',{className:'status-'+f.cover_status,textContent:`${words(f.cover)}: ${words(f.cover_status)}`}),
-      ` · severity ${f.severity} · likelihood ${f.likelihood}${f.job_group?' · '+f.job_group:''}`),
-    el('p',{textContent:f.rationale}),el('p',{className:'soft',textContent:'Possible loss: '+f.potential_loss}),
-    f.question?el('p',{textContent:'Ask the client: '+f.question}):null,
-    ...f.warnings.map(w=>el('p',{className:'small error',textContent:w})),...cites,
-    el('div',{className:'actions'},el('div',{className:'row'},choice('accepted','Accept'),choice('rejected','Reject')),note))}
+  const evidence=el('details',{open:opened.has(f.id),ontoggle:e=>e.target.open?opened.add(f.id):opened.delete(f.id)},el('summary',{textContent:`Evidence: ${cites.length} ${cites.length===1?'quote':'quotes'}`}),...cites);
+  return el('article',{className:'panel finding '+({accepted:'done',rejected:'no'}[f.decision]??''),id:f.id},el('h3',{textContent:f.title}),
+    el('div',{className:'tags'},el('span',{className:'tag '+f.cover_status,textContent:`${cap(words(f.cover))}: ${cover[f.cover_status]}`}),
+      el('span',{className:'tag',textContent:`Severity ${f.severity}, likelihood ${f.likelihood}`}),f.job_group?el('span',{className:'tag',textContent:f.job_group}):null),
+    el('p',{textContent:f.rationale}),el('p',{},el('strong',{textContent:'Possible loss: '}),f.potential_loss),
+    f.broker_angle?el('p',{},el('strong',{textContent:'Why raise it: '}),f.broker_angle):null,
+    f.question?el('div',{className:'ask'},el('strong',{textContent:'Ask the client: '}),f.question):null,
+    f.note?el('p',{className:'small soft',textContent:f.note}):null,
+    ...f.warnings.map(w=>el('p',{className:'small soft',textContent:'Check: '+w})),evidence,
+    el('div',{className:'actions'},el('div',{className:'row'},choice('accepted','Accept'),choice('rejected','Reject')),el('label',{className:'small'},'Broker note (optional)',note)))}
 function render(){
   const a=current.analysis;$('stub').hidden=!a.engine.startsWith('stub');$('public').hidden=!current.documents.some(d=>d.source_url);$('company').textContent=current.company;
   $('summary').textContent=`${a.findings.length} findings from ${a.facts.length} verified facts. ${a.rejected_facts.length} ${a.rejected_facts.length===1?'quote':'quotes'} failed the evidence check. Engine: ${a.engine}.`;
-  const out=[];
-  for(const [m,t] of [['workforce','Workforce and HSE'],['operations','Assets and operations']]){
-    const list=a.findings.filter(f=>f.module===m);if(list.length)out.push(el('h2',{textContent:t}),...list.map(card))}
-  const list=(t,items)=>items.length?[el('h2',{textContent:t}),el('div',{className:'panel'},el('ul',{},...items.map(i=>el('li',{textContent:i}))))]:[];
-  out.push(...list('Missing information',a.missing_information),
+  renderRisk();
+  const top=a.findings.filter(f=>f.broker_angle&&f.decision!=='rejected').slice(0,3);
+  $('top').replaceChildren(...(top.length?[el('h2',{textContent:'Start the conversation here'}),el('ol',{className:'panel',style:'padding-left:44px;margin:0'},
+    ...top.map(f=>el('li',{},el('a',{href:'#'+f.id,textContent:f.title,onclick:()=>{filter='all';cell=null;render()}}),el('div',{className:'small',textContent:f.broker_angle}))))]:[]));
+  const pick=(key,label)=>{const n=key==='all'?a.findings.length:a.findings.filter(f=>area(f)===key).length;
+    const b=el('button',{textContent:`${label} (${n})`,onclick:()=>{filter=key;cell=null;render()}});b.setAttribute('aria-pressed',filter===key&&!cell);return b};
+  $('filters').replaceChildren(pick('all','All'),...Object.entries(AREA).map(([k,l])=>pick(k,l)));
+  const shown=a.findings.filter(f=>cell?f.decision!=='rejected'&&f.severity+f.likelihood===cell:filter==='all'||area(f)===filter);
+  const list=(t,items)=>items.length?[el('details',{className:'panel',style:'margin-bottom:12px;padding-block:6px'},el('summary',{textContent:`${t} (${items.length})`}),el('ul',{},...items.map(i=>el('li',{textContent:i}))))]:[];
+  $('findings').replaceChildren(...shown.map(card),...(shown.length?[]:[el('p',{className:'soft',textContent:'No findings here.'})]),
+    ...list('Missing information',a.missing_information),
+    ...list('Workforce facts that no finding uses',(a.unused_workforce_fact_ids||[]).map(id=>a.facts.find(f=>f.id===id)).filter(Boolean).map(x=>`${x.statement} (page ${x.page})`)),
     ...list('Rejected by the evidence check',[...a.rejected_facts.map(r=>`"${r.fact.quote}": ${r.reason}`),...a.dropped_findings]),
     ...list('Pages without readable text',current.documents.flatMap(d=>d.pages.filter(p=>p.text.trim().length<20).map(p=>`${d.name}, page ${p.number}`))));
-  $('findings').replaceChildren(...out);syncHeader()}
-function show(c){current=c;$('start').hidden=true;$('case').hidden=false;$('srcTitle').textContent='Source';
+  syncHeader()}
+function show(c){current=c;filter='all';cell=null;opened.clear();$('start').hidden=true;$('case').hidden=false;$('srcTitle').textContent='Source';
   $('srcText').className='page soft';$('srcText').textContent='Select a quote to see it on its page.';render();scrollTo(0,0)}
 const clock=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
-const stages={reading:p=>`Reading the documents: ${p.done} of ${p.total} parts done`,
-  repairing:()=>'Checking quotes that did not match',assessing:()=>'Comparing risks with insurance cover'};
+const stages={reading:p=>`Reading the documents: ${p.done} of ${p.total} parts done`,repairing:()=>'Checking quotes that did not match',
+  assessing:()=>'Linking weak points to insurance cover',reviewing:()=>'Checking for missed job groups'};
 function draw(p){
   $('stage').textContent=p.total?stages[p.stage](p):'Opening the files';
   $('pct').textContent=`${p.percent}%`;$('bar').value=p.percent;$('elapsed').textContent=`${clock(p.elapsed)} elapsed`;
@@ -156,7 +250,7 @@ async function watch(uploading){  // follows the running analysis, also after a 
       if(uploading&&!uploading.active)break;
       await new Promise(r=>setTimeout(r,1000))}
   }finally{watching=false;$('progress').hidden=true}}
-$('home').onclick=home;
+$('home').onclick=()=>act(null,'',home);
 $('sample').onclick=e=>act(e.target,'Opening',async()=>show(await api('/api/sample',{method:'POST'})));
 $('real').onclick=e=>act(e.target,'Opening',async()=>show(await api('/api/sample/real',{method:'POST'})));
 $('upload').onsubmit=e=>{e.preventDefault();act(e.submitter,'Analysing',async()=>{

@@ -7,7 +7,7 @@ from typing import TypedDict
 from langgraph.graph import END, START, StateGraph
 
 from . import prompts
-from .evidence import check_fact, check_finding
+from .evidence import check_fact, check_finding, rank, unused_workforce
 from .llm import LLM
 from .progress import Progress
 from .schemas import (
@@ -124,25 +124,48 @@ def build_graph(llm: LLM, progress: Progress):
         result, used = llm.structured(prompts.ASSESS_SYSTEM, prompt, DraftAssessment)
         return {"assessment": result, "usage": state["usage"].add(used)}
 
+    def review(state: State) -> State:
+        """Second look at workforce facts that no finding cites, so no job group is lost."""
+        assessment = state["assessment"]
+        unused = unused_workforce(assessment.findings, state["facts"])
+        if not unused:
+            return {}
+        progress.enter("reviewing")
+        # Only workforce and policy facts matter here.
+        facts = [f for f in state["facts"] if f.module == "workforce" or f.kind == "existing_cover"]
+        payload = json.dumps([f.model_dump(exclude={"doc_id"}) for f in facts], indent=1)
+        titles = [f.title for f in assessment.findings]
+        prompt = prompts.review_prompt(payload, titles, unused)
+        extra, used = llm.structured(prompts.REVIEW_SYSTEM, prompt, DraftAssessment)
+        merged = DraftAssessment(
+            findings=assessment.findings + extra.findings,
+            missing_information=assessment.missing_information,
+        )
+        return {"assessment": merged, "usage": state["usage"].add(used)}
+
     def validate(state: State) -> State:
         by_id = {f.id: f for f in state["facts"]}
         findings, dropped = [], []
         for draft in state["assessment"].findings:
             result = check_finding(draft, by_id, len(findings) + 1)
             (dropped if isinstance(result, str) else findings).append(result)
+        findings.sort(key=rank)
+        for number, finding in enumerate(findings, 1):
+            finding.id = f"R{number}"
         return {"findings": findings, "dropped": dropped}
 
     def after_verify(state: State) -> str:
         return "repair" if state["rejected"] and not state["repaired"] else "assess"
 
     graph = StateGraph(State)
-    for node in (extract, verify, repair, assess, validate):
+    for node in (extract, verify, repair, assess, review, validate):
         graph.add_node(node.__name__, node)
     graph.add_edge(START, "extract")
     graph.add_edge("extract", "verify")
     graph.add_conditional_edges("verify", after_verify, ["repair", "assess"])
     graph.add_edge("repair", "verify")
-    graph.add_edge("assess", "validate")
+    graph.add_edge("assess", "review")
+    graph.add_edge("review", "validate")
     graph.add_edge("validate", END)
     return graph.compile()
 
@@ -154,6 +177,7 @@ def analyse(documents: list[Document], llm: LLM, progress: Progress | None = Non
         rejected_facts=state["rejected"],
         findings=state["findings"],
         dropped_findings=state["dropped"],
+        unused_workforce_fact_ids=unused_workforce(state["findings"], state["facts"]),
         missing_information=state["assessment"].missing_information,
         usage=state["usage"],
         engine=llm.name,

@@ -1,7 +1,7 @@
 {
- "id": "1a16976015d448d4a9cd48dcb551fe04",
+ "id": "6ae82e96b3ab4ef69a4119bcd5594db0",
  "company": "Cranswick plc",
- "created_at": "2026-12-26T05:43:05.087249Z",
+ "created_at": "2026-12-26T06:11:02.584088Z",
  "approved_at": null,
  "documents": [
   {
@@ -14,152 +14,189 @@
  "analysis": {
   "facts": [
    {
-    "module": "operations",
-    "kind": "asset",
-    "statement": "The Hull Fresh Pork redevelopment has automated cold storage now operational and is expected to increase site capacity by 40 per cent.",
+    "module": "workforce",
+    "kind": "activity",
+    "statement": "The Group has more than 16,500 colleagues.",
     "job_group": null,
-    "page": 5,
-    "quote": "£100m Hull Fresh Pork redevelopment progressing on track, with automated cold storage now operational and site capacity set to increase by 40 per cent.",
+    "page": 6,
+    "quote": ">16 , 5 0 0\ncolleagues",
+    "covers": [],
     "id": "F2",
     "doc_id": "D1"
    },
    {
     "module": "operations",
-    "kind": "hazard",
-    "statement": "The transition of poultry rearing operations to higher-welfare, lower stocking densities constrained British chicken supply and contributed to increased imports alongside growing consumer demand.",
+    "kind": "activity",
+    "statement": "The Group supplies the majority of UK grocery retailers and has wholesale, food service and export sales channels.",
     "job_group": null,
-    "page": 9,
-    "quote": "During the year, we successfully transitioned our poultry rearing operations to higher-welfare, lower stocking densities. This industry-wide change has constrained the supply of British chicken. Alongside growing consumer demand, this has contributed to increased imports.",
-    "id": "F7",
+    "page": 7,
+    "quote": "We supply the majority of UK grocery retailers and have a strong presence in the wholesale and food service channels, as well as a substantial export business that adds scale and diversification to our revenue base.",
+    "covers": [],
+    "id": "F4",
+    "doc_id": "D1"
+   },
+   {
+    "module": "operations",
+    "kind": "asset",
+    "statement": "The Hull pork primary processing facility expansion includes a highly automated cold store and is expected to lift site capacity by 40 per cent.",
+    "job_group": null,
+    "page": 12,
+    "quote": "The multiphased expansion of our Hull pork primary processing facility remains on track, with the new highly automated cold store now being commissioned. We will lift capacity at the site by 40 per cent following the financial year ending March 2027.",
+    "covers": [],
+    "id": "F5",
     "doc_id": "D1"
    },
    {
     "module": "workforce",
     "kind": "incident",
-    "statement": "The RIDDOR accident frequency rate increased, reflecting three additional sites and a rise in accidents linked to unpredictable pig behaviour during routine activities.",
+    "statement": "Safety performance improved, with a reduction in lost-time accidents.",
     "job_group": null,
-    "page": 23,
-    "quote": "The increase in the RIDDOR accident frequency rate reflects a combination of the addition of three additional sites and a rise in accidents linked to the unpredictable behaviour of pigs during routine activities.",
-    "id": "F20",
+    "page": 12,
+    "quote": "Safety performance continued to improve, with a reduction in lost-time accidents.",
+    "covers": [],
+    "id": "F10",
     "doc_id": "D1"
    },
    {
     "module": "workforce",
-    "kind": "hazard",
-    "statement": "The unpredictable behaviour of pigs during routine activities is linked to a rise in accidents.",
+    "kind": "activity",
+    "statement": "The £33 million facility expansion raises throughput without a net increase in headcount, with automation enabling colleagues to move into higher-value roles.",
     "job_group": null,
-    "page": 23,
-    "quote": "The increase in the RIDDOR accident frequency rate reflects a combination of the addition of three additional sites and a rise in accidents linked to the unpredictable behaviour of pigs during routine activities.",
-    "id": "F21",
+    "page": 19,
+    "quote": "The £33 million facility expansion raises throughput with no net increase in headcount. Automation enables colleagues to move into higher-value roles, improving capability, job quality and overall productivity.",
+    "covers": [],
+    "id": "F17",
     "doc_id": "D1"
    },
    {
     "module": "operations",
     "kind": "control",
-    "statement": "The Group Technical Services team undertakes supplier audits to verify the safety, traceability, quality and provenance of raw materials and ingredients.",
+    "statement": "All production facilities were certified by the BRC against Global Standards for Food Safety and awarded a Grade A rating.",
     "job_group": null,
     "page": 23,
-    "quote": "Our Group Technical Services team undertake supplier audits to ensure the safety, traceability, quality and provenance of the raw materials and ingredients we use.",
+    "quote": "All production facilities, certified by the BRC against Global Standards for Food Safety, were awarded a Grade A rating, reflecting the highest standards of compliance.",
+    "covers": [],
+    "id": "F19",
+    "doc_id": "D1"
+   },
+   {
+    "module": "workforce",
+    "kind": "control",
+    "statement": "Health and safety of employees and visitors is a key priority, and performance is regularly monitored and reviewed using the RIDDOR accident rate per 100,000 hours worked.",
+    "job_group": null,
+    "page": 23,
+    "quote": "Health and safety of our employees and visitors is our key priority. We regularly monitor and review our performance based on our accident rate of RIDDORs reported per 100,000 hours worked in our operations.",
+    "covers": [],
+    "id": "F21",
+    "doc_id": "D1"
+   },
+   {
+    "module": "workforce",
+    "kind": "incident",
+    "statement": "The RIDDOR accident frequency rate increased, reflecting the addition of three additional sites and a rise in accidents linked to unpredictable pig behaviour during routine activities.",
+    "job_group": null,
+    "page": 23,
+    "quote": "The increase in the RIDDOR accident frequency rate reflects a combination of the addition of three additional sites and a rise in accidents linked to the unpredictable behaviour of pigs during routine activities.",
+    "covers": [],
     "id": "F22",
     "doc_id": "D1"
    },
    {
     "module": "workforce",
+    "kind": "hazard",
+    "statement": "A rise in accidents is linked to the unpredictable behaviour of pigs during routine activities.",
+    "job_group": null,
+    "page": 23,
+    "quote": "The increase in the RIDDOR accident frequency rate reflects a combination of the addition of three additional sites and a rise in accidents linked to the unpredictable behaviour of pigs during routine activities.",
+    "covers": [],
+    "id": "F23",
+    "doc_id": "D1"
+   },
+   {
+    "module": "operations",
+    "kind": "hazard",
+    "statement": "Avian influenza caused disruption across seasonal turkey supply chains.",
+    "job_group": null,
+    "page": 25,
+    "quote": "The Hull site delivered a record Christmas trading period for ‘slow cook’ and ‘sous vide’ turkey products with its anchor customer, despite the disruption caused by avian influenza across seasonal turkey supply chains.",
+    "covers": [],
+    "id": "F24",
+    "doc_id": "D1"
+   },
+   {
+    "module": "operations",
     "kind": "control",
-    "statement": "A comprehensive retraining programme for all farming colleagues included four bespoke health and welfare modules delivered with Vet 4.",
-    "job_group": "farming colleagues",
-    "page": 31,
-    "quote": "During the year, we have restructured our farming division to strengthen leadership in pig health and welfare, supported by clearer cultural expectations, enhanced recruitment standards and a comprehensive retraining programme for all colleagues. Working with Vet 4, we delivered four bespoke health and welfare modules across our farming businesses, reinforcing the competencies required to meet the highest industry standards.",
-    "id": "F30",
+    "statement": "The poultry supply chain transitioned to enhanced welfare and lower stocking densities, with additional growing space secured.",
+    "job_group": null,
+    "page": 26,
+    "quote": "During the year, we completed the transition to enhanced welfare, lower stocking densities across our poultry supply chain, having secured the additional growing space required to support this change.",
+    "covers": [],
+    "id": "F28",
     "doc_id": "D1"
    },
    {
     "module": "workforce",
     "kind": "control",
-    "statement": "An AI-driven camera system automatically spots signs of poor animal handling and sends instant alerts to managers, with weekly deviation reports supporting targeted coaching.",
-    "job_group": "livestock handlers",
+    "statement": "The farming division was restructured with enhanced recruitment standards and a comprehensive retraining programme for all colleagues.",
+    "job_group": "farming colleagues",
     "page": 31,
-    "quote": "AI4Animals is an innovative AI-driven camera system that automatically spots signs of poor animal handling and sends instant alerts, enabling managers to intervene quickly, if required. Weekly deviation reports provide further insight, supporting targeted coaching and continuous improvement.",
+    "quote": "During the year, we have restructured our farming division to strengthen leadership in pig health and welfare, supported by clearer cultural expectations, enhanced recruitment standards and a comprehensive retraining programme for all colleagues.",
+    "covers": [],
     "id": "F31",
     "doc_id": "D1"
    },
    {
     "module": "workforce",
     "kind": "control",
-    "statement": "AI-enabled CCTV has been installed across all owned indoor pig sites, focused on areas with most interaction between staff and livestock and welfare-critical processes such as farrowing.",
-    "job_group": "pig farm staff",
+    "statement": "AI-enabled CCTV is installed across all owned indoor pig sites, focused on areas of greatest staff-livestock interaction and welfare-critical processes.",
+    "job_group": "farm staff",
     "page": 31,
     "quote": "We have completed the installation of AI-enabled CCTV across all of our owned indoor pig sites. The cameras are focused on areas where there is most interaction between staff and livestock, or welfare critical processes such as farrowing.",
+    "covers": [],
     "id": "F32",
     "doc_id": "D1"
    },
    {
-    "module": "operations",
-    "kind": "hazard",
-    "statement": "Concerns over disease remain across the sector, while average antibiotic use on the Group's pig and poultry farms is reported at 48.7 mg/pcu in pigs and 8.5 mg/pcu in poultry.",
-    "job_group": null,
+    "module": "workforce",
+    "kind": "control",
+    "statement": "An AI-driven camera system (AI4Animals) automatically detects signs of poor animal handling and sends instant alerts so managers can intervene.",
+    "job_group": "farm staff",
     "page": 31,
-    "quote": "The average antibiotic use across our pig and poultry farms remains well below typical industry levels, at 48.7 mg/pcu in pigs and 8.5 mg/pcu in poultry. Concerns over disease remain across the sector, but our overall trajectory on antibiotic use remains aligned with industry trends.",
+    "quote": "AI4Animals is an innovative AI-driven camera system that automatically spots signs of poor animal handling and sends instant alerts, enabling managers to intervene quickly, if required.",
+    "covers": [],
     "id": "F33",
     "doc_id": "D1"
    },
    {
     "module": "operations",
     "kind": "control",
-    "statement": "The Fresh Poultry site uses on-site effluent treatment to recycle wastewater for applications including washing fleet vehicles, and the Prepared Poultry site captures rainwater for use as grey water.",
+    "statement": "Refrigeration upgrades and targeted maintenance programmes were progressed during the year.",
     "job_group": null,
     "page": 35,
-    "quote": "Our Fresh Poultry site uses on-site effluent treatment to recycle wastewater for various applications, such as the washing of fleet vehicles, and our Prepared Poultry site captures rainwater for use as grey water.",
-    "id": "F36",
-    "doc_id": "D1"
-   },
-   {
-    "module": "operations",
-    "kind": "control",
-    "statement": "Refrigeration upgrades and targeted maintenance programmes progressed during the year.",
-    "job_group": null,
-    "page": 35,
-    "quote": "During the year, further progress was made through refrigeration upgrades and targeted maintenance programmes.",
-    "id": "F37",
-    "doc_id": "D1"
-   },
-   {
-    "module": "operations",
-    "kind": "hazard",
-    "statement": "The physical risk assessment covered all manufacturing sites and key farms and included heat stress, fire weather, subsidence, water stress, drought, cold stress, sea level rise, river floods, heavy precipitation, high winds, pollution, biodiversity, landslides, coastal erosion, and land, freshwater, and ocean-use change.",
-    "job_group": null,
-    "page": 39,
-    "quote": "Our physical risk assessment individually assessed all manufacturing sites and key farms. These acute, chronic, and environmental factors included heat stress, fire weather, subsidence, water stress, drought, cold stress, sea level rise, river floods, heavy precipitation, high winds, pollution (water, land, and air), biodiversity intactness, landslides, coastal erosion, and land, freshwater, and ocean-use change.",
+    "quote": "During the year, further progress was made \nthrough refrigeration upgrades and targeted \nmaintenance programmes.",
+    "covers": [],
     "id": "F38",
     "doc_id": "D1"
    },
    {
     "module": "operations",
-    "kind": "hazard",
-    "statement": "The supply chain was assessed for deforestation risk and physical risks reducing the availability of commodities.",
+    "kind": "control",
+    "statement": "In 2025, Cranswick partnered with BlakBear to launch a digital quality assurance programme across 17 UK sites.",
     "job_group": null,
-    "page": 39,
-    "quote": "Our supply chain was also assessed for deforestation risk and physical risks reducing the availability of commodities.",
-    "id": "F39",
-    "doc_id": "D1"
-   },
-   {
-    "module": "operations",
-    "kind": "hazard",
-    "statement": "Heat stress is currently manageable across operations but is expected to increase under higher warming scenarios, particularly affecting farms in southern England.",
-    "job_group": null,
-    "page": 40,
-    "quote": "Heat stress is currently manageable across operations, but is expected to increase under higher warming scenarios, particularly affecting farms in southern England.",
+    "page": 37,
+    "quote": "In 2025, Cranswick partnered with \nBlakBear to launch a pioneering digital \nquality assurance programme across \n17 UK sites, the first of its kind in the \nUK meat industry.",
+    "covers": [],
     "id": "F40",
     "doc_id": "D1"
    },
    {
     "module": "operations",
-    "kind": "hazard",
-    "statement": "Water stress is highest at the Southern and East Anglian sites and is expected to increase under higher warming scenarios, with longer summer droughts potentially affecting supply, costs and communities.",
+    "kind": "control",
+    "statement": "The digital platform monitors freshness and temperature performance through depots and stores.",
     "job_group": null,
-    "page": 40,
-    "quote": "Water stress is highest at our Southern and East Anglian sites and is expected to increase under higher warming scenarios, with longer summer droughts potentially affecting supply, costs and communities.",
+    "page": 37,
+    "quote": "The platform also enables closer \ncollaboration with retail partners by \nmonitoring freshness and temperature \nperformance through depots and stores, \nincreasing transparency and strengthening \ncustomer relationships.",
+    "covers": [],
     "id": "F41",
     "doc_id": "D1"
    },
@@ -169,118 +206,53 @@
     "statement": "Flood risk is currently driven mainly by river flooding rather than coastal exposure, with a limited number of manufacturing sites and farms at high risk today but expected to increase under warming beyond 1.5°C.",
     "job_group": null,
     "page": 40,
-    "quote": "Flood risk is currently driven mainly by river flooding rather than coastal exposure, with a limited number of manufacturing sites and farms at high risk today but expected to increase under warming beyond 1.5°C.",
-    "id": "F42",
-    "doc_id": "D1"
-   },
-   {
-    "module": "operations",
-    "kind": "control",
-    "statement": "A Reverse Osmosis Effluent treatment plant at the Eye facility returns effluent as potable water for reuse in operations, with 181,362 m3 of water reused using the treatment plant during the year.",
-    "job_group": null,
-    "page": 42,
-    "quote": "We have a Reverse Osmosis Effluent treatment plant at the Eye facility. This allows us to return effluent as potable water, which can be reused in our operations. During the year, 181,362 m3 of water was reused using the treatment plant (2024/25: 179,973 m3).",
-    "id": "F43",
-    "doc_id": "D1"
-   },
-   {
-    "module": "operations",
-    "kind": "control",
-    "statement": "All pig and poultry manure and litter is managed under a nutrient management plan in accordance with Red Tractor and Environment Agency guidance, with ‘Straw for muck’ arrangements used.",
-    "job_group": null,
-    "page": 42,
-    "quote": "All our pig and poultry manure and litter is managed under a nutrient management plan in accordance with the Red Tractor and Environment Agency’s guidance. ‘Straw for muck’ arrangements are used, which ensures manure is utilised by local arable farmers for their crops in return for plentiful straw, which supports animal welfare.",
-    "id": "F45",
+    "quote": "Flood risk is \ncurrently driven mainly by river flooding \nrather than coastal exposure, with a limited \nnumber of manufacturing sites and farms \nat high risk today but expected to increase \nunder warming beyond 1.5°C.",
+    "covers": [],
+    "id": "F46",
     "doc_id": "D1"
    },
    {
     "module": "workforce",
     "kind": "incident",
     "statement": "The 2025/26 total recordable incident rate was 1.50 and the fatality rate was 0.00.",
-    "job_group": null,
+    "job_group": "employees",
     "page": 43,
-    "quote": "2025/26 Total recordable incident rate: 1.50 (2024/25: 1.58).\n2025/26 Fatality rate: 0.00 (2024/25: 0.00).",
-    "id": "F48",
-    "doc_id": "D1"
-   },
-   {
-    "module": "workforce",
-    "kind": "incident",
-    "statement": "The RIDDOR frequency rate per 100,000 hours increased by 13 per cent compared to FY25, lost time accidents fell by 5 per cent, and 73 per cent of accidents were minor and typically occurred when employees were returning to work after absence.",
-    "job_group": null,
-    "page": 51,
-    "quote": "Our Reporting of Injuries, Diseases and Dangerous Occurrences Regulations (‘RIDDOR’) frequency rate per 100,000 hours increased by 13 per cent compared to FY25, but our lost time accidents fell by 5 per cent. The vast majority of our accidents (73 per cent) remain minor and typically occurred when employees were returning to work after a period of absence and readjusting to their normal duties.",
+    "quote": "2025/26 Total recordable incident rate: 1.50 (2024/25: 1.58). 2025/26 Fatality rate: 0.00 (2024/25: 0.00).",
+    "covers": [],
     "id": "F49",
     "doc_id": "D1"
    },
    {
-    "module": "workforce",
-    "kind": "control",
-    "statement": "Automation projects are removing repetitive manual tasks, and upgrades to welfare facilities, workstation layouts and ergonomic equipment are improving comfort and reducing manual handling exposure.",
+    "module": "operations",
+    "kind": "incident",
+    "statement": "One food safety-related recall was issued in 2025/26, totalling 0.5 tonnes.",
     "job_group": null,
-    "page": 51,
-    "quote": "Automation projects are removing repetitive manual tasks, while upgrades to welfare facilities, workstation layouts and ergonomic equipment are improving comfort, reducing manual handling exposure and supporting higher colleague engagement.",
-    "id": "F50",
-    "doc_id": "D1"
-   },
-   {
-    "module": "workforce",
-    "kind": "control",
-    "statement": "Projected safety signage provides clearer pedestrian demarcation and sites report fewer near misses, while the VibraTag pedestrian-vehicle interface system operates at multiple sites and alerts when people and vehicles come into close proximity.",
-    "job_group": null,
-    "page": 51,
-    "quote": "Projected safety signage is delivering clearer pedestrian demarcation in fast changing environments, with sites reporting fewer near misses. In parallel, the VibraTag pedestrian-vehicle interface system is now operating at multiple sites, providing instant alerts when people and vehicles come into close proximity.",
-    "id": "F51",
-    "doc_id": "D1"
-   },
-   {
-    "module": "workforce",
-    "kind": "control",
-    "statement": "LOTOTO training has been standardised Group wide and agricultural operations are progressing towards a standardised learning and development plan.",
-    "job_group": null,
-    "page": 51,
-    "quote": "To ensure this consistency extends across all risk critical tasks, LOTOTO (‘Lock Out, Tag Out, Try Out’) training has been standardised Group wide, and our agricultural operations are progressing towards a standardised learning and development plan that further reduces variation and reinforces overall competency.",
+    "page": 43,
+    "quote": "During 2025/26, there was one food safety-related recall issued (2024/25: one) totalling to 0.5 tonnes (2024/25: 1.4 tonnes).",
+    "covers": [],
     "id": "F52",
     "doc_id": "D1"
    },
    {
-    "module": "workforce",
-    "kind": "control",
-    "statement": "Quor paperless reporting is complete across all sites, providing real-time visibility of incidents, near misses and root causes; heat mapping, analytics and predictive modelling are used to identify emerging risk areas.",
-    "job_group": null,
-    "page": 51,
-    "quote": "The transition to Quor paperless reporting is now complete across all sites, providing real-time visibility of incidents, near misses and root causes. This enhanced data quality is strengthening our ability to analyse trends and prioritise risk reduction activity.\nHeat mapping, analytics and predictive modelling are now being used to identify emerging risk areas and target interventions more effectively, enabling a more proactive approach to preventing incidents before they occur.",
-    "id": "F54",
-    "doc_id": "D1"
-   },
-   {
-    "module": "operations",
-    "kind": "incident",
-    "statement": "During 2025/26, one food safety-related recall was issued, totalling 0.5 tonnes.",
-    "job_group": null,
-    "page": 43,
-    "quote": "During 2025/26, there was one food safety-related recall issued (2024/25: one) totalling to 0.5 tonnes (2024/25: 1.4 tonnes).",
-    "id": "F55",
-    "doc_id": "D1"
-   },
-   {
     "module": "operations",
     "kind": "control",
-    "statement": "In response to the recall, additional food safety checks were implemented and additional internal training programmes were created.",
+    "statement": "Following the food safety-related recall, additional food safety checks and internal training programmes were implemented.",
     "job_group": null,
     "page": 43,
     "quote": "In response to this, we have implemented additional food safety checks and created additional internal training programmes.",
-    "id": "F56",
+    "covers": [],
+    "id": "F53",
     "doc_id": "D1"
    },
    {
     "module": "operations",
     "kind": "control",
-    "statement": "100 per cent of animal protein suppliers are certified to a GFSI programme.",
+    "statement": "All animal protein suppliers are certified to a GFSI programme.",
     "job_group": null,
     "page": 43,
     "quote": "100 per cent of our animal protein suppliers are certified to a GFSI programme.",
-    "id": "F58",
+    "covers": [],
+    "id": "F54",
     "doc_id": "D1"
    },
    {
@@ -290,7 +262,52 @@
     "job_group": null,
     "page": 43,
     "quote": "None of our independent producers are currently certified to a GFSI programme.",
+    "covers": [],
+    "id": "F55",
+    "doc_id": "D1"
+   },
+   {
+    "module": "workforce",
+    "kind": "control",
+    "statement": "Training uptake continues to grow, supported by a new focus on non-negotiable modules such as Health and Safety.",
+    "job_group": null,
+    "page": 48,
+    "quote": "Uptake of training across the Group continues to grow, supported by a new focus on non-negotiable modules such as Health and Safety and Diversity and Inclusion.",
+    "covers": [],
+    "id": "F56",
+    "doc_id": "D1"
+   },
+   {
+    "module": "workforce",
+    "kind": "control",
+    "statement": "Automation projects remove repetitive manual tasks, and ergonomic upgrades reduce manual handling exposure.",
+    "job_group": null,
+    "page": 51,
+    "quote": "Automation projects are removing repetitive manual tasks, while upgrades to welfare facilities, workstation layouts and ergonomic equipment are improving comfort, reducing manual handling exposure and supporting higher colleague engagement.",
+    "covers": [],
+    "id": "F57",
+    "doc_id": "D1"
+   },
+   {
+    "module": "workforce",
+    "kind": "incident",
+    "statement": "The RIDDOR frequency rate per 100,000 hours increased by 13 per cent compared with FY25, while lost time accidents fell by 5 per cent.",
+    "job_group": "employees",
+    "page": 51,
+    "quote": "Our Reporting of Injuries, Diseases and Dangerous Occurrences Regulations (‘RIDDOR’) frequency rate per 100,000 hours increased by 13 per cent compared to FY25, but our lost time accidents fell by 5 per cent.",
+    "covers": [],
     "id": "F59",
+    "doc_id": "D1"
+   },
+   {
+    "module": "workforce",
+    "kind": "hazard",
+    "statement": "Most accidents were minor and typically occurred when employees were returning to work after a period of absence and readjusting to their normal duties.",
+    "job_group": "employees",
+    "page": 51,
+    "quote": "The vast majority of our accidents (73 per cent) remain minor and typically occurred when employees were returning to work after a period of absence and readjusting to their normal duties.",
+    "covers": [],
+    "id": "F60",
     "doc_id": "D1"
    },
    {
@@ -299,388 +316,495 @@
     "statement": "A dedicated cross-functional Supply Chain Resilience Team meets regularly to anticipate emerging risks, close vulnerabilities and activate contingency plans.",
     "job_group": null,
     "page": 55,
-    "quote": "We have a dedicated cross-functional Supply Chain Resilience Team that meets regularly to anticipate emerging risks, close vulnerabilities and activate contingency plans.",
-    "id": "F61",
-    "doc_id": "D1"
-   },
-   {
-    "module": "operations",
-    "kind": "control",
-    "statement": "A global supply mapping tool has been rolled out, strengthening supply chain visibility and enabling rapid identification of emerging risks such as animal disease outbreaks, commodity issues and potential contamination.",
-    "job_group": null,
-    "page": 55,
-    "quote": "The rollout of our global supply mapping tool has significantly strengthened supply chain visibility, enabling rapid identification of emerging risks such as animal disease outbreaks, commodity issues and potential contamination.",
+    "quote": "We have a dedicated cross-functional \nSupply Chain Resilience Team that meets \nregularly to anticipate emerging risks, close \nvulnerabilities and activate contingency \nplans.",
+    "covers": [],
     "id": "F62",
     "doc_id": "D1"
    },
    {
     "module": "operations",
     "kind": "control",
-    "statement": "Around 120 selected suppliers completed detailed cyber questionnaires covering system access, data handling and operational exposure, and were categorised into high-risk, medium-risk and lower-risk tiers.",
+    "statement": "The global supply mapping tool has strengthened supply chain visibility and enables rapid identification of emerging risks such as animal disease outbreaks, commodity issues and potential contamination.",
     "job_group": null,
     "page": 55,
-    "quote": "Around 120 hand-selected suppliers completed detailed cyber questionnaires covering system access, data handling and operational exposure. We then categorised suppliers into three tiers – high-risk, medium-risk and lower-risk.",
+    "quote": "The rollout of our global supply mapping \ntool has significantly strengthened supply \nchain visibility, enabling rapid identification \nof emerging risks such as animal disease \noutbreaks, commodity issues and potential \ncontamination.",
+    "covers": [],
     "id": "F63",
     "doc_id": "D1"
    },
    {
     "module": "operations",
     "kind": "control",
-    "statement": "The Cranswick Manufacturing Standard underpins food safety and quality across the Group as a single framework consolidating retailer best practice and forming the basis of the audit programme.",
+    "statement": "Around 120 hand-selected suppliers completed detailed cyber questionnaires covering system access, data handling and operational exposure, and suppliers were categorised into high-risk, medium-risk and lower-risk tiers.",
     "job_group": null,
-    "page": 56,
-    "quote": "The Cranswick Manufacturing Standard (‘CMS’) continues to underpin food safety and quality across the Group, providing a single, transparent framework that consolidates best practice from major retailers and forms the basis of our audit programme.",
-    "id": "F68",
-    "doc_id": "D1"
-   },
-   {
-    "module": "operations",
-    "kind": "control",
-    "statement": "A Group-level Food Safety and Quality Committee reviews performance, risks and regulatory developments bimonthly, and each site operates its own local committee.",
-    "job_group": null,
-    "page": 56,
-    "quote": "Governance is reinforced through a Group-level Food Safety and Quality Committee, which brings together departmental leads for bimonthly reviews of performance, risks and regulatory developments. Each site also operates its own local committee, ensuring that food safety ownership sits firmly at local level and that issues are escalated and resolved quickly.",
-    "id": "F70",
-    "doc_id": "D1"
-   },
-   {
-    "module": "operations",
-    "kind": "asset",
-    "statement": "The Group's investment programme at its facilities includes a £100 million expansion at the Preston facility.",
-    "job_group": null,
-    "page": 63,
-    "quote": "the Group’s consolidation of its supply chain, investment programme at its facilities (including the £100 million expansion being undertaken at our Preston facility)",
-    "id": "F71",
+    "page": 55,
+    "quote": "Around 120 \nhand-selected suppliers completed detailed \ncyber questionnaires covering system \naccess, data handling and operational \nexposure. We then categorised suppliers \ninto three tiers – high-risk, medium-risk \nand lower-risk.",
+    "covers": [],
+    "id": "F64",
     "doc_id": "D1"
    },
    {
     "module": "operations",
     "kind": "existing_cover",
-    "statement": "Cyber insurance is in place across the Group, providing financial protection and access to expert technical and legal support in the event of a major cyber incident.",
+    "statement": "Cyber insurance is in place across the Group, providing financial protection and access to expert technical and legal support after a major cyber incident.",
     "job_group": null,
     "page": 70,
     "quote": "In addition, cyber insurance is in place across the Group, providing financial protection as well as access to expert technical and legal support in the event of a major cyber incident.",
-    "id": "F72",
-    "doc_id": "D1"
-   },
-   {
-    "module": "operations",
-    "kind": "existing_cover",
-    "statement": "The Group maintains comprehensive insurance coverage to mitigate financial losses.",
-    "job_group": null,
-    "page": 72,
-    "quote": "maintains comprehensive insurance coverage to mitigate financial losses.",
+    "covers": [
+     "cyber"
+    ],
     "id": "F73",
     "doc_id": "D1"
    },
    {
     "module": "operations",
-    "kind": "hazard",
-    "statement": "The Group is exposed to IT system failures and cyber attacks that could disrupt operations, affect financial performance, and compromise data confidentiality and availability.",
+    "kind": "existing_cover",
+    "statement": "The Group maintains comprehensive insurance coverage to mitigate financial losses and has established crisis management plans.",
+    "job_group": null,
+    "page": 72,
+    "quote": "The Group has established crisis management plans and maintains comprehensive insurance coverage to mitigate financial losses.",
+    "covers": [],
+    "id": "F74",
+    "doc_id": "D1"
+   },
+   {
+    "module": "operations",
+    "kind": "control",
+    "statement": "The Group maintains an IT control framework aligned with NIST 2.0 guidelines that is reviewed and tested by internal teams and external specialists.",
     "job_group": null,
     "page": 70,
-    "quote": "In common with other businesses, the Group is exposed to the risk of IT system failures and cyber attacks, which could disrupt operations, impact financial performance, and compromise the confidentiality and availability of data.",
-    "id": "F74",
+    "quote": "The Group maintains a robust IT control framework aligned with National Institute of Standards and Technology (‘NIST 2.0’) guidelines, which is regularly reviewed and tested by both internal teams and external specialists.",
+    "covers": [],
+    "id": "F75",
+    "doc_id": "D1"
+   },
+   {
+    "module": "workforce",
+    "kind": "hazard",
+    "statement": "The Group is exposed to the risk of injury or harm to employees and third parties, which could result in health and safety regulatory breaches.",
+    "job_group": null,
+    "page": 71,
+    "quote": "The Group is exposed to the risk of injury or harm to employees and third parties, which could result in breaches of health and safety regulations.",
+    "covers": [],
+    "id": "F76",
     "doc_id": "D1"
    },
    {
     "module": "workforce",
     "kind": "control",
-    "statement": "The Group invested in manual handling reduction equipment and pedestrian vehicle interface solutions including vacuum lifters, dolav tippers, barriers and vibra-tag systems.",
-    "job_group": "site workers",
+    "statement": "The Group invested in manual handling reduction equipment and pedestrian-vehicle interface solutions including vacuum lifters, dolav tippers, barriers and vibra-tag systems.",
+    "job_group": null,
     "page": 71,
     "quote": "Invested in manual handling reduction equipment and pedestrian vehicle interface solutions such as vacuum lifters, dolav tippers, barriers and vibra-tag systems.",
-    "id": "F76",
+    "covers": [],
+    "id": "F77",
+    "doc_id": "D1"
+   },
+   {
+    "module": "workforce",
+    "kind": "control",
+    "statement": "The Group used a new training system to deliver on-the-job training with videos in multiple languages.",
+    "job_group": null,
+    "page": 71,
+    "quote": "Utilised a new training system for delivering on-the-job training with videos delivered in multiple languages.",
+    "covers": [],
+    "id": "F78",
+    "doc_id": "D1"
+   },
+   {
+    "module": "workforce",
+    "kind": "incident",
+    "statement": "No significant health and safety incidents occurred during the year, while the Group remains mindful of incidents in the wider food industry.",
+    "job_group": null,
+    "page": 71,
+    "quote": "While no significant health and safety incidents occurred during the year, the Group remains mindful of incidents reported within the wider food industry.",
+    "covers": [],
+    "id": "F79",
+    "doc_id": "D1"
+   },
+   {
+    "module": "workforce",
+    "kind": "hazard",
+    "statement": "The Group relies on high volumes of specialist labour, with availability and cost challenged by changes to skilled worker visas and the Employment Rights Act.",
+    "job_group": null,
+    "page": 68,
+    "quote": "The Group is reliant on high volumes of specialist labour. The availability and cost of this remains a challenge due to political, social and economic pressures such as changes to the use of skilled worker visas and introduction of the Employment Rights Act.",
+    "covers": [],
+    "id": "F80",
     "doc_id": "D1"
    },
    {
     "module": "operations",
     "kind": "control",
-    "statement": "Robust vaccination programmes and biosecurity controls are in place to minimise infection risk across the Group’s pig and poultry operations.",
+    "statement": "Pig farming operations and third-party pig meat farms are geographically diversified, poultry flocks are housed indoors, and vaccination programmes and biosecurity controls are in place across pig and poultry operations to reduce infection risk.",
     "job_group": null,
     "page": 69,
-    "quote": "In addition, robust vaccination programmes and biosecurity controls are in place to minimise the risk of infection across the Group’s pig and poultry operations.",
-    "id": "F79",
-    "doc_id": "D1"
-   },
-   {
-    "module": "operations",
-    "kind": "hazard",
-    "statement": "Major incidents including fires, floods, loss of essential utilities or critical machinery failures could cause prolonged site disruption and affect the Group’s ability to meet customer demand.",
-    "job_group": null,
-    "page": 72,
-    "quote": "Major incidents, including fires, floods, loss of essential utilities, or critical machinery failures, could cause prolonged disruptions to site operations and affect the Group’s ability to meet customer demand.",
+    "quote": "The Group’s pig farming operations, together with farms supplying pig meat from third parties, are geographically diversified to reduce reliance on any single production region. The Group’s poultry flock is housed indoors, which helps to mitigate disease risk. In addition, robust vaccination programmes and biosecurity controls are in place to minimise the risk of infection across the Group’s pig and poultry operations.",
+    "covers": [],
     "id": "F81",
     "doc_id": "D1"
    },
    {
     "module": "operations",
-    "kind": "control",
-    "statement": "Operational continuity is supported by the potential use of multiple sites to maintain production across many of the Group’s core product lines.",
+    "kind": "hazard",
+    "statement": "The Group is exposed to accidental and deliberate contamination of products or raw materials and to potential industry-wide food safety concerns.",
     "job_group": null,
     "page": 72,
-    "quote": "Operational continuity is further supported by the potential use of multiple sites to maintain production across many of the Group’s core product lines.",
+    "quote": "The Group is exposed to the risk of both accidental and deliberate contamination of products or raw materials, as well as potential industry-wide food safety concerns.",
+    "covers": [],
     "id": "F82",
     "doc_id": "D1"
    },
    {
     "module": "operations",
-    "kind": "hazard",
-    "statement": "Principal risks include disease and infection within livestock, particularly outbreaks of Avian Influenza and African Swine Fever in the UK and Europe.",
+    "kind": "control",
+    "statement": "The Group ensures full traceability of raw materials to their original source and monitors manufacturing sites, suppliers, storage and distribution systems.",
     "job_group": null,
-    "page": 73,
-    "quote": "disease and infection within livestock, in particular focusing on an outbreak of Avian Influenza and African Swine Fever in the UK and Europe",
+    "page": 72,
+    "quote": "The Group ensures full traceability of all raw materials to their original source, and consistently monitors manufacturing sites, suppliers, storage and distribution systems.",
+    "covers": [],
     "id": "F83",
     "doc_id": "D1"
    },
    {
     "module": "operations",
     "kind": "hazard",
-    "statement": "Principal risks include sustainability and climate change, reliance on key customers, and IT systems and cyber security.",
+    "statement": "Major incidents such as fires, floods, loss of essential utilities or critical machinery failures could cause prolonged disruption to site operations and affect the Group’s ability to meet customer demand.",
     "job_group": null,
-    "page": 73,
-    "quote": "sustainability and climate change; reliance on key customers; and IT systems and cyber security.",
-    "id": "F85",
-    "doc_id": "D1"
-   },
-   {
-    "module": "workforce",
-    "kind": "control",
-    "statement": "The Group states that employees are provided with information, guidance, training and equipment to carry out their duties safely, and that mental wellbeing is as important as physical safety.",
-    "job_group": "employees",
-    "page": 74,
-    "quote": "We provide our employees with information, guidance, training and equipment to carry out their duties safely, and the mental wellbeing of our people is just as important as their physical safety.",
-    "id": "F90",
+    "page": 72,
+    "quote": "Major incidents, including fires, floods, loss of essential utilities, or critical machinery failures, could cause prolonged disruptions to site operations and affect the Group’s ability to meet customer demand.",
+    "covers": [],
+    "id": "F84",
     "doc_id": "D1"
    },
    {
     "module": "workforce",
     "kind": "hazard",
-    "statement": "Cold working environments were among the employee welfare issues raised at sites.",
+    "statement": "The Group states that availability of appropriately skilled labour remains a heightened concern in the UK labour market, requiring various recruitment strategies.",
+    "job_group": "skilled labour",
+    "page": 73,
+    "quote": "Availability of appropriately skilled labour continues as a heightened concern in the UK labour market, necessitating various strategies within our recruitment model.",
+    "covers": [],
+    "id": "F86",
+    "doc_id": "D1"
+   },
+   {
+    "module": "operations",
+    "kind": "hazard",
+    "statement": "The Group's most severe but plausible African Swine Fever downside scenario was the inability to sell any pork products in the UK during the affected period.",
     "job_group": null,
+    "page": 73,
+    "quote": "In respect of African Swine Fever, the most severe but plausible downside scenario identified was the inability to sell any pork products in the UK during the affected period.",
+    "covers": [],
+    "id": "F88",
+    "doc_id": "D1"
+   },
+   {
+    "module": "operations",
+    "kind": "hazard",
+    "statement": "The Avian Influenza scenario assumed that all UK poultry farms, including broilers and breeders, are infected and that the Group is unable to sell any fresh poultry products during the impacted period.",
+    "job_group": null,
+    "page": 73,
+    "quote": "This scenario assumed that all UK poultry farms, including both broilers and breeders, are infected and, as a result, the Group is unable to sell any fresh poultry products during the impacted period.",
+    "covers": [],
+    "id": "F89",
+    "doc_id": "D1"
+   },
+   {
+    "module": "workforce",
+    "kind": "control",
+    "statement": "The Group provides employees with information, guidance, training and equipment to carry out their duties safely and treats mental wellbeing as important as physical safety.",
+    "job_group": "employees",
+    "page": 74,
+    "quote": "We provide our employees with information, guidance, training and equipment to carry out their duties safely, and the mental wellbeing of our people is just as important as their physical safety.",
+    "covers": [],
+    "id": "F90",
+    "doc_id": "D1"
+   },
+   {
+    "module": "workforce",
+    "kind": "activity",
+    "statement": "The Group employs 12,902 permanent full-time employees, 423 permanent part-time employees and 3,188 agency employees, with no zero-hours contracts in the permanent full-time cohort.",
+    "job_group": null,
+    "page": 82,
+    "quote": "We have 12,902 permanent full-time employees, who are employed on full-time contracts. We do not have any zero-hours contracts within this cohort of staff. We also employ 423 permanent part-time employees, and 3,188 agency employees who will either have a contract for services with an employment agency or be employed on a permanent contract with the relevant agency.",
+    "covers": [],
+    "id": "F95",
+    "doc_id": "D1"
+   },
+   {
+    "module": "workforce",
+    "kind": "activity",
+    "statement": "Where employees prefer, the Group facilitates representation through trade unions, and four sites operate under collective bargaining agreements.",
+    "job_group": null,
+    "page": 82,
+    "quote": "Additionally, where preferred by employees, we facilitate representation through trade unions. Currently, four of our sites operate under collective bargaining agreements.",
+    "covers": [],
+    "id": "F96",
+    "doc_id": "D1"
+   },
+   {
+    "module": "workforce",
+    "kind": "hazard",
+    "statement": "Several sites highlighted concerns around workplace stress, reflecting the challenging and time-pressured nature of the Group’s operations and cost-of-living pressures.",
+    "job_group": "employees",
     "page": 83,
-    "quote": "These included enhancements to welfare facilities, such as additional space or improved catering arrangements, as well as upgrades to personal protective equipment to better manage cold working environments.",
+    "quote": "Several sites also highlighted concerns around workplace stress, reflecting the challenging and often time-pressured nature of the Group’s operations, alongside wider pressures arising from the cost-of-living challenges experienced by many colleagues.",
+    "covers": [],
     "id": "F97",
     "doc_id": "D1"
    },
    {
     "module": "workforce",
     "kind": "control",
-    "statement": "Personal protective equipment upgrades were among the welfare measures identified to better manage cold working environments.",
-    "job_group": null,
+    "statement": "The Group supports training local mental health champions at each site and provides online GP facilities, including mental health-related counselling, to all employees.",
+    "job_group": "employees",
     "page": 83,
-    "quote": "These included enhancements to welfare facilities, such as additional space or improved catering arrangements, as well as upgrades to personal protective equipment to better manage cold working environments.",
+    "quote": "In relation to stress and mental health, the Board continued to support the training of local ‘mental health champions’ at each of the Group’s sites to raise awareness about mental health in the workplace and to create a more open environment for discussing mental health and wellbeing, along with online GP facilities available to all employees, which include mental health-related counselling.",
+    "covers": [],
     "id": "F98",
     "doc_id": "D1"
    },
    {
     "module": "workforce",
     "kind": "hazard",
-    "statement": "Several sites highlighted concerns around workplace stress, reflecting challenging and time-pressured operations and cost-of-living pressures.",
-    "job_group": "employees",
+    "statement": "Employee welfare matters reported included cold working environments, for which personal protective equipment upgrades were made.",
+    "job_group": null,
     "page": 83,
-    "quote": "Several sites also highlighted concerns around workplace stress, reflecting the challenging and often time-pressured nature of the Group’s operations, alongside wider pressures arising from the cost-of-living challenges experienced by many colleagues.",
+    "quote": "A wide range of employee welfare issues were raised, which were largely site-specific rather than indicating broader Group-wide concerns. These included enhancements to welfare facilities, such as additional space or improved catering arrangements, as well as upgrades to personal protective equipment to better manage cold working environments.",
+    "covers": [],
     "id": "F99",
     "doc_id": "D1"
    },
    {
     "module": "workforce",
     "kind": "control",
-    "statement": "The Board supported training of local mental health champions at each site and online GP facilities available to all employees, including mental health-related counselling.",
-    "job_group": "all employees",
+    "statement": "The Group reported enhancements to welfare facilities and upgrades to personal protective equipment to better manage cold working environments.",
+    "job_group": "employees",
     "page": 83,
-    "quote": "In relation to stress and mental health, the Board continued to support the training of local ‘mental health champions’ at each of the Group’s sites to raise awareness about mental health in the workplace and to create a more open environment for discussing mental health and wellbeing, along with online GP facilities available to all employees, which include mental health-related counselling.",
+    "quote": "A wide range of employee welfare issues were raised, which were largely site-specific rather than indicating broader Group-wide concerns. These included enhancements to welfare facilities, such as additional space or improved catering arrangements, as well as upgrades to personal protective equipment to better manage cold working environments.",
+    "covers": [],
     "id": "F100",
+    "doc_id": "D1"
+   },
+   {
+    "module": "operations",
+    "kind": "control",
+    "statement": "Food safety standards at each site are reviewed regularly by internal technical teams and externally by the British Retail Consortium, with monthly reports to the Board.",
+    "job_group": null,
+    "page": 86,
+    "quote": "The Board receives monthly reports from senior management on food safety standards at each of our sites, which are reviewed regularly by our own technical teams and externally by the British Retail Consortium.",
+    "covers": [],
+    "id": "F101",
     "doc_id": "D1"
    },
    {
     "module": "workforce",
     "kind": "control",
-    "statement": "An independent report on culture at farms resulted in an increased training and development programme focused on animal welfare for farm workers.",
-    "job_group": "farm workers",
-    "page": 86,
-    "quote": "During the year, the Board also commissioned an independent report whose remit included the prevailing culture at farms, which resulted in an increased training and development programme focused on animal welfare for our farm workers.",
-    "id": "F101",
+    "statement": "All employees participate in online training covering food safety, diversity and inclusion, anti-bribery and corruption, and health and safety, refreshed and supplemented at regular intervals.",
+    "job_group": "employees",
+    "page": 87,
+    "quote": "All employees participate in online training to ensure that they understand the expectations and standards that define the Group across a wide range of areas, including food safety, diversity and inclusion, anti-bribery and corruption, and health and safety, which are refreshed and supplemented at regular intervals.",
+    "covers": [],
+    "id": "F103",
     "doc_id": "D1"
    },
    {
     "module": "operations",
     "kind": "hazard",
-    "statement": "Additional development may involve potential disruption from construction and increased traffic.",
-    "job_group": null,
-    "page": 85,
-    "quote": "Where additional development is undertaken, the Board oversees appropriate stakeholder engagement to explain proposals and address local considerations, including potential disruption from construction and increased traffic, through meetings and online presentations.",
-    "id": "F105",
-    "doc_id": "D1"
-   },
-   {
-    "module": "operations",
-    "kind": "hazard",
-    "statement": "Cyber security remains a Committee agenda priority because of the evolving threat landscape and the importance of safeguarding the Group's operations and data.",
+    "statement": "The Group’s operations and data are exposed to an evolving cyber threat landscape.",
     "job_group": null,
     "page": 97,
     "quote": "Cyber security continues to remain at the forefront of the Committee’s agenda, reflecting the evolving threat landscape and the critical importance of safeguarding the Group’s operations and data.",
+    "covers": [],
     "id": "F107",
     "doc_id": "D1"
    },
    {
     "module": "operations",
     "kind": "control",
-    "statement": "An independent third party completed a NIST assessment and management's plans to strengthen the cyber security strategy were reviewed.",
+    "statement": "An independent third party completed a NIST assessment, and management plans to address identified opportunities to strengthen the cyber security strategy were reviewed.",
     "job_group": null,
     "page": 97,
     "quote": "As part of this work, the Committee reviewed the findings from the National Institute of Standards and Technology (‘NIST’) assessment completed by an independent third party and reviewed management’s plans to address identified opportunities to strengthen the existing cyber security strategy.",
+    "covers": [],
     "id": "F109",
     "doc_id": "D1"
    },
    {
     "module": "operations",
     "kind": "control",
-    "statement": "The Group's Cyber Incident Response Plan was reviewed and challenged, including actions arising from the testing of site disaster recovery plans.",
+    "statement": "The Group has a Cyber Incident Response Plan, and testing of site disaster recovery plans produced lessons learned for proposed management actions.",
     "job_group": null,
     "page": 97,
     "quote": "In addition, the Committee reviewed and challenged the Group’s Cyber Incident Response Plan, including management’s proposed actions to address lessons learned from the testing of site disaster recovery plans.",
+    "covers": [],
     "id": "F110",
     "doc_id": "D1"
    },
    {
     "module": "workforce",
     "kind": "control",
-    "statement": "Measures implemented under the animal welfare action plan include CCTV deployed across the Group's indoor pig farms, the appointment of animal welfare officers, staff retraining and new assurance processes.",
-    "job_group": null,
-    "page": 111,
-    "quote": "which included CCTV being deployed across the Group’s indoor pig farms, the appointment of animal welfare officers, staff retraining and introduction of new assurance processes.",
-    "id": "F117",
+    "statement": "The Group provides employees with access to support services including counselling for mental health and financial education and support.",
+    "job_group": "all employees",
+    "page": 104,
+    "quote": "The Group also provide access to support services, including counselling for mental health and financial education and support.",
+    "covers": [],
+    "id": "F114",
     "doc_id": "D1"
    },
    {
     "module": "operations",
-    "kind": "asset",
-    "statement": "The Group undertook strategic capital investment projects expanding its owned supply chains and increasing its asset base to facilitate further expansion of existing facilities.",
+    "kind": "control",
+    "statement": "An independent animal welfare report was commissioned and an action plan developed to implement its 44 recommendations, including CCTV deployed across the Group's indoor pig farms and new assurance processes.",
     "job_group": null,
     "page": 111,
-    "quote": "The Group undertook strategic capital investment projects during the year expanding its owned supply chains and increasing its asset base to facilitate further expansion of a number of its existing facilities.",
+    "quote": "During the year, an independent animal welfare report was commissioned and action plan developed to implement its 44 recommendations, which included CCTV being deployed across the Group’s indoor pig farms, the appointment of animal welfare officers, staff retraining and introduction of new assurance processes.",
+    "covers": [],
+    "id": "F117",
+    "doc_id": "D1"
+   },
+   {
+    "module": "workforce",
+    "kind": "hazard",
+    "statement": "The Group states that it operates within the UK food sector and has many employees who carry out demanding tasks within the business.",
+    "job_group": null,
+    "page": 126,
+    "quote": "the Group operates within the UK food sector and has many employees who carry out demanding tasks within the business;",
+    "covers": [],
+    "id": "F118",
+    "doc_id": "D1"
+   },
+   {
+    "module": "operations",
+    "kind": "activity",
+    "statement": "Practically all sales are made on credit terms, with the majority of customers being major UK food retailers.",
+    "job_group": null,
+    "page": 131,
+    "quote": "Practically all sales are made on credit terms, the majority of which are to the major UK food retailers.",
+    "covers": [],
+    "id": "F120",
+    "doc_id": "D1"
+   },
+   {
+    "module": "operations",
+    "kind": "control",
+    "statement": "Overdue customer accounts are reviewed at monthly management meetings.",
+    "job_group": null,
+    "page": 131,
+    "quote": "Overdue accounts are reviewed at monthly management meetings.",
+    "covers": [],
     "id": "F121",
     "doc_id": "D1"
    },
    {
     "module": "operations",
     "kind": "activity",
-    "statement": "The Group purchases olives, charcuterie products and fresh pork cuts from continental Europe in Euros and sells fresh pork to the US and China denominated in US Dollars.",
+    "statement": "The Group purchases olives, charcuterie products and fresh pork cuts from continental Europe in Euros and sells fresh pork to the US and China in US Dollars.",
     "job_group": null,
     "page": 131,
     "quote": "The main foreign exchange risk facing the Group is in the purchasing of olives and charcuterie products and fresh pork cuts from continental Europe in Euros and the sale of fresh pork to the US and China denominated in US Dollars.",
+    "covers": [],
+    "id": "F122",
+    "doc_id": "D1"
+   },
+   {
+    "module": "operations",
+    "kind": "asset",
+    "statement": "Total IAS 41 biological assets were £93.5 million at year-end, of which £80.7 million related to pigs.",
+    "job_group": null,
+    "page": 136,
+    "quote": "The total IAS 41 biological assets value for the Group, at year-end, is £93.5 million (2025: £96.1 million), of which £80.7 million (2025: £84.5 million) relates to pigs.",
+    "covers": [],
     "id": "F128",
     "doc_id": "D1"
    },
    {
-    "module": "operations",
-    "kind": "activity",
-    "statement": "Practically all sales are made on credit terms, the majority to major UK food retailers.",
+    "module": "workforce",
+    "kind": "hazard",
+    "statement": "Principal risks of non-compliance with laws and regulations include employment regulation, health and safety legislation and food safety legislation specific to the industry.",
     "job_group": null,
-    "page": 131,
-    "quote": "Practically all sales are made on credit terms, the majority of which are to the major UK food retailers.",
-    "id": "F129",
+    "page": 140,
+    "quote": "Based on our understanding of the group and industry, we identified that the principal risks of non-compliance with laws and regulations related to listing rules, pensions legislation, employment regulation, health and safety legislation and other legislation specific to the industry in which the Group operates including food safety legislation, and we considered the extent to which non-compliance might have a material effect on the financial statements.",
+    "covers": [],
+    "id": "F132",
     "doc_id": "D1"
    },
    {
     "module": "operations",
     "kind": "hazard",
-    "statement": "Management's severe yet plausible downside scenarios include an outbreak of Avian Influenza impacting the chicken flock and a widespread outbreak of African Swine Fever in the UK and Europe.",
-    "job_group": null,
-    "page": 132,
-    "quote": "the availability of labour, an outbreak of Avian Influenza impacting our chicken flock and a widespread outbreak of African Swine Fever in the UK and Europe",
-    "id": "F130",
-    "doc_id": "D1"
-   },
-   {
-    "module": "operations",
-    "kind": "hazard",
-    "statement": "The Group's downside scenarios tested for going concern include an outbreak of Avian Influenza in all UK poultry farms, an outbreak of African Swine Fever and/or Foot and Mouth Disease in the UK and Europe, and labour availability.",
-    "job_group": null,
-    "page": 138,
-    "quote": "Assessing the appropriateness of downside scenarios, including an outbreak of Avian Influenza (‘AI’) in all UK poultry farms, and outbreak of African Swine Fever (‘ASF’) and/or Foot and Mouth Disease (‘FMD’) in the UK and Europe, and labour availability.",
-    "id": "F133",
-    "doc_id": "D1"
-   },
-   {
-    "module": "operations",
-    "kind": "hazard",
-    "statement": "The Group's downside scenarios include an outbreak of Avian Influenza affecting its chicken flock and a widespread outbreak of African Swine Fever in the UK and Europe.",
-    "job_group": null,
-    "page": 147,
-    "quote": "an outbreak of Avian Influenza impacting our chicken flock and a widespread outbreak of African Swine Fever in the UK and Europe",
-    "id": "F136",
-    "doc_id": "D1"
-   },
-   {
-    "module": "operations",
-    "kind": "hazard",
-    "statement": "The Directors considered global supply chain uncertainties associated with the wars in Ukraine and Iran.",
-    "job_group": null,
-    "page": 147,
-    "quote": "The Directors have additionally considered the potential impacts of the wars in Ukraine and Iran, including associated global supply chain uncertainties",
-    "id": "F137",
-    "doc_id": "D1"
-   },
-   {
-    "module": "operations",
-    "kind": "hazard",
-    "statement": "Four customers each account for ten per cent or more of Group revenue, at 23, 16, 11 and 10 per cent respectively.",
+    "statement": "Four customers each account for ten per cent or more of Group revenue, at 23 per cent, 16 per cent, 11 per cent and 10 per cent respectively.",
     "job_group": null,
     "page": 155,
     "quote": "The Group has four customers (2025: four) which individually account for ten per cent or more of the Group’s total revenue. These customers account for 23 per cent, 16 per cent, 11 per cent and 10 per cent respectively.",
+    "covers": [],
+    "id": "F140",
+    "doc_id": "D1"
+   },
+   {
+    "module": "operations",
+    "kind": "activity",
+    "statement": "The Group sells to export markets through UK-based meat trading agents (£50.3m), with total export sales of £122.6m.",
+    "job_group": null,
+    "page": 155,
+    "quote": "In addition to the non-UK sales disclosed above, the Group also made sales to export markets through UK-based meat trading agents totalling £50.3 million (2025: £52.3 million). Including these sales, total sales to export markets were £122.6 million for the year (2025: £124.4 million).",
+    "covers": [],
+    "id": "F141",
+    "doc_id": "D1"
+   },
+   {
+    "module": "workforce",
+    "kind": "activity",
+    "statement": "The average monthly number of production employees during the year was 11,575 (2025: 10,800).",
+    "job_group": "Production",
+    "page": 157,
+    "quote": "The average monthly number of employees during the year was:\n\n2026 \nNumber\n2025 \nNumber\nProduction 11, 575 10,800",
+    "covers": [],
     "id": "F144",
     "doc_id": "D1"
    },
    {
-    "module": "operations",
+    "module": "workforce",
     "kind": "activity",
-    "statement": "The Group made export sales through UK-based meat trading agents totalling £50.3 million, with total export market sales of £122.6 million.",
-    "job_group": null,
-    "page": 155,
-    "quote": "In addition to the non-UK sales disclosed above, the Group also made sales to export markets through UK-based meat trading agents totalling £50.3 million (2025: £52.3 million). Including these sales, total sales to export markets were £122.6 million for the year (2025: £124.4 million).",
+    "statement": "The average monthly number of selling and distribution employees was 594 and administration employees 864, in a total average workforce of 13,033 (2025: 12,268).",
+    "job_group": "Selling and distribution; Administration",
+    "page": 157,
+    "quote": "Selling and distribution 594 624\nAdministration 864 844\n13,033 12,268",
+    "covers": [],
     "id": "F145",
     "doc_id": "D1"
    },
    {
     "module": "operations",
     "kind": "asset",
-    "statement": "Stock held comprises raw materials and work in progress, finished goods and goods for resale, and packaging and consumables.",
+    "statement": "At year end the Group held 82,717 breeding pigs, 1,536 boars, 391 AI boars, 892,021 consumable pigs, 500,941 breeder chickens and 5,487,449 broiler chickens.",
     "job_group": null,
     "page": 169,
-    "quote": "Raw materials and work in progress 74 .7 76.8\nFinished goods and goods for resale 47. 2 33.6\nPackaging and consumables 20.6 16.5",
-    "id": "F156",
+    "quote": "Quantities at year end:\nBreeding pigs (Bearer biological assets) 82,717 80,785\nAI Boars 391 281\nBoars 1,536 1,486\nPigs (Consumable biological assets) 892,021 912,565\nBreeder chickens (Bearer biological assets) 500,941 472,216\nBroiler chickens (Consumable biological assets) 5,487,449 5,325,657",
+    "covers": [],
+    "id": "F151",
+    "doc_id": "D1"
+   },
+   {
+    "module": "operations",
+    "kind": "asset",
+    "statement": "Inventories at 28 March 2026 comprised £74.7m raw materials and work in progress, £47.2m finished goods and goods for resale, and £20.6m packaging and consumables, totalling £142.5m.",
+    "job_group": null,
+    "page": 169,
+    "quote": "Raw materials and work in progress 74 .7 76.8\nFinished goods and goods for resale 47. 2 33.6\nPackaging and consumables 20.6 16.5\n142.5 126.9",
+    "covers": [],
+    "id": "F153",
     "doc_id": "D1"
    },
    {
     "module": "operations",
     "kind": "activity",
-    "statement": "A significant proportion of the Group's sales is made to the major UK supermarket groups, which also represent a significant proportion of trade receivables.",
+    "statement": "A significant proportion of the Group's sales is made to the major UK supermarket groups, which likewise represent a significant proportion of trade receivables at any one time.",
     "job_group": null,
     "page": 174,
     "quote": "The Group makes a significant proportion of its sales to the major UK supermarket groups, which correspondingly represent a significant proportion of the Group’s trade receivables at any one time.",
-    "id": "F160",
-    "doc_id": "D1"
-   },
-   {
-    "module": "operations",
-    "kind": "control",
-    "statement": "The Group implemented a 24/7 managed extended detection and response service to deliver continuous security monitoring.",
-    "job_group": null,
-    "page": 70,
-    "quote": "Implemented a 24/7 managed extended detection and response service to deliver continuous security monitoring.",
-    "id": "F171",
-    "doc_id": "D1"
-   },
-   {
-    "module": "operations",
-    "kind": "control",
-    "statement": "The Group strengthened cyber incident response capabilities through a retainer with industry-leading crisis management partners.",
-    "job_group": null,
-    "page": 70,
-    "quote": "Strengthened cyber incident response capabilities through a retainer with industry-leading crisis management partners.",
-    "id": "F172",
+    "covers": [],
+    "id": "F156",
     "doc_id": "D1"
    }
   ],
@@ -689,478 +813,532 @@
     "doc_id": "D1",
     "fact": {
      "module": "operations",
-     "kind": "control",
-     "statement": "The Group completed 566 supplier audits in the year.",
-     "job_group": null,
-     "page": 8,
-     "quote": "566 supplier audits completed in the year."
-    },
-    "reason": "quote was not found in the document"
-   },
-   {
-    "doc_id": "D1",
-    "fact": {
-     "module": "operations",
-     "kind": "control",
-     "statement": "The Group implemented 24/7 managed extended detection and response for continuous security monitoring and strengthened cyber incident response through a retainer with crisis management partners.",
-     "job_group": null,
-     "page": 70,
-     "quote": "Implemented a 24/7 managed extended detection and response service to deliver continuous security monitoring. Strengthened cyber incident response capabilities through a retainer with industry-leading crisis management partners."
-    },
-    "reason": "quote was not found in the document"
-   },
-   {
-    "doc_id": "D1",
-    "fact": {
-     "module": "operations",
-     "kind": "asset",
-     "statement": "The Group acquired James T Blakeman & Co (Holdings) Limited and its subsidiaries, including a sausage manufacturing business based in Newcastle-under-Lyme, for cash consideration of £37.8 million.",
+     "kind": "activity",
+     "statement": "The Group acquired James T Blakeman & Co (Holdings) Limited and its subsidiaries, a sausage manufacturing business based in Newcastle-under-Lyme, to add raw and cooked sausage capacity.",
      "job_group": null,
      "page": 164,
-     "quote": "On 16 May 2025, the Group acquired 100 per cent of the issued share capital of James T Blakeman & Co (Holdings) Limited and its subsidiary entities, James T. Blakeman (Services) Limited, and James T Blakeman & Co Limited sausage manufacturing business based in Newcastle-under-Lyme, for cash consideration of £37.8 million."
+     "quote": "On 16 May 2025, the Group acquired 100 per cent of the issued share capital of James T Blakeman & Co (Holdings) Limited and its subsidiary entities, James T. Blakeman (Services) Limited, and James T Blakeman & Co Limited sausage manufacturing business based in Newcastle-under-Lyme, for cash consideration of £37.8 million.",
+     "covers": []
     },
     "reason": "quote was not found in the document"
    }
   ],
   "findings": [
    {
-    "title": "Cyber-attack or IT system failure disrupting operations and compromising data",
-    "module": "operations",
-    "job_group": null,
-    "potential_loss": "Business interruption, data restoration costs, third-party claims, extortion and regulatory response costs.",
+    "title": "Pig-handling injuries among farm staff",
+    "module": "workforce",
+    "job_group": "farm staff",
+    "potential_loss": "Crush or attack injuries, lost-time absence, employers' liability claims and regulatory action.",
     "severity": "high",
-    "likelihood": "medium",
-    "cover": "cyber",
-    "cover_status": "evidenced",
-    "rationale": "The Group is expressly exposed to IT system failures and cyber attacks that could disrupt operations and compromise data confidentiality and availability. Controls include 24/7 managed detection and response, a crisis-management retainer, a NIST assessment, a tested incident-response plan and supplier cyber questionnaires. Cyber insurance is stated to be in place across the Group, although limits and wording are not disclosed.",
+    "likelihood": "high",
+    "cover": "employers_liability",
+    "cover_status": "unclear",
+    "rationale": "The RIDDOR accident frequency rate increased, with a rise in accidents linked to unpredictable pig behaviour during routine activities. The Group holds over 892,000 consumable pigs and 82,717 breeding pigs, and has introduced AI CCTV, retraining and an animal-welfare action plan.",
     "risk_fact_ids": [
-     "F74",
-     "F85",
-     "F107"
+     "F22",
+     "F23",
+     "F151"
     ],
     "control_fact_ids": [
-     "F171",
-     "F172",
-     "F109",
-     "F110",
-     "F63"
+     "F32",
+     "F33",
+     "F31",
+     "F117",
+     "F21"
     ],
     "cover_fact_ids": [
-     "F72"
+     "F74"
     ],
-    "question": "What are the cyber policy limits, retentions and sub-limits for business interruption, data restoration and extortion, and do they match the stated incident-response arrangements?",
+    "question": "Are all farm and agency staff involved in pig handling declared for livestock-handling activities under the employers' liability policy?",
+    "broker_angle": "A rise in pig-handling accidents makes livestock-handling declarations and controls under the employers' liability policy worth reviewing now.",
     "id": "R1",
     "warnings": [],
+    "note": "Employers' liability insurance is compulsory for most employers in Great Britain (gov.uk/employers-liability-insurance). Treat this as a question about limits and excluded workers, not as a sign that cover is missing.",
     "decision": "pending",
     "broker_note": ""
    },
    {
-    "title": "Food contamination or product recall requiring withdrawal and remediation",
+    "title": "Return-to-work readjustment injuries",
+    "module": "workforce",
+    "job_group": "employees",
+    "potential_loss": "Workplace injuries during readjustment after absence, lost time and employers' liability claims.",
+    "severity": "medium",
+    "likelihood": "high",
+    "cover": "employers_liability",
+    "cover_status": "unclear",
+    "rationale": "RIDDOR frequency rose 13% year-on-year, and the vast majority (73%) of accidents were minor and typically occurred as employees returned after absence and readjusted to duties. Training and monitoring controls exist, but no employers' liability detail is shown.",
+    "risk_fact_ids": [
+     "F59",
+     "F60"
+    ],
+    "control_fact_ids": [
+     "F78",
+     "F56",
+     "F103",
+     "F21"
+    ],
+    "cover_fact_ids": [
+     "F74"
+    ],
+    "question": "Are phased duties or return-to-work assessments provided for employees returning after absence?",
+    "broker_angle": "The accident pattern points to return-to-work readjustment, so return-to-work controls and employers' liability claims experience should be reviewed.",
+    "id": "R2",
+    "warnings": [],
+    "note": "Employers' liability insurance is compulsory for most employers in Great Britain (gov.uk/employers-liability-insurance). Treat this as a question about limits and excluded workers, not as a sign that cover is missing.",
+    "decision": "pending",
+    "broker_note": ""
+   },
+   {
+    "title": "Notifiable livestock disease outbreak in pigs and poultry",
     "module": "operations",
     "job_group": null,
-    "potential_loss": "Recall costs, customer compensation, product liability claims, lost sales and regulatory costs.",
+    "potential_loss": "Livestock mortality, movement or sales restrictions, loss of poultry and pork supply and disruption to major customers.",
+    "severity": "high",
+    "likelihood": "medium",
+    "cover": "other",
+    "cover_status": "unclear",
+    "rationale": "Avian influenza disrupted seasonal turkey supply chains, and the Group models scenarios in which all UK poultry farms are infected or pork cannot be sold in the UK; year-end livestock includes over 5.4 million broilers and 892,000 consumable pigs, with biological assets of £93.5m. Biosecurity, vaccination and supply mapping controls exist, but no livestock-disease cover is identified beyond general insurance.",
+    "risk_fact_ids": [
+     "F24",
+     "F88",
+     "F89",
+     "F151",
+     "F128"
+    ],
+    "control_fact_ids": [
+     "F81",
+     "F63",
+     "F62",
+     "F28"
+    ],
+    "cover_fact_ids": [
+     "F74"
+    ],
+    "question": "Is livestock mortality and notifiable-disease cover in place alongside business interruption?",
+    "broker_angle": "Avian influenza has already disrupted turkey supply and the Group models UK-wide avian-influenza and African-swine-fever scenarios, so animal-disease and restriction cover should be checked.",
+    "id": "R3",
+    "warnings": [],
+    "note": "",
+    "decision": "pending",
+    "broker_note": ""
+   },
+   {
+    "title": "Food contamination and product recall exposure",
+    "module": "operations",
+    "job_group": null,
+    "potential_loss": "Product liability claims, recall costs and loss of retailer confidence or orders following contaminated product.",
     "severity": "high",
     "likelihood": "medium",
     "cover": "product_liability",
     "cover_status": "unclear",
-    "rationale": "A food-safety-related recall occurred during the year, and none of the independent producers are stated to be GFSI-certified. This sits alongside a statement that all animal protein suppliers are GFSI-certified, creating an apparent inconsistency that should be reconciled. Supplier audits, additional food-safety checks and training, certification, the manufacturing standard and food-safety committees are controls. The generic statement of comprehensive insurance does not identify product liability or recall wording and limits.",
+    "rationale": "The Group identifies accidental and deliberate contamination and industry-wide food safety concerns; one food safety-related recall occurred in 2025/26 (0.5 tonnes), and none of its independent producers is GFSI-certified. Existing cover is described only as comprehensive insurance, so product liability and recall-cost response is unclear.",
     "risk_fact_ids": [
-     "F55",
-     "F59"
-    ],
-    "control_fact_ids": [
-     "F22",
-     "F56",
-     "F58",
-     "F68",
-     "F70"
-    ],
-    "cover_fact_ids": [
-     "F73"
-    ],
-    "question": "Are independent producers used to supply animal protein, and how is the stated position that all animal protein suppliers are GFSI-certified reconciled with none of the independent producers being certified?",
-    "id": "R2",
-    "warnings": [],
-    "decision": "pending",
-    "broker_note": ""
-   },
-   {
-    "title": "Avian influenza, African swine fever or foot-and-mouth outbreak in pig and poultry operations",
-    "module": "operations",
-    "job_group": null,
-    "potential_loss": "Livestock mortality, culling costs, site closure, loss of production and consequential business interruption.",
-    "severity": "high",
-    "likelihood": "medium",
-    "cover": "other",
-    "cover_status": "not_evidenced",
-    "rationale": "Livestock disease is a principal risk and a severe downside scenario, particularly avian influenza, African swine fever and foot-and-mouth disease; disease concerns remain across the sector. Vaccination, biosecurity, supply mapping and a resilience team are controls. No fact shows livestock mortality, animal-disease or consequential business-interruption cover.",
-    "risk_fact_ids": [
-     "F83",
-     "F130",
-     "F133",
-     "F136",
-     "F33"
-    ],
-    "control_fact_ids": [
-     "F79",
-     "F62",
-     "F61"
-    ],
-    "cover_fact_ids": [],
-    "question": "Is livestock mortality or animal-disease cover, including consequential business interruption, in place for owned and contracted pig and poultry operations?",
-    "id": "R3",
-    "warnings": [],
-    "decision": "pending",
-    "broker_note": ""
-   },
-   {
-    "title": "Fire, flood, utility loss or critical plant failure causing site shutdown",
-    "module": "operations",
-    "job_group": null,
-    "potential_loss": "Property damage, lost production, customer supply failure and extra cost of working.",
-    "severity": "high",
-    "likelihood": "medium",
-    "cover": "business_interruption",
-    "cover_status": "unclear",
-    "rationale": "Major incidents including fire, flood, loss of essential utilities or critical machinery failure could cause prolonged site disruption and affect the ability to meet customer demand. River-flood risk affects a limited number of manufacturing sites and farms and is expected to increase with warming. Multiple-site production and a resilience team are mitigations. The generic insurance statement does not identify property or business-interruption limits and wording.",
-    "risk_fact_ids": [
-     "F81",
-     "F42"
-    ],
-    "control_fact_ids": [
      "F82",
-     "F61"
+     "F52",
+     "F55"
+    ],
+    "control_fact_ids": [
+     "F53",
+     "F19",
+     "F54",
+     "F83",
+     "F101"
     ],
     "cover_fact_ids": [
-     "F73"
+     "F74"
     ],
-    "question": "What property and business-interruption limits, deductibles and perils apply across the manufacturing sites, including utility failure and contingent interruption?",
+    "question": "Does the product liability or recall policy meet recall costs and contamination arising from non-GFSI-certified independent producers?",
+    "broker_angle": "A recall occurred in the year and independent producers are not GFSI-certified, making recall-cost and product liability wording worth reviewing now.",
     "id": "R4",
     "warnings": [],
+    "note": "",
     "decision": "pending",
     "broker_note": ""
    },
    {
-    "title": "Credit exposure to concentrated major UK retail customers",
+    "title": "Fire, flood, utility loss or machinery failure causing site disruption",
     "module": "operations",
     "job_group": null,
-    "potential_loss": "Bad debt from retailer insolvency or payment default, working-capital strain and write-offs.",
+    "potential_loss": "Property damage and business interruption from prolonged site shutdown, failure to meet retailer demand and lost output.",
     "severity": "high",
     "likelihood": "medium",
-    "cover": "trade_credit",
-    "cover_status": "not_evidenced",
-    "rationale": "Four customers each account for ten per cent or more of revenue, and sales are made on credit with trade receivables concentrated in major UK supermarkets. No fact shows trade-credit cover.",
-    "risk_fact_ids": [
-     "F144",
-     "F160",
-     "F129"
-    ],
-    "control_fact_ids": [],
-    "cover_fact_ids": [],
-    "question": "Is trade-credit insurance in place for receivables from the major UK retailers, and what single-buyer limits apply?",
-    "id": "R5",
-    "warnings": [],
-    "decision": "pending",
-    "broker_note": ""
-   },
-   {
-    "title": "Refrigeration or automated cold-storage failure causing stock spoilage",
-    "module": "operations",
-    "job_group": null,
-    "potential_loss": "Spoilage of chilled or frozen raw materials and finished goods, production interruption and disposal costs.",
-    "severity": "medium",
-    "likelihood": "medium",
-    "cover": "stock_deterioration",
-    "cover_status": "unclear",
-    "rationale": "Automated cold storage is operational and inventories include raw materials, finished goods and packaging; critical utility or plant failure could spoil chilled or frozen stock. Refrigeration upgrades and targeted maintenance are controls, but the generic insurance statement does not specify spoilage or temperature-related cover.",
-    "risk_fact_ids": [
-     "F81",
-     "F2",
-     "F156"
-    ],
-    "control_fact_ids": [
-     "F37"
-    ],
-    "cover_fact_ids": [
-     "F73"
-    ],
-    "question": "What cover responds to spoilage following refrigeration or cold-storage failure, including temperature-exclusion wording and spoilage deductibles?",
-    "id": "R6",
-    "warnings": [],
-    "decision": "pending",
-    "broker_note": ""
-   },
-   {
-    "title": "Supply-chain disruption from constrained chicken supply, imports and global events",
-    "module": "operations",
-    "job_group": null,
-    "potential_loss": "Lost sales, additional procurement and transport costs, and contingent business interruption.",
-    "severity": "medium",
-    "likelihood": "medium",
     "cover": "business_interruption",
-    "cover_status": "not_evidenced",
-    "rationale": "The transition to higher-welfare poultry rearing constrained British chicken supply and increased imports, while global supply-chain uncertainties and physical risks to commodity availability are noted. A resilience team and global supply-mapping tool are controls. No fact shows contingent business-interruption cover.",
+    "cover_status": "unclear",
+    "rationale": "The Group identifies fire, flood, loss of essential utilities and critical machinery failure as capable of prolonged site disruption and inability to meet customer demand; a limited number of sites and farms are at high flood risk today, and four customers account for 10%–23% of revenue. General insurance wording does not identify property or business interruption terms.",
     "risk_fact_ids": [
-     "F7",
-     "F137",
-     "F39"
+     "F84",
+     "F46",
+     "F140"
     ],
     "control_fact_ids": [
-     "F61",
+     "F38",
      "F62"
     ],
-    "cover_fact_ids": [],
-    "question": "Does contingent business-interruption cover extend to constrained chicken supply, import dependency or overseas supply-chain disruption?",
-    "id": "R7",
-    "warnings": [],
-    "decision": "pending",
-    "broker_note": ""
-   },
-   {
-    "title": "Injuries to livestock handlers from unpredictable pig behaviour",
-    "module": "workforce",
-    "job_group": "livestock handlers",
-    "potential_loss": "Employer's liability claims, lost time, rehabilitation and regulatory action.",
-    "severity": "medium",
-    "likelihood": "high",
-    "cover": "employers_liability",
-    "cover_status": "not_evidenced",
-    "rationale": "The RIDDOR frequency rate increased and was expressly linked to unpredictable pig behaviour during routine activities and to three additional sites. AI camera monitoring, CCTV, retraining and animal-welfare officers are controls. No fact shows employers' liability cover.",
-    "risk_fact_ids": [
-     "F20",
-     "F21"
-    ],
-    "control_fact_ids": [
-     "F31",
-     "F32",
-     "F30",
-     "F101",
-     "F117"
-    ],
-    "cover_fact_ids": [],
-    "question": "Is employers' liability cover confirmed for all farm and livestock-handling staff, including agency workers and the three additional sites?",
-    "id": "R8",
-    "warnings": [],
-    "decision": "pending",
-    "broker_note": ""
-   },
-   {
-    "title": "Workplace accidents and manual-handling or pedestrian-vehicle injuries in site operations",
-    "module": "workforce",
-    "job_group": "production and site workers",
-    "potential_loss": "Employer's liability claims, lost-time costs, rehabilitation and regulatory investigation.",
-    "severity": "medium",
-    "likelihood": "medium",
-    "cover": "employers_liability",
-    "cover_status": "not_evidenced",
-    "rationale": "The RIDDOR frequency rate rose by 13 per cent while lost-time accidents fell, and most accidents were minor and often followed a return to work; the recordable incident rate was 1.50. Controls include automation and manual-handling equipment, pedestrian-vehicle systems, standardised LOTOTO, paperless incident reporting and ergonomic improvements. The statement that no significant incidents occurred should be reconciled with the increased RIDDOR frequency. No employers' liability cover fact is shown.",
-    "risk_fact_ids": [
-     "F49",
-     "F48"
-    ],
-    "control_fact_ids": [
-     "F50",
-     "F51",
-     "F52",
-     "F54",
-     "F76"
-    ],
-    "cover_fact_ids": [],
-    "question": "Is employers' liability cover and claims experience reviewed by site for production and site workers, including return-to-work and manual-handling injuries?",
-    "id": "R9",
-    "warnings": [],
-    "decision": "pending",
-    "broker_note": ""
-   },
-   {
-    "title": "Work-related stress among employees",
-    "module": "workforce",
-    "job_group": "employees",
-    "potential_loss": "Employer's liability or occupational-health claims, absence and productivity loss.",
-    "severity": "medium",
-    "likelihood": "medium",
-    "cover": "employers_liability",
-    "cover_status": "not_evidenced",
-    "rationale": "Several sites raised workplace stress concerns linked to time-pressured operations and cost-of-living pressures. Mental-health champions, online GP access and counselling are controls. No fact shows employers' liability or occupational-health cover.",
-    "risk_fact_ids": [
-     "F99"
-    ],
-    "control_fact_ids": [
-     "F100",
-     "F90"
-    ],
-    "cover_fact_ids": [],
-    "question": "What employer's liability or occupational-health cover responds to stress-related claims, and what use is made of the mental-health support?",
-    "id": "R10",
-    "warnings": [],
-    "decision": "pending",
-    "broker_note": ""
-   },
-   {
-    "title": "Third-party injury or property damage from capital-project construction and increased traffic",
-    "module": "operations",
-    "job_group": null,
-    "potential_loss": "Public liability claims, construction damage, project delay and clean-up costs.",
-    "severity": "medium",
-    "likelihood": "medium",
-    "cover": "public_liability",
-    "cover_status": "unclear",
-    "rationale": "Major capital projects and further development can create construction disruption and increased traffic near sites. Stakeholder engagement is noted, but no construction all-risks or third-party liability cover is shown; the generic insurance statement lacks limits and wording.",
-    "risk_fact_ids": [
-     "F105",
-     "F71",
-     "F121"
-    ],
-    "control_fact_ids": [],
     "cover_fact_ids": [
-     "F73"
+     "F74"
     ],
-    "question": "Are construction all-risks and third-party liability covers in place for the major capital projects, including construction traffic and visitor exposure?",
-    "id": "R11",
+    "question": "What waiting period applies to business interruption caused by loss of essential utilities or critical machinery failure?",
+    "broker_angle": "The Group itself flags fire, flood, utility loss and critical machinery failure, while customer concentration makes downtime costly, so property and business interruption triggers should be tested.",
+    "id": "R5",
     "warnings": [
      "Removed control references that did not match a verified fact."
     ],
+    "note": "",
     "decision": "pending",
     "broker_note": ""
    },
    {
-    "title": "Loss or damage to export and import goods in transit",
+    "title": "Temperature-controlled stock deterioration from refrigeration or power failure",
     "module": "operations",
     "job_group": null,
-    "potential_loss": "Cargo loss or damage, deterioration, transit delay and customer claims.",
-    "severity": "medium",
-    "likelihood": "unknown",
-    "cover": "marine_cargo",
-    "cover_status": "not_evidenced",
-    "rationale": "Export sales include significant sales through UK-based meat trading agents, with purchases from Europe and sales to the US and China; increased imports are also noted. No fact shows marine cargo cover.",
-    "risk_fact_ids": [
-     "F145",
-     "F128",
-     "F7"
-    ],
-    "control_fact_ids": [],
-    "cover_fact_ids": [],
-    "question": "Is marine cargo cover in place for export sales and European imports, including goods held by UK-based meat trading agents?",
-    "id": "R12",
-    "warnings": [],
-    "decision": "pending",
-    "broker_note": ""
-   },
-   {
-    "title": "Pollution or contamination from effluent, manure or site emissions",
-    "module": "operations",
-    "job_group": null,
-    "potential_loss": "Environmental liability claims, clean-up costs, regulatory penalties and third-party damage.",
-    "severity": "medium",
-    "likelihood": "low",
-    "cover": "other",
-    "cover_status": "not_evidenced",
-    "rationale": "Pollution is included in the physical risk assessment. Effluent treatment, nutrient management and water-recycling controls are in place, and there were zero water-quality non-compliance incidents. No environmental liability or pollution cover fact is shown.",
-    "risk_fact_ids": [
-     "F38"
-    ],
-    "control_fact_ids": [
-     "F43",
-     "F45",
-     "F36"
-    ],
-    "cover_fact_ids": [],
-    "question": "Is environmental liability or pollution cover in place for effluent treatment, manure management and site emissions?",
-    "id": "R13",
-    "warnings": [],
-    "decision": "pending",
-    "broker_note": ""
-   },
-   {
-    "title": "Water scarcity or drought interrupting operations at Southern and East Anglian sites",
-    "module": "operations",
-    "job_group": null,
-    "potential_loss": "Production interruption, increased water costs and supply constraints.",
-    "severity": "medium",
+    "potential_loss": "Spoilage of chilled or frozen inventory and disruption to customer supply following refrigeration breakdown or power loss.",
+    "severity": "high",
     "likelihood": "medium",
-    "cover": "business_interruption",
-    "cover_status": "not_evidenced",
-    "rationale": "Water stress is highest at Southern and East Anglian sites and is expected to increase with longer summer droughts. Water reuse and effluent-treatment controls exist at several sites. No fact shows water-shortage or business-interruption cover.",
+    "cover": "stock_deterioration",
+    "cover_status": "unclear",
+    "rationale": "The Group carries £142.5m of inventory and is commissioning a highly automated cold store; loss of refrigeration or power could spoil temperature-controlled stock. Monitoring and refrigeration maintenance controls exist, but no stock-deterioration cover is identified beyond a general insurance statement.",
     "risk_fact_ids": [
-     "F41"
+     "F153",
+     "F5",
+     "F84"
     ],
     "control_fact_ids": [
-     "F43",
-     "F36"
+     "F41",
+     "F38",
+     "F40"
     ],
-    "cover_fact_ids": [],
-    "question": "What water-supply contingency and business-interruption cover applies to drought and water-stress exposure at Southern and East Anglian sites?",
-    "id": "R14",
+    "cover_fact_ids": [
+     "F74"
+    ],
+    "question": "Does stock-deterioration cover include spoilage from refrigeration breakdown or power loss?",
+    "broker_angle": "Cold-storage capacity is expanding while inventory is £142.5m, so spoilage triggers for refrigeration or power failure should be checked.",
+    "id": "R6",
     "warnings": [],
+    "note": "",
     "decision": "pending",
     "broker_note": ""
    },
    {
-    "title": "Cold-related injury or illness in chilled processing areas",
+    "title": "Customer credit concentration among major UK retailers",
+    "module": "operations",
+    "job_group": null,
+    "potential_loss": "Bad debt or non-payment from insolvency or delayed payment by concentrated retail customers.",
+    "severity": "high",
+    "likelihood": "medium",
+    "cover": "trade_credit",
+    "cover_status": "unclear",
+    "rationale": "Practically all sales are on credit, mostly to major UK food retailers, with four customers representing 23%, 16%, 11% and 10% of revenue and a corresponding concentration of receivables. Overdue accounts are reviewed monthly, but no trade credit cover is identified beyond general insurance.",
+    "risk_fact_ids": [
+     "F120",
+     "F140",
+     "F156"
+    ],
+    "control_fact_ids": [
+     "F121"
+    ],
+    "cover_fact_ids": [
+     "F74"
+    ],
+    "question": "Are trade credit limits aligned with the four customers representing 10%–23% of revenue?",
+    "broker_angle": "Credit sales are concentrated in four retailers at 10%–23% of revenue, so trade credit limits and buyer coverage should be reviewed.",
+    "id": "R7",
+    "warnings": [],
+    "note": "",
+    "decision": "pending",
+    "broker_note": ""
+   },
+   {
+    "title": "Third-party injury at manufacturing and farm sites",
+    "module": "operations",
+    "job_group": null,
+    "potential_loss": "Public liability claims from injury to visitors, contractors or other third parties on site.",
+    "severity": "high",
+    "likelihood": "medium",
+    "cover": "public_liability",
+    "cover_status": "unclear",
+    "rationale": "The Group identifies risk of injury or harm to employees and third parties, and says the health and safety of employees and visitors is monitored. No public liability wording or limit is identified beyond general insurance.",
+    "risk_fact_ids": [
+     "F76"
+    ],
+    "control_fact_ids": [
+     "F21",
+     "F77"
+    ],
+    "cover_fact_ids": [
+     "F74"
+    ],
+    "question": "What public liability limit applies to visitor and contractor injuries across the manufacturing and farm sites?",
+    "broker_angle": "The Group explicitly cites third-party injury potential and visitor safety, so public liability limits and site access arrangements should be checked.",
+    "id": "R8",
+    "warnings": [
+     "Removed exposure references that did not match a verified fact."
+    ],
+    "note": "",
+    "decision": "pending",
+    "broker_note": ""
+   },
+   {
+    "title": "Cyber incident and supplier access exposure",
+    "module": "operations",
+    "job_group": null,
+    "potential_loss": "Operational disruption, data compromise, incident response costs and business interruption from a cyber incident or supplier compromise.",
+    "severity": "high",
+    "likelihood": "medium",
+    "cover": "cyber",
+    "cover_status": "evidenced",
+    "rationale": "The Group reports an evolving cyber threat and around 120 suppliers were assessed for system access, data handling and operational exposure; controls include a NIST-aligned framework and incident-response testing. Cyber insurance is stated to be in place across the Group.",
+    "risk_fact_ids": [
+     "F107"
+    ],
+    "control_fact_ids": [
+     "F75",
+     "F64",
+     "F109",
+     "F110"
+    ],
+    "cover_fact_ids": [
+     "F73"
+    ],
+    "question": "What business-interruption sub-limit and waiting period apply to a cyber incident originating through a supplier?",
+    "broker_angle": "Cyber insurance is confirmed, but the evolving threat and supplier access mean the policy's supplier-incident and interruption terms are worth confirming.",
+    "id": "R9",
+    "warnings": [
+     "Removed exposure references that did not match a verified fact."
+    ],
+    "note": "",
+    "decision": "pending",
+    "broker_note": ""
+   },
+   {
+    "title": "Manual-handling injury in production",
     "module": "workforce",
-    "job_group": "site workers",
-    "potential_loss": "Employer's liability claims, absence and regulatory action.",
-    "severity": "low",
+    "job_group": "Production employees",
+    "potential_loss": "Musculoskeletal injury, lost time and employers' liability claims.",
+    "severity": "medium",
     "likelihood": "medium",
     "cover": "employers_liability",
-    "cover_status": "not_evidenced",
-    "rationale": "Cold working environments were raised as an employee welfare issue, and personal protective equipment upgrades were identified. No fact shows employers' liability cover.",
+    "cover_status": "unclear",
+    "rationale": "Production averages 11,575 employees and the Group describes many employees carrying out demanding tasks; the RIDDOR frequency rate rose 13% compared with FY25. Automation, ergonomic upgrades and manual-handling equipment are in place, but no employers' liability limit is identified.",
+    "risk_fact_ids": [
+     "F144",
+     "F118",
+     "F59"
+    ],
+    "control_fact_ids": [
+     "F57",
+     "F77",
+     "F78"
+    ],
+    "cover_fact_ids": [
+     "F74"
+    ],
+    "question": "What employers' liability limit applies to manual-handling claims from the production workforce?",
+    "broker_angle": "With more than 11,500 production employees and a 13% rise in RIDDOR frequency, residual manual-handling exposure and employers' liability limits should be checked.",
+    "id": "R10",
+    "warnings": [],
+    "note": "Employers' liability insurance is compulsory for most employers in Great Britain (gov.uk/employers-liability-insurance). Treat this as a question about limits and excluded workers, not as a sign that cover is missing.",
+    "decision": "pending",
+    "broker_note": ""
+   },
+   {
+    "title": "Agency worker injury and employers' liability declarations",
+    "module": "workforce",
+    "job_group": "agency workers",
+    "potential_loss": "Injury to agency workers, unclear liability allocation and employers' liability claims.",
+    "severity": "medium",
+    "likelihood": "medium",
+    "cover": "employers_liability",
+    "cover_status": "unclear",
+    "rationale": "The Group employs 3,188 agency workers and relies on high volumes of specialist labour; the Group also identifies injury risk to employees and third parties. Training is delivered in multiple languages, but declaration of agency workers for employers' liability is not shown.",
+    "risk_fact_ids": [
+     "F95",
+     "F80",
+     "F76"
+    ],
+    "control_fact_ids": [
+     "F78",
+     "F103"
+    ],
+    "cover_fact_ids": [
+     "F74"
+    ],
+    "question": "Are all 3,188 agency workers declared to the employers' liability insurer?",
+    "broker_angle": "Agency labour forms a large part of the workforce, so employers' liability declarations and training coverage for agency workers should be confirmed.",
+    "id": "R11",
+    "warnings": [],
+    "note": "Employers' liability insurance is compulsory for most employers in Great Britain (gov.uk/employers-liability-insurance). Treat this as a question about limits and excluded workers, not as a sign that cover is missing.",
+    "decision": "pending",
+    "broker_note": ""
+   },
+   {
+    "title": "Workplace stress and mental health exposure",
+    "module": "workforce",
+    "job_group": "employees",
+    "potential_loss": "Stress-related absence, psychiatric injury claims and reduced productivity.",
+    "severity": "medium",
+    "likelihood": "medium",
+    "cover": "employers_liability",
+    "cover_status": "unclear",
+    "rationale": "Several sites highlighted concerns about workplace stress linked to time-pressured operations and cost-of-living pressures. Mental-health champions, online GP counselling and employee support are in place, but employers' liability response for stress claims is not identified.",
     "risk_fact_ids": [
      "F97"
     ],
     "control_fact_ids": [
-     "F98"
+     "F98",
+     "F114",
+     "F90"
     ],
-    "cover_fact_ids": [],
-    "question": "Are cold-related injuries or illnesses monitored in accident data and covered by the employers' liability arrangements?",
-    "id": "R15",
+    "cover_fact_ids": [
+     "F74"
+    ],
+    "question": "Does the employers' liability policy cover psychiatric injury or stress-related claims?",
+    "broker_angle": "Multiple sites reported stress concerns, so psychiatric-injury and stress coverage under the employers' liability policy should be confirmed.",
+    "id": "R12",
     "warnings": [],
+    "note": "Employers' liability insurance is compulsory for most employers in Great Britain (gov.uk/employers-liability-insurance). Treat this as a question about limits and excluded workers, not as a sign that cover is missing.",
     "decision": "pending",
     "broker_note": ""
    },
    {
-    "title": "Heat stress affecting livestock and farm productivity under higher warming scenarios",
+    "title": "Export and imported ingredient cargo in transit",
     "module": "operations",
     "job_group": null,
-    "potential_loss": "Livestock mortality or productivity loss, farm disruption and consequential business interruption.",
+    "potential_loss": "Loss or damage to export consignments or imported raw materials during transit.",
     "severity": "medium",
     "likelihood": "medium",
-    "cover": "other",
-    "cover_status": "not_evidenced",
-    "rationale": "Heat stress is currently manageable but is expected to increase under higher warming scenarios, particularly at farms in southern England. No livestock mortality or business-interruption cover fact for heat stress is shown.",
+    "cover": "marine_cargo",
+    "cover_status": "unclear",
+    "rationale": "The Group reports total export sales of £122.6m, buys olives, charcuterie and pork from continental Europe and sells to the US and China, but no cargo cover is identified beyond general insurance.",
     "risk_fact_ids": [
-     "F40",
-     "F38"
+     "F141",
+     "F122",
+     "F4"
     ],
     "control_fact_ids": [],
-    "cover_fact_ids": [],
-    "question": "Is livestock mortality or business-interruption cover available for heat-stress losses at southern farms under higher warming scenarios?",
-    "id": "R16",
+    "cover_fact_ids": [
+     "F74"
+    ],
+    "question": "Under the export and European purchase terms, which party insures goods in transit and to what limit?",
+    "broker_angle": "Substantial export sales and European imports create transit exposure, so who insures goods in transit and to what limit should be confirmed.",
+    "id": "R13",
     "warnings": [],
+    "note": "",
+    "decision": "pending",
+    "broker_note": ""
+   },
+   {
+    "title": "Cold working environment exposure",
+    "module": "workforce",
+    "job_group": "employees",
+    "potential_loss": "Cold-related illness or minor injury and lost time at affected sites",
+    "severity": "low",
+    "likelihood": "medium",
+    "cover": "employers_liability",
+    "cover_status": "unclear",
+    "rationale": "Employee welfare reporting identifies cold working environments as a site-specific concern, with PPE upgrades as the control. No specific employers' liability wording, limit or exclusion is evidenced; the general insurance statement leaves the position unclear.",
+    "risk_fact_ids": [
+     "F99"
+    ],
+    "control_fact_ids": [
+     "F100"
+    ],
+    "cover_fact_ids": [
+     "F74"
+    ],
+    "question": "Which job groups work in cold environments, what temperatures and exposure durations apply, and are the PPE upgrades and cold-stress controls applied consistently across all affected sites?",
+    "broker_angle": "Cold working environments were raised as an employee welfare issue and PPE was upgraded, so it is worth confirming the controls and employers' liability response across affected sites.",
+    "id": "R14",
+    "warnings": [],
+    "note": "Employers' liability insurance is compulsory for most employers in Great Britain (gov.uk/employers-liability-insurance). Treat this as a question about limits and excluded workers, not as a sign that cover is missing.",
     "decision": "pending",
     "broker_note": ""
    }
   ],
   "dropped_findings": [],
+  "unused_workforce_fact_ids": [
+   "F2",
+   "F10",
+   "F17",
+   "F49",
+   "F79",
+   "F86",
+   "F96",
+   "F132",
+   "F145"
+  ],
   "missing_information": [
-   "Property and business-interruption policy schedules: limits, deductibles, perils, utility-failure and contingent-interruption extensions.",
-   "Product liability and recall cover details, including contamination and supplier-recall extensions.",
-   "Livestock mortality, animal-disease and consequential business-interruption cover for owned and contracted farms.",
-   "Trade-credit cover and single-buyer limits for major retailer receivables.",
-   "Marine cargo cover for exports, imports and goods held by UK-based trading agents.",
-   "Environmental or pollution liability cover for effluent, manure management and site emissions.",
-   "Employers' liability arrangements across all sites, agency workers and acquisitions, plus site-level claims experience.",
-   "Machinery-breakdown and stock-spoilage cover for refrigeration or cold-storage failure, including temperature exclusions.",
-   "Construction all-risks and third-party liability cover for major capital projects.",
-   "Cyber policy limits, retentions and business-interruption, extortion and data-restoration sub-limits.",
-   "Clarification of independent producer GFSI status and whether those producers supply animal protein.",
-   "Water-supply contingency and heat-stress mitigation or livestock cover for Southern and East Anglian sites and farms."
+   "Employers' liability policy schedule, including limit, insurer and declared livestock-handling activities.",
+   "Employers' liability declaration and training coverage for agency workers.",
+   "Return-to-work assessment or phased-duties data for employees returning after absence.",
+   "Product liability and recall policy limits, recall-cost extension and treatment of independent producers.",
+   "Property and business interruption limits, flood sublimits, utility/machinery extensions and waiting periods.",
+   "Stock-deterioration cover trigger and limit for cold-store inventory, including refrigeration and power failure.",
+   "Livestock mortality, notifiable-disease and sales-restriction insurance terms.",
+   "Trade credit limits and named-buyer coverage for the four main retail customers.",
+   "Cyber business-interruption sublimit, waiting period and supplier/contingent-incident extension.",
+   "Public liability limit for visitors and contractors across sites.",
+   "Marine cargo insurance responsibility and limits for exports and European imports."
   ],
   "usage": {
-   "input_tokens": 217444,
-   "output_tokens": 111050,
-   "calls": 22
+   "input_tokens": 222972,
+   "output_tokens": 119340,
+   "calls": 23
   },
   "engine": "deepseek-v4.1-flash"
+ },
+ "risk": {
+  "overall": {
+   "name": "overall",
+   "index": 78,
+   "caution": "high caution",
+   "findings": 14
+  },
+  "areas": [
+   {
+    "name": "people",
+    "index": 70,
+    "caution": "high caution",
+    "findings": 6
+   },
+   {
+    "name": "goods",
+    "index": 59,
+    "caution": "extra care",
+    "findings": 3
+   },
+   {
+    "name": "operations",
+    "index": 67,
+    "caution": "high caution",
+    "findings": 5
+   }
+  ],
+  "job_groups": [
+   {
+    "name": "Farm staff",
+    "index": 100,
+    "caution": "high caution",
+    "findings": 1
+   },
+   {
+    "name": "Employees",
+    "index": 44,
+    "caution": "extra care",
+    "findings": 3
+   },
+   {
+    "name": "Production employees",
+    "index": 44,
+    "caution": "extra care",
+    "findings": 1
+   },
+   {
+    "name": "Agency workers",
+    "index": 44,
+    "caution": "extra care",
+    "findings": 1
+   }
+  ],
+  "unscored": 0
  }
 }

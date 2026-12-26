@@ -10,7 +10,7 @@ from .schemas import DraftAssessment, DraftFacts, Usage
 W, O = "workforce", "operations"
 
 
-def _fact(module, kind, statement, page, quote, job_group=None):
+def _fact(module, kind, statement, page, quote, job_group=None, covers=()):
     return {
         "module": module,
         "kind": kind,
@@ -18,6 +18,7 @@ def _fact(module, kind, statement, page, quote, job_group=None):
         "page": page,
         "quote": quote,
         "job_group": job_group,
+        "covers": list(covers),
     }
 
 
@@ -109,6 +110,7 @@ FACTS = {
             "Employers' liability limit is £10m.",
             1,
             "Employers' liability: limit of indemnity £10m any one occurrence.",
+            covers=["employers_liability"],
         ),
         _fact(
             W,
@@ -116,6 +118,7 @@ FACTS = {
             "Undeclared agency labour is excluded.",
             1,
             "No agency labour has been declared.",
+            covers=["employers_liability"],
         ),
         _fact(
             O,
@@ -123,6 +126,7 @@ FACTS = {
             "Stock deterioration is excluded from property damage.",
             1,
             "Property damage excludes deterioration of stock following a change in temperature.",
+            covers=["property"],
         ),
     ],
 }

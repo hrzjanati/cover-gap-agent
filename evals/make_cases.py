@@ -90,6 +90,33 @@ CASES = {
             ],
         ),
     ],
+    "holmere/annual-report.pdf": [
+        (
+            "Holmere Doors Ltd - Annual report",
+            [
+                "Holmere Doors Ltd makes and installs timber fire doors from one plant near Derby.",
+                "The company maintains appropriate insurance for its activities.",
+                "We employ 96 people and use 41 subcontract installers.",
+                "One contractor accounts for 38% of revenue.",
+            ],
+        ),
+        (
+            "Operations",
+            [
+                "All door blanks pass through a single CNC line with a lead time of 26 weeks for parts.",
+                "In June we replaced 212 fire doors after a seal failed certification testing.",
+                "Risks assessed in the year included flood, pollution and noise.",
+            ],
+        ),
+        (
+            "Our people",
+            [
+                "Installers worked above two metres on 63 sites, and one fall was reported in October.",
+                "Dust extraction on the sanding line failed its last two examinations.",
+                "Finishing staff use hand-held sanders for up to six hours a day.",
+            ],
+        ),
+    ],
     "tarn/hse-summary.pdf": [
         (
             "Tarn Freight and Storage Ltd - Safety summary",

@@ -54,6 +54,11 @@ class DraftFact(BaseModel):
     job_group: str | None = Field(description="Job group exposed, never a named person.")
     page: int = Field(description="Page number from the <page> tag containing the quote.")
     quote: str = Field(description="Verbatim, contiguous text copied from that page.")
+    covers: list[Cover] = Field(
+        default=[],
+        description="For existing_cover only: the covers that the passage names. Empty for a general "
+        "statement, such as 'comprehensive insurance', and for every other kind.",
+    )
 
 
 class DraftFacts(BaseModel):
@@ -75,6 +80,11 @@ class DraftFinding(BaseModel):
     cover_fact_ids: list[str] = Field(description="Facts that show existing cover.")
     question: str | None = Field(
         description="Follow-up question for the client if data is missing."
+    )
+    broker_angle: str = Field(
+        default="",
+        description="One sentence: why this weakness is worth raising with the client now, using "
+        "only the cited facts.",
     )
 
 
@@ -122,6 +132,7 @@ class Decision(StrEnum):
 class Finding(DraftFinding):
     id: str
     warnings: list[str] = []
+    note: str = ""  # written by code, never by the model
     decision: Decision = Decision.PENDING
     broker_note: str = ""
 
@@ -144,6 +155,7 @@ class Analysis(BaseModel):
     rejected_facts: list[RejectedFact]
     findings: list[Finding]
     dropped_findings: list[str]
+    unused_workforce_fact_ids: list[str] = []
     missing_information: list[str]
     usage: Usage
     engine: str

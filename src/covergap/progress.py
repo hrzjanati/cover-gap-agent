@@ -9,6 +9,7 @@ PART_SECONDS = 20
 REPAIR_SECONDS = 10
 ASSESS_SECONDS = 30  # plus the next line for every part that was read
 ASSESS_PART_SECONDS = 3
+REVIEW_SECONDS = 25
 LATE_SECONDS = 10  # shown as time left once a stage overruns, so the bar does not sit at 99%
 
 
@@ -48,15 +49,17 @@ class Progress:
         spent = self.clock() - self.stage_started
         assessing = ASSESS_SECONDS + ASSESS_PART_SECONDS * self.parts
         if self.stage == "assessing":
-            return max(assessing - spent, LATE_SECONDS)
+            return max(assessing + REVIEW_SECONDS - spent, LATE_SECONDS)
+        if self.stage == "reviewing":
+            return max(REVIEW_SECONDS - spent, LATE_SECONDS)
         if self.stage == "repairing":
-            return max(REPAIR_SECONDS - spent, 0) + assessing
+            return max(REPAIR_SECONDS - spent, 0) + assessing + REVIEW_SECONDS
         left = self.total - self.done
         if self.done >= self.workers:  # enough parts are finished to use the real speed
             reading = spent / self.done * left
         else:
             reading = max(math.ceil(self.total / self.workers) * PART_SECONDS - spent, 0)
-        return reading + REPAIR_SECONDS + assessing
+        return reading + REPAIR_SECONDS + assessing + REVIEW_SECONDS
 
     def snapshot(self) -> dict:
         with self.lock:

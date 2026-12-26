@@ -22,6 +22,8 @@ def strict_schema(schema: type[BaseModel]) -> dict:
         if node.get("type") == "object":
             node["additionalProperties"] = False
             node["required"] = list(node["properties"])
+            for field in node["properties"].values():
+                field.pop("default", None)
     return root
 
 

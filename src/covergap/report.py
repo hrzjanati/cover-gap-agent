@@ -8,6 +8,9 @@ def _label(value: str) -> str:
     return value.replace("_", " ").capitalize()
 
 
+STATUS = {"not_evidenced": "not found in the documents"}
+
+
 def render(case: Case) -> str:
     facts = {f.id: f for f in case.analysis.facts}
     names = {d.id: d.name for d in case.documents}
@@ -20,6 +23,18 @@ def render(case: Case) -> str:
         ),
         "",
         "Possible gaps for discussion. This is not a quote or a statement of cover.",
+        "",
+    ]
+    lines += ["## Risk index", "", "| Area | Index | Level |", "| --- | --- | --- |"]
+    for g in [case.risk.overall, *case.risk.areas]:
+        index = "-" if g.index is None else f"{g.index}/100"
+        lines.append(f"| {g.name.capitalize()} | {index} | {g.caution.capitalize()} |")
+    lines += [
+        "",
+        (
+            "Severity times likelihood for the three worst findings in each area. It ranks what to "
+            "look at first. It is not the probability of an accident or a claim."
+        ),
         "",
     ]
     for module, heading in (
@@ -40,13 +55,17 @@ def render(case: Case) -> str:
                 "",
                 (
                     f"- Cover to review: {_label(finding.cover)} "
-                    f"({_label(finding.cover_status).lower()})"
+                    f"({STATUS.get(finding.cover_status, finding.cover_status)})"
                 ),
                 f"- Severity: {finding.severity}. Likelihood: {finding.likelihood}.",
             ]
             if finding.job_group:
                 lines.append(f"- Job group: {finding.job_group}")
             lines += [f"- Possible loss: {finding.potential_loss}", f"- Why: {finding.rationale}"]
+            if finding.broker_angle:
+                lines.append(f"- Why raise it: {finding.broker_angle}")
+            if finding.note:
+                lines.append(f"- Note: {finding.note}")
             if finding.question:
                 lines.append(f"- Ask the client: {finding.question}")
             if finding.broker_note:

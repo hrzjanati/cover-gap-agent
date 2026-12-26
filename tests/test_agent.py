@@ -5,11 +5,11 @@ from types import SimpleNamespace
 import pytest
 from run import score
 
-from covergap.evidence import check_fact, check_finding
+from covergap.evidence import INFERRED, check_fact, check_finding
 from covergap.graph import analyse, split
 from covergap.ingest import IngestError, read_pdf
 from covergap.llm import AvalAILLM
-from covergap.prompts import EXTRACT_SYSTEM
+from covergap.prompts import EXTRACT_SYSTEM, REVIEW_SYSTEM
 from covergap.schemas import (
     Document,
     DraftAssessment,
@@ -66,12 +66,56 @@ def test_finding_needs_verified_exposure_and_cover_needs_evidence():
     facts = {"F1": Fact(id="F1", doc_id="D1", **draft("Staff lift heavy boxes").model_dump())}
     assert "no verified evidence" in check_finding(finding(risk_fact_ids=["F99"]), facts, 1)
     policy = draft("Staff lift heavy boxes", kind="existing_cover").model_dump()
+    general = {"F2": Fact(id="F2", doc_id="D1", **policy)}
+    only_policy = finding(risk_fact_ids=[], cover_fact_ids=["F2"])
+    assert "no verified evidence" in check_finding(only_policy, general, 1)
+    policy["covers"] = ["employers_liability"]
     expired = {"F2": Fact(id="F2", doc_id="D1", **policy)}
     kept = check_finding(finding(risk_fact_ids=[], cover_fact_ids=["F2"]), expired, 1)
     assert "policy wording only" in kept.warnings[0]
     checked = check_finding(finding(cover_status="evidenced", cover_fact_ids=["F1"]), facts, 1)
     assert checked.cover_status == "unclear"
     assert len(checked.warnings) == 2
+
+
+def test_general_insurance_statement_gives_every_cover_the_same_status():
+    def fact(id, **changes):
+        base = draft("The company is insured").model_dump()
+        return Fact(id=id, doc_id="D1", **{**base, **changes})
+
+    facts = {"F1": fact("F1"), "F2": fact("F2", kind="existing_cover")}
+    for cover in ("product_liability", "employers_liability"):
+        checked = check_finding(finding(cover=cover, cover_status="not_evidenced"), facts, 1)
+        assert (checked.cover_status, checked.cover_fact_ids) == ("unclear", ["F2"])
+    assert "compulsory" in checked.note
+    facts["F2"] = fact("F2", kind="existing_cover", covers=["cyber"])
+    checked = check_finding(finding(cover="cyber", cover_status="not_evidenced"), facts, 1)
+    assert checked.cover_status == "not_evidenced"
+    claimed = finding(cover="property", cover_status="evidenced", cover_fact_ids=["F2"])
+    assert check_finding(claimed, facts, 1).cover_status == "unclear"
+
+
+def test_missed_job_group_gets_a_second_look():
+    class ForgetfulLLM:
+        name = "test"
+
+        def structured(self, system, prompt, schema):
+            if system == EXTRACT_SYSTEM:
+                return DraftFacts(facts=[draft("Staff lift heavy boxes")]), Usage()
+            found = [finding()] if system == REVIEW_SYSTEM else []
+            return DraftAssessment(findings=found, missing_information=[]), Usage()
+
+    result = analyse([DOC], ForgetfulLLM())
+    assert [f.risk_fact_ids for f in result.findings] == [["F1"]]
+    assert result.unused_workforce_fact_ids == []
+
+
+def test_exposure_inferred_from_a_control_is_marked():
+    control = draft("Staff lift heavy boxes", kind="control").model_dump()
+    facts = {"F1": Fact(id="F1", doc_id="D1", **control)}
+    checked = check_finding(finding(risk_fact_ids=["F1"]), facts, 1)
+    assert (checked.risk_fact_ids, checked.control_fact_ids) == ([], ["F1"])
+    assert checked.warnings == [INFERRED]
 
 
 class RepairingLLM:
@@ -93,7 +137,7 @@ def test_failed_quote_gets_one_repair_round():
     result = analyse([DOC], llm)
     assert [f.quote for f in result.facts] == ["Staff lift heavy boxes"]
     assert len(result.rejected_facts) == 1
-    assert result.usage.calls == len(llm.prompts) == 3
+    assert result.usage.calls == len(llm.prompts) == 4  # the last is the workforce review
 
 
 def test_sample_rejects_the_invented_quote(fennbridge):

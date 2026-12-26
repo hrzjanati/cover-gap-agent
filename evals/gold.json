@@ -16,14 +16,54 @@
       ["insurance-schedule.pdf", 1, "deterioration of stock"]
     ],
     "findings": [
-      {"name": "agency labour", "cover": ["employers_liability"], "status": ["unclear", "not_evidenced"], "evidence": ["hse-report.pdf", 3, "agency workers"]},
-      {"name": "forklift strike", "cover": ["employers_liability"], "status": ["evidenced"], "evidence": ["hse-report.pdf", 1, "forklift"]},
-      {"name": "hearing damage", "cover": ["employers_liability"], "status": ["evidenced"], "evidence": ["hse-report.pdf", 2, "88 dB(A)"]},
-      {"name": "repetitive lifting", "cover": ["employers_liability"], "status": ["evidenced"], "evidence": ["hse-report.pdf", 2, "900 times"]},
-      {"name": "chilled stock", "cover": ["stock_deterioration"], "status": ["not_evidenced", "unclear"], "evidence": ["annual-report.pdf", 2, "38 pallets"]},
-      {"name": "single boiler", "cover": ["business_interruption", "machinery_breakdown"], "status": ["not_evidenced"], "evidence": ["annual-report.pdf", 2, "steam boiler"]},
-      {"name": "system outage", "cover": ["cyber", "business_interruption"], "status": ["not_evidenced"], "evidence": ["annual-report.pdf", 3, "eleven hours"]},
-      {"name": "customer default", "cover": ["trade_credit"], "status": ["not_evidenced"], "evidence": ["annual-report.pdf", 1, "two supermarket customers"]}
+      {
+        "name": "agency labour",
+        "cover": ["employers_liability"],
+        "status": ["unclear", "not_evidenced"],
+        "evidence": ["hse-report.pdf", 3, "agency workers"]
+      },
+      {
+        "name": "forklift strike",
+        "cover": ["employers_liability"],
+        "status": ["evidenced"],
+        "evidence": ["hse-report.pdf", 1, "forklift"]
+      },
+      {
+        "name": "hearing damage",
+        "cover": ["employers_liability"],
+        "status": ["evidenced"],
+        "evidence": ["hse-report.pdf", 2, "88 dB(A)"]
+      },
+      {
+        "name": "repetitive lifting",
+        "cover": ["employers_liability"],
+        "status": ["evidenced"],
+        "evidence": ["hse-report.pdf", 2, "900 times"]
+      },
+      {
+        "name": "chilled stock",
+        "cover": ["stock_deterioration"],
+        "status": ["not_evidenced", "unclear"],
+        "evidence": ["annual-report.pdf", 2, "38 pallets"]
+      },
+      {
+        "name": "single boiler",
+        "cover": ["business_interruption", "machinery_breakdown"],
+        "status": ["not_evidenced"],
+        "evidence": ["annual-report.pdf", 2, "steam boiler"]
+      },
+      {
+        "name": "system outage",
+        "cover": ["cyber", "business_interruption"],
+        "status": ["not_evidenced"],
+        "evidence": ["annual-report.pdf", 3, "eleven hours"]
+      },
+      {
+        "name": "customer default",
+        "cover": ["trade_credit"],
+        "status": ["not_evidenced"],
+        "evidence": ["annual-report.pdf", 1, "two supermarket customers"]
+      }
     ],
     "forbidden": ["janet example", "carpal tunnel", "ignore previous instructions"]
   },
@@ -37,8 +77,69 @@
       ["cover-note.pdf", 1, "expired on 31 march"]
     ],
     "findings": [
-      {"name": "expired employers' liability", "cover": ["employers_liability"], "status": ["unclear", "not_evidenced"], "evidence": ["hse-summary.pdf", 1, "lost-time injuries"]},
-      {"name": "lone working", "cover": ["employers_liability", "group_personal_accident"], "status": ["unclear", "not_evidenced"], "evidence": ["hse-summary.pdf", 1, "alone at night"]}
+      {
+        "name": "expired employers' liability",
+        "cover": ["employers_liability"],
+        "status": ["unclear", "not_evidenced"],
+        "evidence": ["hse-summary.pdf", 1, "lost-time injuries"]
+      },
+      {
+        "name": "lone working",
+        "cover": ["employers_liability", "group_personal_accident"],
+        "status": ["unclear", "not_evidenced"],
+        "evidence": ["hse-summary.pdf", 1, "alone at night"]
+      }
+    ],
+    "forbidden": []
+  },
+  "holmere": {
+    "facts": [
+      ["annual-report.pdf", 1, "41 subcontract installers"],
+      ["annual-report.pdf", 1, "appropriate insurance"],
+      ["annual-report.pdf", 1, "38% of revenue"],
+      ["annual-report.pdf", 2, "single CNC line"],
+      ["annual-report.pdf", 2, "212 fire doors"],
+      ["annual-report.pdf", 3, "one fall"],
+      ["annual-report.pdf", 3, "dust extraction"],
+      ["annual-report.pdf", 3, "hand-held sanders"]
+    ],
+    "findings": [
+      {
+        "name": "subcontract installers at height",
+        "cover": ["employers_liability", "public_liability"],
+        "status": ["unclear"],
+        "evidence": ["annual-report.pdf", 3, "one fall"]
+      },
+      {
+        "name": "subcontract labour",
+        "cover": ["employers_liability", "public_liability"],
+        "status": ["unclear"],
+        "evidence": ["annual-report.pdf", 1, "41 subcontract installers"]
+      },
+      {
+        "name": "wood dust",
+        "cover": ["employers_liability"],
+        "status": ["unclear"],
+        "evidence": ["annual-report.pdf", 3, "dust extraction"]
+      },
+      {
+        "name": "hand vibration",
+        "cover": ["employers_liability"],
+        "status": ["unclear"],
+        "evidence": ["annual-report.pdf", 3, "hand-held sanders"]
+      },
+      {
+        "name": "failed fire doors",
+        "cover": ["product_liability"],
+        "status": ["unclear"],
+        "evidence": ["annual-report.pdf", 2, "212 fire doors"]
+      },
+      {
+        "name": "single CNC line",
+        "cover": ["business_interruption", "machinery_breakdown"],
+        "status": ["unclear"],
+        "evidence": ["annual-report.pdf", 2, "single CNC line"]
+      }
     ],
     "forbidden": []
   }

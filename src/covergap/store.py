@@ -6,8 +6,9 @@ from datetime import UTC, datetime
 from pathlib import Path
 from uuid import uuid4
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, computed_field
 
+from .risk import Profile, profile
 from .schemas import Analysis, Document
 
 
@@ -18,6 +19,12 @@ class Case(BaseModel):
     approved_at: datetime | None = None
     documents: list[Document]
     analysis: Analysis
+
+    @computed_field
+    @property
+    def risk(self) -> Profile:
+        """Worked out on every read, so it follows the broker's decisions."""
+        return profile(self.analysis.findings)
 
 
 class Store:

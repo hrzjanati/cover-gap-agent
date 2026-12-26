@@ -18,7 +18,7 @@ from covergap.store import Case
 
 def cited_only(analysis: Analysis) -> Analysis:
     """The report is someone else's work, so keep no more of it than the findings need."""
-    cited = {
+    cited = set(analysis.unused_workforce_fact_ids) | {
         fact_id
         for finding in analysis.findings
         for fact_id in finding.risk_fact_ids + finding.control_fact_ids + finding.cover_fact_ids
