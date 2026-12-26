@@ -1,5 +1,11 @@
 # Using the agent
 
+| Where | Install | Key | What you can do |
+| --- | --- | --- | --- |
+| [Online demo](https://hrzjanati.github.io/cover-gap-agent/) | No | No | Review the saved cases, sign off, open the report |
+| [GitHub Codespaces](https://codespaces.new/hrzjanati/cover-gap-agent) | No, but you need a GitHub account | For your own PDFs | Everything, in a private cloud machine on your own account |
+| Your computer | Yes, see below | For your own PDFs | Everything |
+
 ## What you need
 
 - macOS or Linux. Windows has not been tested

@@ -129,6 +129,7 @@ const AREA={people:'People (HSE)',goods:'Goods and products',operations:'Sites a
 const area=f=>f.module==='workforce'?'people':GOODS.includes(f.cover)?'goods':'operations';
 function el(tag,props={},...kids){const n=Object.assign(document.createElement(tag),props);n.append(...kids.filter(k=>k!=null));return n}
 async function api(path,options={}){
+  if(window.demo)return demo.api(path,options);  // static copy on GitHub Pages
   const r=await fetch(path,options);
   if(!r.ok){const b=await r.json().catch(()=>({}));throw Error(typeof b.detail==='string'?b.detail:'The request failed')}
   return r.status===204?null:r.json()}
@@ -257,7 +258,7 @@ $('upload').onsubmit=e=>{e.preventDefault();act(e.submitter,'Analysing',async()=
   const job={active:true},body=new FormData(e.target);watch(job);
   try{show(await api('/api/cases',{method:'POST',body}))}finally{job.active=false;$('progress').hidden=true}})};
 $('approve').onclick=()=>act(null,'',async()=>{current=await api(`/api/cases/${current.id}/approve`,{method:'POST'});render()});
-$('report').onclick=()=>open(`/api/cases/${current.id}/report.md`,'_blank','noopener');
+$('report').onclick=()=>window.demo?demo.report(current.id):open(`/api/cases/${current.id}/report.md`,'_blank','noopener');
 home().then(()=>watch()).catch(e=>$('message').textContent=e.message);
 </script>
 </body>

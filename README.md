@@ -11,6 +11,9 @@ workers whom an employers' liability policy excludes.
 **[How it works, step by step](docs/how-it-works.md)** explains each stage, the risk index and the
 safety standards behind it.
 
+**[Open the online demo](https://hrzjanati.github.io/cover-gap-agent/)**: review the saved Cranswick run in your browser.
+Nothing to install, and no key needed.
+
 ![Risk overview for Cranswick plc](docs/images/overview.jpg)
 
 **[Usage guide](docs/usage.md)** covers installation, reviewing a finding, analysing your own PDFs and
@@ -19,7 +22,7 @@ common problems.
 > Status: prototype. It has been run on one real annual report and on three small synthetic cases.
 > No broker has checked its findings.
 
-## Try it on a real report
+## Run it on your computer
 
 The example is Cranswick plc, a UK food producer: [Annual Report 2026 (PDF)](https://s3.eu-west-1.amazonaws.com/cranswick-2021/Cranswick_AR26_Spreads.pdf),
 198 pages, year ended 28 March 2026.
@@ -138,4 +141,5 @@ scored.
 uv run pytest
 uv run ruff check .
 uv run python evals/make_cases.py   # rebuilds the synthetic PDFs
+uv run python demo/build.py site    # builds the online demo
 ```

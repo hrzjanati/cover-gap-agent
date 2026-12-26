@@ -1,0 +1,15 @@
+{
+  "name": "Cover gap agent",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "postCreateCommand": "pip install --user uv && ~/.local/bin/uv sync --locked",
+  "postAttachCommand": "~/.local/bin/uv run covergap",
+  "containerEnv": { "COVERGAP_HOSTS": "localhost,127.0.0.1,*.app.github.dev" },
+  "forwardPorts": [8400],
+  "portsAttributes": { "8400": { "label": "Cover gap agent", "onAutoForward": "openBrowser" } },
+  "secrets": {
+    "AVALAI_API_KEY": {
+      "description": "Optional. Only needed to analyse your own PDFs.",
+      "documentationUrl": "https://docs.avalai.ir/en/"
+    }
+  }
+}
