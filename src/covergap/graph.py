@@ -1,6 +1,7 @@
 """LangGraph workflow: extract, check evidence, repair once, assess, check findings."""
 
 import json
+from concurrent.futures import ThreadPoolExecutor
 from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
@@ -16,9 +17,25 @@ from .schemas import (
     DraftFacts,
     Fact,
     Finding,
+    Page,
     RejectedFact,
     Usage,
 )
+
+PART_CHARS = 40_000  # long reports are read in parts, so details in the middle are not skipped
+WORKERS = 8
+
+
+def split(doc: Document) -> list[list[Page]]:
+    parts: list[list[Page]] = [[]]
+    size = 0
+    for page in doc.pages:
+        if parts[-1] and size + len(page.text) > PART_CHARS:
+            parts.append([])
+            size = 0
+        parts[-1].append(page)
+        size += len(page.text)
+    return parts
 
 
 class State(TypedDict, total=False):
@@ -34,15 +51,25 @@ class State(TypedDict, total=False):
 
 
 def build_graph(llm: LLM):
-    def base_prompt(doc: Document) -> str:
-        return prompts.extract_prompt(doc.name, [(p.number, p.text) for p in doc.pages])
+    def read(jobs: list[tuple[str, str]]) -> tuple[list[tuple[str, DraftFact]], Usage]:
+        """Run extraction prompts in parallel, keeping document order."""
+        drafts, usage = [], Usage()
+        with ThreadPoolExecutor(WORKERS) as pool:
+            results = pool.map(
+                lambda job: llm.structured(prompts.EXTRACT_SYSTEM, job[1], DraftFacts), jobs
+            )
+            for (doc_id, _), (result, used) in zip(jobs, results, strict=True):
+                drafts += [(doc_id, fact) for fact in result.facts]
+                usage = usage.add(used)
+        return drafts, usage
 
     def extract(state: State) -> State:
-        drafts, usage = [], Usage()
-        for doc in state["documents"]:
-            result, used = llm.structured(prompts.EXTRACT_SYSTEM, base_prompt(doc), DraftFacts)
-            drafts += [(doc.id, fact) for fact in result.facts]
-            usage = usage.add(used)
+        jobs = [
+            (doc.id, prompts.extract_prompt(doc.name, [(p.number, p.text) for p in part]))
+            for doc in state["documents"]
+            for part in split(doc)
+        ]
+        drafts, usage = read(jobs)
         return {"drafts": drafts, "facts": [], "rejected": [], "repaired": False, "usage": usage}
 
     def verify(state: State) -> State:
@@ -61,19 +88,18 @@ def build_graph(llm: LLM):
         return {"facts": facts, "rejected": rejected}
 
     def repair(state: State) -> State:
-        drafts, usage = [], state["usage"]
+        jobs = []
         for doc in state["documents"]:
-            problems = [
-                f"{r.fact.model_dump_json()} ({r.reason})"
-                for r in state["rejected"]
-                if r.doc_id == doc.id
-            ]
-            if problems:
-                prompt = prompts.repair_prompt(base_prompt(doc), problems)
-                result, used = llm.structured(prompts.EXTRACT_SYSTEM, prompt, DraftFacts)
-                drafts += [(doc.id, fact) for fact in result.facts]
-                usage = usage.add(used)
-        return {"drafts": drafts, "repaired": True, "usage": usage}
+            failed = [r for r in state["rejected"] if r.doc_id == doc.id]
+            if not failed:
+                continue
+            near = {n for r in failed for n in range(r.fact.page - 1, r.fact.page + 2)}
+            pages = [(p.number, p.text) for p in doc.pages if p.number in near]
+            problems = [f"{r.fact.model_dump_json()} ({r.reason})" for r in failed]
+            base = prompts.extract_prompt(doc.name, pages)
+            jobs.append((doc.id, prompts.repair_prompt(base, problems)))
+        drafts, usage = read(jobs)
+        return {"drafts": drafts, "repaired": True, "usage": state["usage"].add(usage)}
 
     def assess(state: State) -> State:
         if not state["facts"]:

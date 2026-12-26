@@ -60,13 +60,14 @@ def check_finding(draft: DraftFinding, facts: dict[str, Fact], number: int) -> F
         return good
 
     exposure = {FactKind.ACTIVITY, FactKind.ASSET, FactKind.HAZARD, FactKind.INCIDENT}
-    risk_ids = keep(draft.risk_fact_ids, exposure, "exposure")
-    if not risk_ids:
-        return f"{draft.title}: no verified evidence of the exposure"
     data = draft.model_dump()
-    data["risk_fact_ids"] = risk_ids
+    data["risk_fact_ids"] = keep(draft.risk_fact_ids, exposure, "exposure")
     data["control_fact_ids"] = keep(draft.control_fact_ids, {FactKind.CONTROL}, "control")
     data["cover_fact_ids"] = keep(draft.cover_fact_ids, {FactKind.EXISTING_COVER}, "cover")
+    if not data["risk_fact_ids"] and not data["cover_fact_ids"]:
+        return f"{draft.title}: no verified evidence of an exposure or a policy problem"
+    if not data["risk_fact_ids"]:
+        warnings.append("Based on policy wording only. No exposure was cited.")
     if draft.cover_status is CoverStatus.EVIDENCED and not data["cover_fact_ids"]:
         data["cover_status"] = CoverStatus.UNCLEAR
         warnings.append("Cover was claimed without evidence, so the status was set to unclear.")

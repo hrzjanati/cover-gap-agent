@@ -41,7 +41,12 @@ def test_delete(client):
 
 
 def test_missing_credentials_give_a_clear_error(client, monkeypatch, tmp_path):
-    for name in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_PROFILE"):
+    for name in (
+        "AVALAI_API_KEY",
+        "ANTHROPIC_API_KEY",
+        "ANTHROPIC_AUTH_TOKEN",
+        "ANTHROPIC_PROFILE",
+    ):
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setenv("HOME", str(tmp_path))
     monkeypatch.delenv("XDG_CONFIG_HOME", raising=False)
@@ -50,3 +55,12 @@ def test_missing_credentials_give_a_clear_error(client, monkeypatch, tmp_path):
     response = client.post("/api/cases", data={"company": "A"}, files=files)
     assert response.status_code == 502
     assert "credentials" in response.json()["detail"]
+
+
+def test_real_run_opens_without_a_key_and_links_to_the_source(client):
+    case = client.post("/api/sample/real").json()
+    document = case["documents"][0]
+    assert document["source_url"].startswith("https://")
+    assert document["pages"] == []
+    assert all(f["decision"] == "pending" for f in case["analysis"]["findings"])
+    assert client.post("/api/sample/real").json()["id"] != case["id"]

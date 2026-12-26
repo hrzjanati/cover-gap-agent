@@ -1,4 +1,4 @@
-"""Hand-written answers for the synthetic Northmoor case.
+"""Hand-written answers for the synthetic Fennbridge case.
 
 This is NOT model output. It lets people open the interface and lets tests run without an API key.
 One quote is wrong on purpose, to show the evidence check rejecting it.

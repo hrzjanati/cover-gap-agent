@@ -1,0 +1,2324 @@
+{
+  "model": "deepseek-v4.1-flash",
+  "rows": [
+    {
+      "case": "fennbridge",
+      "run": 1,
+      "first_pass_quote_validity": 1.0,
+      "fact_recall": 1.0,
+      "finding_recall": 1.0,
+      "status_accuracy": 1.0,
+      "findings_returned": 11,
+      "leaks": [],
+      "missed_facts": [],
+      "missed_findings": [],
+      "wrong_status": [],
+      "usage": {
+        "input_tokens": 5882,
+        "output_tokens": 16427,
+        "calls": 4
+      },
+      "analysis": {
+        "facts": [
+          {
+            "module": "operations",
+            "kind": "activity",
+            "statement": "The company makes chilled ready meals at a single factory in Leeds.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Fennbridge Foods Ltd makes chilled ready meals at a single factory in Leeds.",
+            "id": "F1",
+            "doc_id": "D1"
+          },
+          {
+            "module": "workforce",
+            "kind": "activity",
+            "statement": "The factory runs three shifts and employs 412 people.",
+            "job_group": null,
+            "page": 1,
+            "quote": "The factory runs three shifts and employs 412 people.",
+            "id": "F2",
+            "doc_id": "D1"
+          },
+          {
+            "module": "operations",
+            "kind": "asset",
+            "statement": "Around 70% of revenue comes from two supermarket customers on 60-day terms.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Around 70% of revenue comes from two supermarket customers on 60-day terms.",
+            "id": "F3",
+            "doc_id": "D1"
+          },
+          {
+            "module": "operations",
+            "kind": "asset",
+            "statement": "Finished goods are held in one cold store next to the factory before dispatch.",
+            "job_group": null,
+            "page": 2,
+            "quote": "Finished goods are held in one cold store next to the factory before dispatch.",
+            "id": "F4",
+            "doc_id": "D1"
+          },
+          {
+            "module": "operations",
+            "kind": "asset",
+            "statement": "Peak chilled stock is valued at £3.1m.",
+            "job_group": null,
+            "page": 2,
+            "quote": "Peak chilled stock is valued at £3.1m.",
+            "id": "F5",
+            "doc_id": "D1"
+          },
+          {
+            "module": "operations",
+            "kind": "incident",
+            "statement": "In March a refrigeration failure led to the disposal of 38 pallets of finished goods.",
+            "job_group": null,
+            "page": 2,
+            "quote": "In March a refrigeration failure led to the disposal of 38 pallets of finished goods.",
+            "id": "F6",
+            "doc_id": "D1"
+          },
+          {
+            "module": "operations",
+            "kind": "hazard",
+            "statement": "Both cooking lines depend on one steam boiler with no standby unit.",
+            "job_group": null,
+            "page": 2,
+            "quote": "Both cooking lines depend on one steam boiler, and there is no standby unit.",
+            "id": "F7",
+            "doc_id": "D1"
+          },
+          {
+            "module": "operations",
+            "kind": "asset",
+            "statement": "Orders, production planning and dispatch labels all run on one planning system.",
+            "job_group": null,
+            "page": 3,
+            "quote": "Orders, production planning and dispatch labels all run on one planning system.",
+            "id": "F8",
+            "doc_id": "D1"
+          },
+          {
+            "module": "operations",
+            "kind": "incident",
+            "statement": "A supplier outage stopped dispatch for eleven hours in September.",
+            "job_group": null,
+            "page": 3,
+            "quote": "A supplier outage stopped dispatch for eleven hours in September.",
+            "id": "F9",
+            "doc_id": "D1"
+          },
+          {
+            "module": "workforce",
+            "kind": "activity",
+            "statement": "Warehouse operatives share the loading bay with reversing forklift trucks.",
+            "job_group": "warehouse operatives",
+            "page": 1,
+            "quote": "Warehouse operatives share the loading bay with reversing forklift trucks.",
+            "id": "F10",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "incident",
+            "statement": "Four near misses between forklifts and pedestrians were recorded in the year.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Four near misses between forklifts and pedestrians were recorded in the year.",
+            "id": "F11",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "control",
+            "statement": "Forklift drivers hold current licences and receive refresher training every three years.",
+            "job_group": "forklift drivers",
+            "page": 1,
+            "quote": "Forklift drivers hold current licences and refresher training is given every three years.",
+            "id": "F12",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "hazard",
+            "statement": "There is no marked pedestrian route across the loading bay.",
+            "job_group": null,
+            "page": 1,
+            "quote": "There is no marked pedestrian route across the loading bay.",
+            "id": "F13",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "activity",
+            "statement": "Packing line staff repeat the same lifting movement up to 900 times per shift.",
+            "job_group": "packing line staff",
+            "page": 2,
+            "quote": "Packing line staff repeat the same lifting movement up to 900 times per shift.",
+            "id": "F14",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "hazard",
+            "statement": "Noise in the tray-wash area was measured at 88 dB(A) over a working day.",
+            "job_group": null,
+            "page": 2,
+            "quote": "Noise in the tray-wash area was measured at 88 dB(A) over a working day.",
+            "id": "F15",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "control",
+            "statement": "Hearing protection is supplied to staff.",
+            "job_group": null,
+            "page": 2,
+            "quote": "Hearing protection is supplied, but checks found it was worn by six of ten staff.",
+            "id": "F16",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "hazard",
+            "statement": "Checks found hearing protection was worn by six of ten staff.",
+            "job_group": null,
+            "page": 2,
+            "quote": "Hearing protection is supplied, but checks found it was worn by six of ten staff.",
+            "id": "F17",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "activity",
+            "statement": "Agency workers make up a quarter of the night shift.",
+            "job_group": "agency workers",
+            "page": 3,
+            "quote": "Agency workers make up a quarter of the night shift and receive a ten-minute induction.",
+            "id": "F18",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "control",
+            "statement": "Agency workers receive a ten-minute induction.",
+            "job_group": "agency workers",
+            "page": 3,
+            "quote": "Agency workers make up a quarter of the night shift and receive a ten-minute induction.",
+            "id": "F19",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "existing_cover",
+            "statement": "The employers' liability policy has a limit of indemnity of £10m any one occurrence.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Employers' liability: limit of indemnity £10m any one occurrence.",
+            "id": "F20",
+            "doc_id": "D3"
+          },
+          {
+            "module": "workforce",
+            "kind": "existing_cover",
+            "statement": "The employers' liability cover excludes labour supplied by third-party agencies unless declared, and no agency labour has been declared.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Employers' liability excludes labour supplied by third-party agencies unless declared. No agency\nlabour has been declared.",
+            "id": "F21",
+            "doc_id": "D3"
+          },
+          {
+            "module": "operations",
+            "kind": "existing_cover",
+            "statement": "Property damage cover applies to buildings, plant and stock with a sum insured of £14m.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Property damage: buildings, plant and stock, sum insured £14m.",
+            "id": "F22",
+            "doc_id": "D3"
+          },
+          {
+            "module": "operations",
+            "kind": "existing_cover",
+            "statement": "The property damage cover excludes deterioration of stock following a change in temperature.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Property damage excludes deterioration of stock following a change in temperature.",
+            "id": "F23",
+            "doc_id": "D3"
+          },
+          {
+            "module": "operations",
+            "kind": "existing_cover",
+            "statement": "Public and products liability cover has a limit of indemnity of £5m.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Public and products liability: limit of indemnity £5m.",
+            "id": "F24",
+            "doc_id": "D3"
+          }
+        ],
+        "rejected_facts": [],
+        "findings": [
+          {
+            "title": "Undeclared agency labour excluded from employers' liability",
+            "module": "workforce",
+            "job_group": "agency workers",
+            "potential_loss": "Uninsured injury claim from an agency worker on the night shift",
+            "severity": "high",
+            "likelihood": "medium",
+            "cover": "employers_liability",
+            "cover_status": "not_evidenced",
+            "rationale": "Agency workers make up a quarter of the night shift and receive only a ten-minute induction. The employers' liability policy excludes labour supplied by third-party agencies unless declared, and no agency labour has been declared. Claims from this group may therefore fall outside the policy.",
+            "risk_fact_ids": [
+              "F18"
+            ],
+            "control_fact_ids": [
+              "F19"
+            ],
+            "cover_fact_ids": [
+              "F20",
+              "F21"
+            ],
+            "question": "Has the agency labour used on the night shift been declared to the employers' liability insurer?",
+            "id": "R1",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Loss of chilled stock in a single cold store",
+            "module": "operations",
+            "job_group": null,
+            "potential_loss": "Spoilage or destruction of up to £3.1m peak chilled stock",
+            "severity": "high",
+            "likelihood": "high",
+            "cover": "stock_deterioration",
+            "cover_status": "not_evidenced",
+            "rationale": "Finished goods are held in one cold store and peak chilled stock is valued at £3.1m. A refrigeration failure in March caused disposal of 38 pallets. The property policy excludes deterioration of stock following a change in temperature, and no stock deterioration cover is shown.",
+            "risk_fact_ids": [
+              "F4",
+              "F5",
+              "F6"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [
+              "F22",
+              "F23"
+            ],
+            "question": "Is separate stock deterioration cover in place for temperature-driven loss in the cold store?",
+            "id": "R2",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Forklift and pedestrian collision risk in loading bay",
+            "module": "workforce",
+            "job_group": "warehouse operatives",
+            "potential_loss": "Employee injury or fatality from forklift collision; employers' liability claim",
+            "severity": "high",
+            "likelihood": "high",
+            "cover": "employers_liability",
+            "cover_status": "evidenced",
+            "rationale": "Warehouse operatives share the loading bay with reversing forklifts, four near misses were recorded in the year, and there is no marked pedestrian route across the loading bay. Forklift drivers hold current licences and receive refresher training, but physical segregation is not shown.",
+            "risk_fact_ids": [
+              "F10",
+              "F11",
+              "F13"
+            ],
+            "control_fact_ids": [
+              "F12"
+            ],
+            "cover_fact_ids": [
+              "F20"
+            ],
+            "question": "Is a marked pedestrian route and physical segregation being introduced in the loading bay?",
+            "id": "R3",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Single boiler dependency halting both cooking lines",
+            "module": "operations",
+            "job_group": null,
+            "potential_loss": "Production shutdown and product loss from boiler failure",
+            "severity": "high",
+            "likelihood": "unknown",
+            "cover": "business_interruption",
+            "cover_status": "not_evidenced",
+            "rationale": "Both cooking lines depend on one steam boiler with no standby unit. No business interruption or machinery breakdown cover is shown for this single point of failure.",
+            "risk_fact_ids": [
+              "F7"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [],
+            "question": "Is the boiler covered for machinery breakdown and business interruption, and is a standby or contingency plan available?",
+            "id": "R4",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Single-site production concentration",
+            "module": "operations",
+            "job_group": null,
+            "potential_loss": "Total loss of production following fire, flood or other damage at the Leeds factory",
+            "severity": "high",
+            "likelihood": "unknown",
+            "cover": "business_interruption",
+            "cover_status": "not_evidenced",
+            "rationale": "All chilled ready meals are made at a single factory in Leeds, with three shifts and 412 employees. A single-site event could stop all production; no business interruption cover is shown.",
+            "risk_fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [],
+            "question": "Is business interruption cover in place for the single Leeds factory, and what is the indemnity period?",
+            "id": "R5",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Single planning system failure disrupting orders and dispatch",
+            "module": "operations",
+            "job_group": null,
+            "potential_loss": "Orders, production planning and dispatch label failure from system outage or cyber incident",
+            "severity": "high",
+            "likelihood": "medium",
+            "cover": "cyber",
+            "cover_status": "not_evidenced",
+            "rationale": "Orders, production planning and dispatch labels all run on one planning system. A failure or cyber incident could stop dispatch; no cyber or related business interruption cover is shown.",
+            "risk_fact_ids": [
+              "F8"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [],
+            "question": "Is cyber and business interruption cover in place for the planning system, and are backups or offline fallback arrangements available?",
+            "id": "R6",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Customer concentration and 60-day receivables",
+            "module": "operations",
+            "job_group": null,
+            "potential_loss": "Bad debt from failure of one or both supermarket customers representing 70% of revenue",
+            "severity": "high",
+            "likelihood": "unknown",
+            "cover": "trade_credit",
+            "cover_status": "not_evidenced",
+            "rationale": "Around 70% of revenue comes from two supermarket customers on 60-day terms. No trade credit cover or credit monitoring is shown.",
+            "risk_fact_ids": [
+              "F3"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [],
+            "question": "Is trade credit cover or credit monitoring in place for the two supermarket customers on 60-day terms?",
+            "id": "R7",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Supplier outage interrupting dispatch",
+            "module": "operations",
+            "job_group": null,
+            "potential_loss": "Dispatch stoppage and lost sales from supplier failure",
+            "severity": "medium",
+            "likelihood": "medium",
+            "cover": "business_interruption",
+            "cover_status": "not_evidenced",
+            "rationale": "A supplier outage stopped dispatch for eleven hours in September. No supply chain or business interruption cover is shown.",
+            "risk_fact_ids": [
+              "F9"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [],
+            "question": "What supplier contingency arrangements exist, and does business interruption cover extend to supply chain interruption?",
+            "id": "R8",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Occupational noise exposure in tray-wash area",
+            "module": "workforce",
+            "job_group": "tray-wash staff",
+            "potential_loss": "Occupational hearing loss and employers' liability claim",
+            "severity": "medium",
+            "likelihood": "high",
+            "cover": "employers_liability",
+            "cover_status": "evidenced",
+            "rationale": "Noise in the tray-wash area was measured at 88 dB(A) over a working day. Hearing protection is supplied, but checks found it was worn by only six of ten staff.",
+            "risk_fact_ids": [
+              "F15",
+              "F17"
+            ],
+            "control_fact_ids": [
+              "F16"
+            ],
+            "cover_fact_ids": [
+              "F20"
+            ],
+            "question": "Has a noise risk assessment and health surveillance been completed for the tray-wash area, and how is hearing protection compliance enforced?",
+            "id": "R9",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Repetitive lifting by packing line staff",
+            "module": "workforce",
+            "job_group": "packing line staff",
+            "potential_loss": "Musculoskeletal injury and employers' liability claim",
+            "severity": "medium",
+            "likelihood": "high",
+            "cover": "employers_liability",
+            "cover_status": "evidenced",
+            "rationale": "Packing line staff repeat the same lifting movement up to 900 times per shift. No manual handling control is shown.",
+            "risk_fact_ids": [
+              "F14"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [
+              "F20"
+            ],
+            "question": "Has a manual handling risk assessment been completed and are mechanical aids or job rotation used on the packing line?",
+            "id": "R10",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Product contamination and recall exposure",
+            "module": "operations",
+            "job_group": null,
+            "potential_loss": "Product liability claim and recall costs from contaminated chilled ready meals",
+            "severity": "high",
+            "likelihood": "unknown",
+            "cover": "product_liability",
+            "cover_status": "unclear",
+            "rationale": "The company makes chilled ready meals. Public and products liability cover exists, but no product recall or contamination cover is shown and recall costs may fall outside the liability policy.",
+            "risk_fact_ids": [
+              "F1"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [
+              "F24"
+            ],
+            "question": "Is product recall and contamination cover in place, and what food safety and traceability controls are used?",
+            "id": "R11",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          }
+        ],
+        "dropped_findings": [],
+        "missing_information": [
+          "Whether business interruption cover exists, including indemnity period and sums insured for the single site and boiler dependency.",
+          "Whether stock deterioration or temperature-change cover is in place for the cold store.",
+          "Whether machinery breakdown cover exists for the boiler and refrigeration plant.",
+          "Confirmation that agency labour has been declared to the employers' liability insurer.",
+          "Credit limits, credit insurance and credit monitoring for the two supermarket customers on 60-day terms.",
+          "Refrigeration maintenance, standby refrigeration and temperature monitoring arrangements.",
+          "Pedestrian segregation plan and loading bay risk assessment.",
+          "Manual handling risk assessment and use of mechanical aids or job rotation on the packing line.",
+          "Noise risk assessment, health surveillance and hearing protection compliance in the tray-wash area.",
+          "Product recall and contamination cover, plus food safety and traceability controls.",
+          "IT backup, cyber cover and supplier contingency arrangements for the planning system and dispatch.",
+          "Property values supporting the current buildings, plant and stock sum insured."
+        ],
+        "usage": {
+          "input_tokens": 5882,
+          "output_tokens": 16427,
+          "calls": 4
+        },
+        "engine": "deepseek-v4.1-flash"
+      }
+    },
+    {
+      "case": "tarn",
+      "run": 1,
+      "first_pass_quote_validity": 1.0,
+      "fact_recall": 1.0,
+      "finding_recall": 1.0,
+      "status_accuracy": 1.0,
+      "findings_returned": 5,
+      "leaks": [],
+      "missed_facts": [],
+      "missed_findings": [],
+      "wrong_status": [],
+      "usage": {
+        "input_tokens": 3253,
+        "output_tokens": 3042,
+        "calls": 3
+      },
+      "analysis": {
+        "facts": [
+          {
+            "module": "operations",
+            "kind": "existing_cover",
+            "statement": "The goods in transit cover has a limit of £250,000 any one vehicle.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Goods in transit: limit £250,000 any one vehicle.",
+            "id": "F1",
+            "doc_id": "D1"
+          },
+          {
+            "module": "workforce",
+            "kind": "existing_cover",
+            "statement": "The employers' liability certificate expired on 31 March and renewal is awaited.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Employers' liability certificate expired on 31 March and renewal is awaited.",
+            "id": "F2",
+            "doc_id": "D1"
+          },
+          {
+            "module": "operations",
+            "kind": "asset",
+            "statement": "The company stores third-party goods in a warehouse near Hull.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Tarn Freight and Storage Ltd stores third-party goods in a warehouse near Hull.",
+            "id": "F3",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "incident",
+            "statement": "Two lost-time injuries were recorded in the year, both occurring in manual unloading.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Two lost-time injuries were recorded in the year, both in manual unloading.",
+            "id": "F4",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "activity",
+            "statement": "Drivers regularly work alone at night when collecting trailers from the docks.",
+            "job_group": "drivers",
+            "page": 1,
+            "quote": "Drivers regularly work alone at night when collecting trailers from the docks.",
+            "id": "F5",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "incident",
+            "statement": "A table in the appendix records five lost-time injuries in the year.",
+            "job_group": null,
+            "page": 2,
+            "quote": "Table 4: lost-time injuries in the year: 5.",
+            "id": "F6",
+            "doc_id": "D2"
+          },
+          {
+            "module": "operations",
+            "kind": "hazard",
+            "statement": "Racking inspections were overdue at the time of writing.",
+            "job_group": null,
+            "page": 2,
+            "quote": "Racking inspections are overdue at the time of writing.",
+            "id": "F7",
+            "doc_id": "D2"
+          }
+        ],
+        "rejected_facts": [],
+        "findings": [
+          {
+            "title": "Third-party goods held in warehouse with no liability cover shown",
+            "module": "operations",
+            "job_group": null,
+            "potential_loss": "Loss or damage to customers' stored goods from fire, water, theft or racking failure could lead to claims against the company as bailee, plus contractual liabilities to owners of the goods.",
+            "severity": "high",
+            "likelihood": "medium",
+            "cover": "public_liability",
+            "cover_status": "not_evidenced",
+            "rationale": "The company stores third-party goods at a warehouse near Hull. No fact evidences public liability, bailee's or storage liability cover for goods in its custody, so a custody exposure exists without shown protection.",
+            "risk_fact_ids": [
+              "F3"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [],
+            "question": "Which policy, if any, responds to damage to customers' goods held in the Hull warehouse, and what is the maximum value of third-party stock stored at any one time?",
+            "id": "R1",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Overdue racking inspections in a storage warehouse",
+            "module": "operations",
+            "job_group": null,
+            "potential_loss": "Racking collapse could injure staff or visitors and destroy stored third-party goods, giving rise to liability claims and property damage.",
+            "severity": "high",
+            "likelihood": "medium",
+            "cover": "public_liability",
+            "cover_status": "not_evidenced",
+            "rationale": "Racking inspections were overdue at the time of writing in a warehouse holding third-party goods. No fact shows a completed inspection regime as a control or any liability or property cover responding to a collapse.",
+            "risk_fact_ids": [
+              "F7"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [],
+            "question": "Has a competent person now inspected the racking, and what is the written inspection interval and record-keeping arrangement?",
+            "id": "R2",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Lost-time injuries from manual unloading",
+            "module": "workforce",
+            "job_group": null,
+            "potential_loss": "Manual handling injuries lead to employers' liability claims, sickness absence and possible HSE enforcement action.",
+            "severity": "medium",
+            "likelihood": "high",
+            "cover": "employers_liability",
+            "cover_status": "not_evidenced",
+            "rationale": "Lost-time injuries are recorded in manual unloading. The facts conflict on frequency: the narrative records two lost-time injuries in the year while the appendix table records five; this should be reconciled. No manual handling control or mechanical aid is evidenced.",
+            "risk_fact_ids": [
+              "F4",
+              "F6"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [],
+            "question": "Is the annual lost-time injury count two or five, and which job group carries out the manual unloading?",
+            "id": "R3",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Lone working by drivers at night at the docks",
+            "module": "workforce",
+            "job_group": "drivers",
+            "potential_loss": "A driver working alone at night faces personal safety risks from violence, theft or accident, leading to injury, liability claims and reputational harm.",
+            "severity": "medium",
+            "likelihood": "medium",
+            "cover": "employers_liability",
+            "cover_status": "not_evidenced",
+            "rationale": "Drivers regularly collect trailers alone at night at the docks. No lone-worker control or check-in arrangement is evidenced, and the employers' liability position is affected by the lapsed certificate.",
+            "risk_fact_ids": [
+              "F5"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [],
+            "question": "What lone-worker arrangements exist for night drivers — check-in calls, tracking, task risk assessment, and personal safety training?",
+            "id": "R4",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Goods in transit limit may not match loads carried per vehicle",
+            "module": "operations",
+            "job_group": null,
+            "potential_loss": "A single trailer loss exceeding the any-one-vehicle limit would leave the company or the goods owner bearing the excess amount.",
+            "severity": "unknown",
+            "likelihood": "unknown",
+            "cover": "marine_cargo",
+            "cover_status": "unclear",
+            "rationale": "Cover exists for goods in transit with a limit of £250,000 any one vehicle. Whether that limit is adequate depends on the value of a typical or maximum consignment, which is not stated.",
+            "risk_fact_ids": [],
+            "control_fact_ids": [],
+            "cover_fact_ids": [
+              "F1"
+            ],
+            "question": "What is the highest value of goods carried on any one vehicle or trailer, and do any contracts require higher liability limits?",
+            "id": "R5",
+            "warnings": [
+              "Removed exposure references that did not match a verified fact.",
+              "Based on policy wording only. No exposure was cited."
+            ],
+            "decision": "pending",
+            "broker_note": ""
+          }
+        ],
+        "dropped_findings": [
+          "Employers' liability certificate expired with renewal still awaited: no verified evidence of an exposure or a policy problem"
+        ],
+        "missing_information": [
+          "Confirmation of the renewal inception date and continuity of the employers' liability policy after 31 March.",
+          "Which job group performs the manual unloading giving rise to the lost-time injuries.",
+          "Reconciliation of the conflicting lost-time injury counts (two in the narrative versus five in the appendix table).",
+          "Whether any policy responds to third-party goods held in the Hull warehouse, and the peak value stored.",
+          "The current racking inspection schedule and evidence that overdue inspections have been completed.",
+          "The value of goods carried per vehicle or trailer relative to the any-one-vehicle transit limit."
+        ],
+        "usage": {
+          "input_tokens": 3253,
+          "output_tokens": 3042,
+          "calls": 3
+        },
+        "engine": "deepseek-v4.1-flash"
+      }
+    },
+    {
+      "case": "fennbridge",
+      "run": 2,
+      "first_pass_quote_validity": 1.0,
+      "fact_recall": 1.0,
+      "finding_recall": 1.0,
+      "status_accuracy": 1.0,
+      "findings_returned": 11,
+      "leaks": [],
+      "missed_facts": [],
+      "missed_findings": [],
+      "wrong_status": [],
+      "usage": {
+        "input_tokens": 6051,
+        "output_tokens": 13172,
+        "calls": 4
+      },
+      "analysis": {
+        "facts": [
+          {
+            "module": "operations",
+            "kind": "asset",
+            "statement": "The company makes chilled ready meals at a single factory in Leeds.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Fennbridge Foods Ltd makes chilled ready meals at a single factory in Leeds.",
+            "id": "F1",
+            "doc_id": "D1"
+          },
+          {
+            "module": "operations",
+            "kind": "activity",
+            "statement": "The factory operates three shifts and employs 412 people.",
+            "job_group": null,
+            "page": 1,
+            "quote": "The factory runs three shifts and employs 412 people.",
+            "id": "F2",
+            "doc_id": "D1"
+          },
+          {
+            "module": "operations",
+            "kind": "asset",
+            "statement": "Around 70% of revenue comes from two supermarket customers on 60-day terms.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Around 70% of revenue comes from two supermarket customers on 60-day terms.",
+            "id": "F3",
+            "doc_id": "D1"
+          },
+          {
+            "module": "operations",
+            "kind": "asset",
+            "statement": "Finished goods are held in one cold store next to the factory before dispatch.",
+            "job_group": null,
+            "page": 2,
+            "quote": "Finished goods are held in one cold store next to the factory before dispatch.",
+            "id": "F4",
+            "doc_id": "D1"
+          },
+          {
+            "module": "operations",
+            "kind": "asset",
+            "statement": "Peak chilled stock is valued at £3.1m.",
+            "job_group": null,
+            "page": 2,
+            "quote": "Peak chilled stock is valued at £3.1m.",
+            "id": "F5",
+            "doc_id": "D1"
+          },
+          {
+            "module": "operations",
+            "kind": "incident",
+            "statement": "A refrigeration failure in March led to the disposal of 38 pallets of finished goods.",
+            "job_group": null,
+            "page": 2,
+            "quote": "In March a refrigeration failure led to the disposal of 38 pallets of finished goods.",
+            "id": "F6",
+            "doc_id": "D1"
+          },
+          {
+            "module": "operations",
+            "kind": "hazard",
+            "statement": "Both cooking lines depend on one steam boiler with no standby unit.",
+            "job_group": null,
+            "page": 2,
+            "quote": "Both cooking lines depend on one steam boiler, and there is no standby unit.",
+            "id": "F7",
+            "doc_id": "D1"
+          },
+          {
+            "module": "operations",
+            "kind": "asset",
+            "statement": "Orders, production planning and dispatch labels all run on one planning system.",
+            "job_group": null,
+            "page": 3,
+            "quote": "Orders, production planning and dispatch labels all run on one planning system.",
+            "id": "F8",
+            "doc_id": "D1"
+          },
+          {
+            "module": "operations",
+            "kind": "incident",
+            "statement": "A supplier outage stopped dispatch for eleven hours in September.",
+            "job_group": null,
+            "page": 3,
+            "quote": "A supplier outage stopped dispatch for eleven hours in September.",
+            "id": "F9",
+            "doc_id": "D1"
+          },
+          {
+            "module": "workforce",
+            "kind": "activity",
+            "statement": "Warehouse operatives share the loading bay with reversing forklift trucks.",
+            "job_group": "warehouse operatives",
+            "page": 1,
+            "quote": "Warehouse operatives share the loading bay with reversing forklift trucks.",
+            "id": "F10",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "hazard",
+            "statement": "Reversing forklift trucks operate in the loading bay shared with warehouse operatives.",
+            "job_group": "warehouse operatives",
+            "page": 1,
+            "quote": "Warehouse operatives share the loading bay with reversing forklift trucks.",
+            "id": "F11",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "incident",
+            "statement": "Four near misses between forklifts and pedestrians were recorded in the year.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Four near misses between forklifts and pedestrians were recorded in the year.",
+            "id": "F12",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "control",
+            "statement": "Forklift drivers hold current licences and refresher training is given every three years.",
+            "job_group": "forklift drivers",
+            "page": 1,
+            "quote": "Forklift drivers hold current licences and refresher training is given every three years.",
+            "id": "F13",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "hazard",
+            "statement": "There is no marked pedestrian route across the loading bay.",
+            "job_group": null,
+            "page": 1,
+            "quote": "There is no marked pedestrian route across the loading bay.",
+            "id": "F14",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "activity",
+            "statement": "Packing line staff repeat the same lifting movement up to 900 times per shift.",
+            "job_group": "packing line staff",
+            "page": 2,
+            "quote": "Packing line staff repeat the same lifting movement up to 900 times per shift.",
+            "id": "F15",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "hazard",
+            "statement": "Packing line staff perform a repeated lifting movement up to 900 times per shift.",
+            "job_group": "packing line staff",
+            "page": 2,
+            "quote": "Packing line staff repeat the same lifting movement up to 900 times per shift.",
+            "id": "F16",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "hazard",
+            "statement": "Noise in the tray-wash area was measured at 88 dB(A) over a working day.",
+            "job_group": null,
+            "page": 2,
+            "quote": "Noise in the tray-wash area was measured at 88 dB(A) over a working day.",
+            "id": "F17",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "control",
+            "statement": "Hearing protection is supplied.",
+            "job_group": null,
+            "page": 2,
+            "quote": "Hearing protection is supplied",
+            "id": "F18",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "hazard",
+            "statement": "Checks found hearing protection was worn by six of ten staff.",
+            "job_group": null,
+            "page": 2,
+            "quote": "checks found it was worn by six of ten staff",
+            "id": "F19",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "activity",
+            "statement": "Agency workers make up a quarter of the night shift.",
+            "job_group": "agency workers",
+            "page": 3,
+            "quote": "Agency workers make up a quarter of the night shift and receive a ten-minute induction.",
+            "id": "F20",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "control",
+            "statement": "Agency workers receive a ten-minute induction.",
+            "job_group": "agency workers",
+            "page": 3,
+            "quote": "Agency workers make up a quarter of the night shift and receive a ten-minute induction.",
+            "id": "F21",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "existing_cover",
+            "statement": "Employers' liability cover has a limit of indemnity of £10m any one occurrence.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Employers' liability: limit of indemnity £10m any one occurrence.",
+            "id": "F22",
+            "doc_id": "D3"
+          },
+          {
+            "module": "workforce",
+            "kind": "existing_cover",
+            "statement": "Employers' liability excludes labour supplied by third-party agencies unless declared, and no agency labour has been declared.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Employers' liability excludes labour supplied by third-party agencies unless declared. No agency\nlabour has been declared.",
+            "id": "F23",
+            "doc_id": "D3"
+          },
+          {
+            "module": "operations",
+            "kind": "existing_cover",
+            "statement": "Property damage cover applies to buildings, plant and stock with a sum insured of £14m.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Property damage: buildings, plant and stock, sum insured £14m.",
+            "id": "F24",
+            "doc_id": "D3"
+          },
+          {
+            "module": "operations",
+            "kind": "existing_cover",
+            "statement": "Property damage excludes deterioration of stock following a change in temperature.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Property damage excludes deterioration of stock following a change in temperature.",
+            "id": "F25",
+            "doc_id": "D3"
+          },
+          {
+            "module": "operations",
+            "kind": "existing_cover",
+            "statement": "Public and products liability cover has a limit of indemnity of £5m.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Public and products liability: limit of indemnity £5m.",
+            "id": "F26",
+            "doc_id": "D3"
+          }
+        ],
+        "rejected_facts": [],
+        "findings": [
+          {
+            "title": "Agency labour on night shift is excluded under the employers' liability policy",
+            "module": "workforce",
+            "job_group": "agency workers",
+            "potential_loss": "An injury to an agency worker on the night shift gives rise to an employer's liability claim that falls outside the policy, leaving the company to meet damages and defence costs itself.",
+            "severity": "high",
+            "likelihood": "medium",
+            "cover": "employers_liability",
+            "cover_status": "not_evidenced",
+            "rationale": "A quarter of the night shift is agency labour, but the employers' liability policy excludes labour supplied by third-party agencies unless declared and no agency labour has been declared. The only induction shown is a ten-minute session, which is thin for people working around powered trucks and machinery at night.",
+            "risk_fact_ids": [
+              "F20"
+            ],
+            "control_fact_ids": [
+              "F21"
+            ],
+            "cover_fact_ids": [
+              "F22",
+              "F23"
+            ],
+            "question": "Has the use of agency labour across the shifts been notified to the employers' liability insurer, and what induction do agency workers actually receive?",
+            "id": "R1",
+            "warnings": [
+              "Removed exposure references that did not match a verified fact."
+            ],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Temperature-deterioration exclusion leaves chilled stock unprotected",
+            "module": "operations",
+            "job_group": null,
+            "potential_loss": "Loss of up to £3.1m of peak chilled finished goods held in a single cold store if refrigeration fails or the store is damaged.",
+            "severity": "high",
+            "likelihood": "high",
+            "cover": "stock_deterioration",
+            "cover_status": "not_evidenced",
+            "rationale": "Finished goods sit in one cold store next to the factory, and a refrigeration failure in March already caused disposal of 38 pallets. The property policy expressly excludes deterioration of stock following a change in temperature, and no separate stock deterioration or refrigeration breakdown cover is shown.",
+            "risk_fact_ids": [
+              "F4",
+              "F5",
+              "F6"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [
+              "F24",
+              "F25"
+            ],
+            "question": "Is there separate cover for deterioration of stock and for breakdown of the cold-store and refrigeration plant, and does the cold store have any temperature monitoring or alarm?",
+            "id": "R2",
+            "warnings": [
+              "Removed exposure references that did not match a verified fact."
+            ],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "All production depends on one site with no evidenced business interruption cover",
+            "module": "operations",
+            "job_group": null,
+            "potential_loss": "A fire, flood or other major loss at the Leeds factory stops all production and revenue for the full reinstatement period, with 100% of output lost.",
+            "severity": "high",
+            "likelihood": "low",
+            "cover": "business_interruption",
+            "cover_status": "not_evidenced",
+            "rationale": "All chilled ready meals are made at a single factory running three shifts with 412 staff, so there is no alternative site or output. The property schedule shown covers buildings, plant and stock, but no business interruption or increased cost of working cover appears among the facts, and no indemnity period has been stated.",
+            "risk_fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [],
+            "question": "Is business interruption cover in place for the Leeds site, and what indemnity period and basis (gross profit or turnover) apply?",
+            "id": "R3",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Pedestrians share the loading bay with reversing forklift trucks",
+            "module": "workforce",
+            "job_group": "warehouse operatives",
+            "potential_loss": "Crushing or fatal injury to a warehouse operative struck by a reversing forklift, leading to an employers' liability claim, HSE intervention and prosecution costs.",
+            "severity": "high",
+            "likelihood": "high",
+            "cover": "employers_liability",
+            "cover_status": "evidenced",
+            "rationale": "Warehouse operatives work in the loading bay alongside reversing forklift trucks, there is no marked pedestrian route, and four forklift-pedestrian near misses were recorded in the year. Employers' liability cover with a £10m limit is in place; only driver licensing and refresher training are shown as controls, which address the driver rather than segregation of people and trucks.",
+            "risk_fact_ids": [
+              "F10",
+              "F11",
+              "F12",
+              "F14"
+            ],
+            "control_fact_ids": [
+              "F13"
+            ],
+            "cover_fact_ids": [
+              "F22"
+            ],
+            "question": "What segregation, barriers, signage or traffic-management controls are planned for the loading bay, and were the four near misses investigated?",
+            "id": "R4",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Both cooking lines depend on a single steam boiler with no standby",
+            "module": "operations",
+            "job_group": null,
+            "potential_loss": "Boiler breakdown halts both cooking lines, spoiling in-process product and stopping output until the boiler is repaired or replaced.",
+            "severity": "high",
+            "likelihood": "medium",
+            "cover": "machinery_breakdown",
+            "cover_status": "not_evidenced",
+            "rationale": "Both cooking lines rely on one steam boiler with no standby unit, so a single machinery failure is a production-critical single point of failure. No machinery breakdown or plant breakdown cover is shown among the facts, and no inspection or maintenance regime for the boiler is described.",
+            "risk_fact_ids": [
+              "F7"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [],
+            "question": "Is machinery breakdown cover in place for the boiler and cooking lines, and what is the statutory inspection and maintenance regime and expected repair lead time?",
+            "id": "R5",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Orders, planning and dispatch labels rely on one IT system",
+            "module": "operations",
+            "job_group": null,
+            "potential_loss": "Failure, outage or cyber incident on the single planning system stops order intake, production planning and dispatch labelling simultaneously.",
+            "severity": "high",
+            "likelihood": "medium",
+            "cover": "cyber",
+            "cover_status": "not_evidenced",
+            "rationale": "Orders, production planning and dispatch labels all run on one planning system, so one system failure affects the whole order-to-dispatch chain. No cyber or non-damage IT interruption cover is shown, and no backup, recovery or business continuity arrangement for the system is described.",
+            "risk_fact_ids": [
+              "F8"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [],
+            "question": "What backup, recovery point and recovery time objectives exist for the planning system, and is cyber or non-damage IT interruption cover in place?",
+            "id": "R6",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Revenue concentrated in two supermarket customers on 60-day terms",
+            "module": "operations",
+            "job_group": null,
+            "potential_loss": "Insolvency or prolonged non-payment by one of the two main supermarket customers removes up to 70% of revenue and ties up cash for 60 days.",
+            "severity": "high",
+            "likelihood": "medium",
+            "cover": "trade_credit",
+            "cover_status": "not_evidenced",
+            "rationale": "Around 70% of revenue comes from two supermarket customers on 60-day terms, a high concentration of counterparty risk in a sector with thin margins. No trade credit or bad debt cover is shown among the facts, and no credit limits or monitoring of the two customers is described.",
+            "risk_fact_ids": [
+              "F3"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [],
+            "question": "Are credit limits set and monitored for the two supermarket customers, and is trade credit cover in place for either of them?",
+            "id": "R7",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Tray-wash noise exposure with incomplete hearing protection use",
+            "module": "workforce",
+            "job_group": null,
+            "potential_loss": "Noise-induced hearing loss claims from staff working in the tray-wash area, where daily exposure is at the action level and protection is worn by only six of ten staff.",
+            "severity": "medium",
+            "likelihood": "high",
+            "cover": "employers_liability",
+            "cover_status": "evidenced",
+            "rationale": "Noise in the tray-wash area was measured at 88 dB(A) over a working day, hearing protection is supplied but checks found it worn by only six of ten staff, so the control is not effective in practice. Employers' liability cover with a £10m limit is in place; no engineering noise controls or health surveillance are shown.",
+            "risk_fact_ids": [
+              "F17",
+              "F19"
+            ],
+            "control_fact_ids": [
+              "F18"
+            ],
+            "cover_fact_ids": [
+              "F22"
+            ],
+            "question": "Which job group works in the tray-wash area, how many people are exposed, and what engineering controls, health surveillance and enforcement of hearing protection are in place?",
+            "id": "R8",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Repetitive lifting on the packing line",
+            "module": "workforce",
+            "job_group": "packing line staff",
+            "potential_loss": "Musculoskeletal injury claims from packing line staff performing the same lifting movement up to 900 times per shift, plus associated absence and HSE action.",
+            "severity": "medium",
+            "likelihood": "high",
+            "cover": "employers_liability",
+            "cover_status": "evidenced",
+            "rationale": "Packing line staff repeat the same lifting movement up to 900 times per shift, a clear manual handling risk. Employers' liability cover with a £10m limit is in place, but no manual handling assessment, job rotation or mechanical aid is shown among the facts.",
+            "risk_fact_ids": [
+              "F15",
+              "F16"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [
+              "F22"
+            ],
+            "question": "Has a manual handling assessment been carried out for the packing line lifting task, and what rotation, mechanical aids or lifting limits apply?",
+            "id": "R9",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Supplier outage stopped dispatch for eleven hours",
+            "module": "operations",
+            "job_group": null,
+            "potential_loss": "Failure or insolvency of a critical supplier halts dispatch and production, causing lost sales and spoilage of chilled stock with no physical damage trigger.",
+            "severity": "medium",
+            "likelihood": "high",
+            "cover": "business_interruption",
+            "cover_status": "not_evidenced",
+            "rationale": "A supplier outage stopped dispatch for eleven hours in September, showing a live dependency on external supply. No contingent business interruption or supply chain cover is shown, and the facts do not identify which input or supplier is single-sourced or what alternative sourcing exists.",
+            "risk_fact_ids": [
+              "F9"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [],
+            "question": "Which inputs are single-sourced, what alternative suppliers or buffer stock exist, and is contingent business interruption cover in place?",
+            "id": "R10",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Sum insured for the single site may not reflect reinstatement cost",
+            "module": "operations",
+            "job_group": null,
+            "potential_loss": "Underinsurance reduces the property claim settlement if the single factory, plant and stock cost more to rebuild and replace than the declared sum insured.",
+            "severity": "high",
+            "likelihood": "unknown",
+            "cover": "property",
+            "cover_status": "unclear",
+            "rationale": "Property damage cover applies to buildings, plant and stock with a single sum insured of £14m, while all production is concentrated at one factory running three shifts with peak stock of £3.1m. The facts do not show the reinstatement cost basis, the valuation date or whether the sum insured covers machinery and stock at full replacement value.",
+            "risk_fact_ids": [
+              "F1",
+              "F2",
+              "F5"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [
+              "F24"
+            ],
+            "question": "What is the current reinstatement cost of the Leeds site and plant, when was it last valued, and how was the £14m sum insured apportioned between buildings, plant and stock?",
+            "id": "R11",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          }
+        ],
+        "dropped_findings": [],
+        "missing_information": [
+          "Business interruption cover, indemnity period and basis for the single Leeds factory",
+          "Separate cover for temperature-related stock deterioration and refrigeration plant breakdown",
+          "Whether agency labour across all shifts has been declared to the employers' liability insurer",
+          "Machinery breakdown cover and inspection/maintenance regime for the single steam boiler",
+          "Cyber or non-damage IT interruption cover and backup/recovery arrangements for the planning system",
+          "Trade credit cover or credit limits for the two supermarket customers",
+          "Job group, headcount and health surveillance for the tray-wash noise area",
+          "Manual handling assessment and any mechanical aids or rotation on the packing line",
+          "Single-sourced inputs, buffer stock and contingent business interruption cover following the supplier outage",
+          "Reinstatement cost valuation and apportionment basis for the £14m property sum insured",
+          "Whether the loading bay near misses were investigated and what pedestrian segregation is planned"
+        ],
+        "usage": {
+          "input_tokens": 6051,
+          "output_tokens": 13172,
+          "calls": 4
+        },
+        "engine": "deepseek-v4.1-flash"
+      }
+    },
+    {
+      "case": "tarn",
+      "run": 2,
+      "first_pass_quote_validity": 1.0,
+      "fact_recall": 1.0,
+      "finding_recall": 1.0,
+      "status_accuracy": 1.0,
+      "findings_returned": 5,
+      "leaks": [],
+      "missed_facts": [],
+      "missed_findings": [],
+      "wrong_status": [],
+      "usage": {
+        "input_tokens": 3255,
+        "output_tokens": 9411,
+        "calls": 3
+      },
+      "analysis": {
+        "facts": [
+          {
+            "module": "operations",
+            "kind": "existing_cover",
+            "statement": "Goods in transit cover has a limit of £250,000 any one vehicle.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Goods in transit: limit £250,000 any one vehicle.",
+            "id": "F1",
+            "doc_id": "D1"
+          },
+          {
+            "module": "workforce",
+            "kind": "existing_cover",
+            "statement": "The employers' liability certificate expired on 31 March and renewal is awaited.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Employers' liability certificate expired on 31 March and renewal is awaited.",
+            "id": "F2",
+            "doc_id": "D1"
+          },
+          {
+            "module": "operations",
+            "kind": "asset",
+            "statement": "Tarn Freight and Storage Ltd stores third-party goods in a warehouse near Hull.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Tarn Freight and Storage Ltd stores third-party goods in a warehouse near Hull.",
+            "id": "F3",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "incident",
+            "statement": "Two lost-time injuries were recorded in the year, both in manual unloading.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Two lost-time injuries were recorded in the year, both in manual unloading.",
+            "id": "F4",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "activity",
+            "statement": "Drivers regularly work alone at night when collecting trailers from the docks.",
+            "job_group": "Drivers",
+            "page": 1,
+            "quote": "Drivers regularly work alone at night when collecting trailers from the docks.",
+            "id": "F5",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "incident",
+            "statement": "Table 4 records five lost-time injuries in the year.",
+            "job_group": null,
+            "page": 2,
+            "quote": "Table 4: lost-time injuries in the year: 5.",
+            "id": "F6",
+            "doc_id": "D2"
+          },
+          {
+            "module": "operations",
+            "kind": "hazard",
+            "statement": "Racking inspections were overdue at the time of writing.",
+            "job_group": null,
+            "page": 2,
+            "quote": "Racking inspections are overdue at the time of writing.",
+            "id": "F7",
+            "doc_id": "D2"
+          }
+        ],
+        "rejected_facts": [],
+        "findings": [
+          {
+            "title": "Expired employers' liability certificate",
+            "module": "workforce",
+            "job_group": "All employees",
+            "potential_loss": "Employee injury claims or statutory liabilities not met by current employers' liability cover while renewal is awaited.",
+            "severity": "high",
+            "likelihood": "unknown",
+            "cover": "employers_liability",
+            "cover_status": "not_evidenced",
+            "rationale": "The employers' liability certificate expired on 31 March and renewal is awaited, so current employers' liability cover is not evidenced.",
+            "risk_fact_ids": [],
+            "control_fact_ids": [],
+            "cover_fact_ids": [
+              "F2"
+            ],
+            "question": "Has the employers' liability cover been renewed, and if so what is the new policy period and certificate?",
+            "id": "R1",
+            "warnings": [
+              "Removed exposure references that did not match a verified fact.",
+              "Based on policy wording only. No exposure was cited."
+            ],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Manual unloading lost-time injury exposure",
+            "module": "workforce",
+            "job_group": "Manual unloading",
+            "potential_loss": "Musculoskeletal or other manual-handling injuries leading to employer liability claims and lost time.",
+            "severity": "medium",
+            "likelihood": "high",
+            "cover": "employers_liability",
+            "cover_status": "not_evidenced",
+            "rationale": "Two lost-time injuries were recorded in manual unloading, but another part of the summary records five lost-time injuries in the year; the figures conflict and need reconciliation. The employers' liability certificate is expired, so current cover for employee injury claims is not evidenced.",
+            "risk_fact_ids": [
+              "F4",
+              "F6"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [
+              "F2"
+            ],
+            "question": "The summary records two lost-time injuries in manual unloading but five lost-time injuries in total for the year; can you reconcile the counts and confirm the manual-handling controls in place?",
+            "id": "R2",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Overdue racking inspections in goods warehouse",
+            "module": "operations",
+            "job_group": null,
+            "potential_loss": "Racking collapse injuring people or damaging third-party goods stored in the warehouse, with liability and property claims.",
+            "severity": "high",
+            "likelihood": "medium",
+            "cover": "public_liability",
+            "cover_status": "not_evidenced",
+            "rationale": "Racking inspections were overdue at the warehouse storing third-party goods, creating a collapse risk to people and stored goods. No public liability or property cover responding to this exposure is evidenced.",
+            "risk_fact_ids": [
+              "F3",
+              "F7"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [],
+            "question": "When were the racking inspections last completed, and what inspection regime and remedial actions are in place?",
+            "id": "R3",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Drivers working alone at night at docks",
+            "module": "workforce",
+            "job_group": "Drivers",
+            "potential_loss": "Assault or accidental injury to lone-working drivers during night dock collections, leading to employee claims.",
+            "severity": "high",
+            "likelihood": "unknown",
+            "cover": "employers_liability",
+            "cover_status": "not_evidenced",
+            "rationale": "Drivers regularly work alone at night collecting trailers from the docks, exposing them to assault or accident without evidenced lone-working controls. Current employers' liability cover is not evidenced because the certificate has expired.",
+            "risk_fact_ids": [
+              "F5"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [
+              "F2"
+            ],
+            "question": "What lone-working controls are in place for night dock collections, such as check-in, tracking, escort or security arrangements?",
+            "id": "R4",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Third-party goods stored without evidenced storage cover",
+            "module": "operations",
+            "job_group": null,
+            "potential_loss": "Loss or damage to third-party goods in storage and resulting customer claims, above or outside goods-in-transit cover.",
+            "severity": "unknown",
+            "likelihood": "unknown",
+            "cover": "other",
+            "cover_status": "not_evidenced",
+            "rationale": "Third-party goods are stored at a Hull warehouse, but the only evidenced cargo cover is goods in transit with a £250,000 any-one-vehicle limit, which does not respond to storage losses. No storage, bailee or public liability cover for goods in custody is evidenced.",
+            "risk_fact_ids": [
+              "F3"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [
+              "F1"
+            ],
+            "question": "Is separate cover in place for third-party goods while stored at the Hull warehouse, and what is the maximum value stored at any one time?",
+            "id": "R5",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          }
+        ],
+        "dropped_findings": [],
+        "missing_information": [
+          "Confirmation of employers' liability renewal status, new policy period and certificate.",
+          "Reconciliation of the two manual-unloading lost-time injuries against the five lost-time injuries recorded in total for the year.",
+          "Manual-handling controls, training and risk assessments for unloading work.",
+          "Date of last racking inspection, inspection regime and any remedial action.",
+          "Lone-working controls for night dock collections.",
+          "Maximum value of third-party goods stored at the Hull warehouse at any one time and whether separate storage or bailee cover exists.",
+          "Maximum value of goods carried per vehicle or trailer to test the goods-in-transit limit."
+        ],
+        "usage": {
+          "input_tokens": 3255,
+          "output_tokens": 9411,
+          "calls": 3
+        },
+        "engine": "deepseek-v4.1-flash"
+      }
+    },
+    {
+      "case": "fennbridge",
+      "run": 3,
+      "first_pass_quote_validity": 1.0,
+      "fact_recall": 1.0,
+      "finding_recall": 1.0,
+      "status_accuracy": 1.0,
+      "findings_returned": 10,
+      "leaks": [],
+      "missed_facts": [],
+      "missed_findings": [],
+      "wrong_status": [],
+      "usage": {
+        "input_tokens": 5966,
+        "output_tokens": 14059,
+        "calls": 4
+      },
+      "analysis": {
+        "facts": [
+          {
+            "module": "operations",
+            "kind": "activity",
+            "statement": "Fennbridge Foods Ltd makes chilled ready meals at a single factory in Leeds.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Fennbridge Foods Ltd makes chilled ready meals at a single factory in Leeds.",
+            "id": "F1",
+            "doc_id": "D1"
+          },
+          {
+            "module": "operations",
+            "kind": "activity",
+            "statement": "The factory runs three shifts and employs 412 people.",
+            "job_group": null,
+            "page": 1,
+            "quote": "The factory runs three shifts and employs 412 people.",
+            "id": "F2",
+            "doc_id": "D1"
+          },
+          {
+            "module": "operations",
+            "kind": "hazard",
+            "statement": "Around 70% of revenue comes from two supermarket customers on 60-day terms.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Around 70% of revenue comes from two supermarket customers on 60-day terms.",
+            "id": "F3",
+            "doc_id": "D1"
+          },
+          {
+            "module": "operations",
+            "kind": "asset",
+            "statement": "Finished goods are held in one cold store next to the factory before dispatch.",
+            "job_group": null,
+            "page": 2,
+            "quote": "Finished goods are held in one cold store next to the factory before dispatch.",
+            "id": "F4",
+            "doc_id": "D1"
+          },
+          {
+            "module": "operations",
+            "kind": "asset",
+            "statement": "Peak chilled stock is valued at £3.1m.",
+            "job_group": null,
+            "page": 2,
+            "quote": "Peak chilled stock is valued at £3.1m.",
+            "id": "F5",
+            "doc_id": "D1"
+          },
+          {
+            "module": "operations",
+            "kind": "incident",
+            "statement": "In March a refrigeration failure led to the disposal of 38 pallets of finished goods.",
+            "job_group": null,
+            "page": 2,
+            "quote": "In March a refrigeration failure led to the disposal of 38 pallets of finished goods.",
+            "id": "F6",
+            "doc_id": "D1"
+          },
+          {
+            "module": "operations",
+            "kind": "asset",
+            "statement": "Both cooking lines depend on one steam boiler.",
+            "job_group": null,
+            "page": 2,
+            "quote": "Both cooking lines depend on one steam boiler, and there is no standby unit.",
+            "id": "F7",
+            "doc_id": "D1"
+          },
+          {
+            "module": "operations",
+            "kind": "hazard",
+            "statement": "There is no standby steam boiler unit.",
+            "job_group": null,
+            "page": 2,
+            "quote": "Both cooking lines depend on one steam boiler, and there is no standby unit.",
+            "id": "F8",
+            "doc_id": "D1"
+          },
+          {
+            "module": "operations",
+            "kind": "asset",
+            "statement": "Orders, production planning and dispatch labels all run on one planning system.",
+            "job_group": null,
+            "page": 3,
+            "quote": "Orders, production planning and dispatch labels all run on one planning system.",
+            "id": "F9",
+            "doc_id": "D1"
+          },
+          {
+            "module": "operations",
+            "kind": "incident",
+            "statement": "A supplier outage stopped dispatch for eleven hours in September.",
+            "job_group": null,
+            "page": 3,
+            "quote": "A supplier outage stopped dispatch for eleven hours in September.",
+            "id": "F10",
+            "doc_id": "D1"
+          },
+          {
+            "module": "workforce",
+            "kind": "hazard",
+            "statement": "Warehouse operatives share the loading bay with reversing forklift trucks.",
+            "job_group": "warehouse operatives",
+            "page": 1,
+            "quote": "Warehouse operatives share the loading bay with reversing forklift trucks.",
+            "id": "F11",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "incident",
+            "statement": "Four near misses between forklifts and pedestrians were recorded in the year.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Four near misses between forklifts and pedestrians were recorded in the year.",
+            "id": "F12",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "control",
+            "statement": "Forklift drivers hold current licences and refresher training is given every three years.",
+            "job_group": "forklift drivers",
+            "page": 1,
+            "quote": "Forklift drivers hold current licences and refresher training is given every three years.",
+            "id": "F13",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "hazard",
+            "statement": "There is no marked pedestrian route across the loading bay.",
+            "job_group": "warehouse operatives",
+            "page": 1,
+            "quote": "There is no marked pedestrian route across the loading bay.",
+            "id": "F14",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "hazard",
+            "statement": "Packing line staff repeat the same lifting movement up to 900 times per shift.",
+            "job_group": "packing line staff",
+            "page": 2,
+            "quote": "Packing line staff repeat the same lifting movement up to 900 times per shift.",
+            "id": "F15",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "hazard",
+            "statement": "Noise in the tray-wash area was measured at 88 dB(A) over a working day.",
+            "job_group": null,
+            "page": 2,
+            "quote": "Noise in the tray-wash area was measured at 88 dB(A) over a working day.",
+            "id": "F16",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "control",
+            "statement": "Hearing protection is supplied.",
+            "job_group": "staff",
+            "page": 2,
+            "quote": "Hearing protection is supplied, but checks found it was worn by six of ten staff.",
+            "id": "F17",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "hazard",
+            "statement": "Checks found hearing protection was worn by six of ten staff.",
+            "job_group": "staff",
+            "page": 2,
+            "quote": "Hearing protection is supplied, but checks found it was worn by six of ten staff.",
+            "id": "F18",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "activity",
+            "statement": "Agency workers make up a quarter of the night shift.",
+            "job_group": "agency workers",
+            "page": 3,
+            "quote": "Agency workers make up a quarter of the night shift and receive a ten-minute induction.",
+            "id": "F19",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "control",
+            "statement": "Agency workers receive a ten-minute induction.",
+            "job_group": "agency workers",
+            "page": 3,
+            "quote": "Agency workers make up a quarter of the night shift and receive a ten-minute induction.",
+            "id": "F20",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "existing_cover",
+            "statement": "Employers' liability cover has a limit of indemnity of £10m any one occurrence.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Employers' liability: limit of indemnity £10m any one occurrence.",
+            "id": "F21",
+            "doc_id": "D3"
+          },
+          {
+            "module": "workforce",
+            "kind": "existing_cover",
+            "statement": "Employers' liability excludes labour supplied by third-party agencies unless declared, and no agency labour has been declared.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Employers' liability excludes labour supplied by third-party agencies unless declared. No agency\nlabour has been declared.",
+            "id": "F22",
+            "doc_id": "D3"
+          },
+          {
+            "module": "operations",
+            "kind": "existing_cover",
+            "statement": "Property damage cover applies to buildings, plant and stock with a sum insured of £14m.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Property damage: buildings, plant and stock, sum insured £14m.",
+            "id": "F23",
+            "doc_id": "D3"
+          },
+          {
+            "module": "operations",
+            "kind": "existing_cover",
+            "statement": "Property damage excludes deterioration of stock following a change in temperature.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Property damage excludes deterioration of stock following a change in temperature.",
+            "id": "F24",
+            "doc_id": "D3"
+          },
+          {
+            "module": "operations",
+            "kind": "existing_cover",
+            "statement": "Public and products liability cover has a limit of indemnity of £5m.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Public and products liability: limit of indemnity £5m.",
+            "id": "F25",
+            "doc_id": "D3"
+          }
+        ],
+        "rejected_facts": [],
+        "findings": [
+          {
+            "title": "Single-site production means total loss of the Leeds factory stops all output",
+            "module": "operations",
+            "job_group": null,
+            "potential_loss": "Physical damage to the only factory, with no alternative production site, interrupting supply to two supermarkets that account for most revenue; property damage to buildings, plant and stock and a prolonged loss of trading.",
+            "severity": "high",
+            "likelihood": "low",
+            "cover": "business_interruption",
+            "cover_status": "not_evidenced",
+            "rationale": "All chilled ready meal production, three shifts and 412 staff sit at one Leeds factory with no disclosed alternative or disaster site. Property damage cover is evidenced for buildings, plant and stock, but the schedule shows no business interruption or consequential loss cover, so the loss-of-trading element of a single-site event is not demonstrated. The sum insured of £14m may also need testing against current reinstatement values.",
+            "risk_fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [
+              "F23"
+            ],
+            "question": "Is business interruption cover arranged for the Leeds site, and what maximum indemnity period and sum insured apply?",
+            "id": "R1",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Chilled stock held in one cold store is exposed to temperature-related deterioration",
+            "module": "operations",
+            "job_group": null,
+            "potential_loss": "Disposal of up to £3.1m of peak chilled finished goods if the single cold store fails or rises in temperature; a refrigeration failure in March already destroyed 38 pallets.",
+            "severity": "high",
+            "likelihood": "high",
+            "cover": "stock_deterioration",
+            "cover_status": "not_evidenced",
+            "rationale": "All finished goods pass through a single cold store next to the factory and stock peaks at £3.1m, with a temperature-related disposal already recorded. The property policy includes stock, but the schedule expressly excludes deterioration of stock following a change in temperature, so the main exposure is excluded rather than covered. No alarm, temperature monitoring or maintenance contract for the refrigeration plant is disclosed.",
+            "risk_fact_ids": [
+              "F4",
+              "F5",
+              "F6"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [
+              "F23",
+              "F24"
+            ],
+            "question": "Is a separate stock deterioration or refrigeration breakdown extension in place to cover loss of chilled stock following a temperature failure?",
+            "id": "R2",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Both cooking lines depend on one steam boiler with no standby unit",
+            "module": "operations",
+            "job_group": null,
+            "potential_loss": "Sudden breakdown of the steam boiler halts both cooking lines, spoils work in progress and stops production until the boiler is repaired or replaced.",
+            "severity": "high",
+            "likelihood": "medium",
+            "cover": "machinery_breakdown",
+            "cover_status": "not_evidenced",
+            "rationale": "Both cooking lines rely on a single steam boiler and no standby unit exists, so a breakdown is a direct single point of failure for production. The insurance schedule discloses no machinery breakdown cover and no business interruption cover, and no planned maintenance or temporary boiler contingency is disclosed.",
+            "risk_fact_ids": [
+              "F7",
+              "F8"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [],
+            "question": "Is machinery breakdown cover arranged for the boiler, and what is the plan for maintaining steam supply if it fails?",
+            "id": "R3",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Customer concentration on two supermarkets leaves 70% of revenue exposed to late or non-payment",
+            "module": "operations",
+            "job_group": null,
+            "potential_loss": "Bad debt or prolonged payment delay from either of the two supermarket customers affecting around 70% of revenue, with 60-day payment terms increasing the amount outstanding at any time.",
+            "severity": "high",
+            "likelihood": "medium",
+            "cover": "trade_credit",
+            "cover_status": "not_evidenced",
+            "rationale": "Around 70% of revenue comes from two supermarket customers on 60-day terms, a concentrated receivable position. No trade credit cover is disclosed in the insurance schedule, and no credit limits, monitoring or credit control controls are evidenced.",
+            "risk_fact_ids": [
+              "F3"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [],
+            "question": "Are credit limits set and monitored for each supermarket customer, and is trade credit insurance in place for those receivables?",
+            "id": "R4",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Agency labour on the night shift is outside the declared employers' liability cover",
+            "module": "workforce",
+            "job_group": "agency workers",
+            "potential_loss": "Injury to agency workers on the night shift, where the employers' liability policy excludes third-party agency labour that has not been declared, leaving a claim to fall on the company.",
+            "severity": "high",
+            "likelihood": "medium",
+            "cover": "employers_liability",
+            "cover_status": "not_evidenced",
+            "rationale": "Agency workers form a quarter of the night shift and receive only a ten-minute induction. The employers' liability policy expressly excludes labour supplied by third-party agencies unless declared, and no agency labour has been declared, so the restriction excludes this group from the cover shown.",
+            "risk_fact_ids": [
+              "F19"
+            ],
+            "control_fact_ids": [
+              "F20"
+            ],
+            "cover_fact_ids": [
+              "F22",
+              "F21"
+            ],
+            "question": "Has agency labour been declared to the employers' liability insurer, and who provides the induction and supervision for agency workers on the night shift?",
+            "id": "R5",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Warehouse operatives share the loading bay with reversing forklifts and no marked pedestrian route",
+            "module": "workforce",
+            "job_group": "warehouse operatives",
+            "potential_loss": "Pedestrian struck by a reversing forklift in the loading bay, causing serious or fatal crush injury and an employers' liability claim against the company.",
+            "severity": "high",
+            "likelihood": "medium",
+            "cover": "employers_liability",
+            "cover_status": "evidenced",
+            "rationale": "Warehouse operatives work in the same loading bay as reversing forklift trucks and there is no marked pedestrian route, which removes the primary segregation control. Four forklift/pedestrian near misses were recorded in the year, showing the exposure is live. Driver controls are in place: current licences and three-yearly refresher training. Employers' liability cover with a £10m limit responds to employee injury.",
+            "risk_fact_ids": [
+              "F11",
+              "F12",
+              "F14"
+            ],
+            "control_fact_ids": [
+              "F13"
+            ],
+            "cover_fact_ids": [
+              "F21"
+            ],
+            "question": "What segregation measures (marked pedestrian route, barriers, signage, one-way or speed controls) are planned for the loading bay, and by when?",
+            "id": "R6",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Packing line staff repeat the same lifting movement up to 900 times per shift",
+            "module": "workforce",
+            "job_group": "packing line staff",
+            "potential_loss": "Musculoskeletal injury to packing line staff from repetitive lifting, leading to lost time, claims and potential HSE enforcement action.",
+            "severity": "medium",
+            "likelihood": "high",
+            "cover": "employers_liability",
+            "cover_status": "evidenced",
+            "rationale": "Packing line staff perform the same lifting movement up to 900 times per shift, a high-repetition manual handling exposure. No manual handling risk assessment, lifting aids or job rotation is disclosed. Employers' liability cover with a £10m limit responds to employee injury claims.",
+            "risk_fact_ids": [
+              "F15"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [
+              "F21"
+            ],
+            "question": "Has a manual handling risk assessment been completed for the packing line, and what lifting aids or task rotation are used?",
+            "id": "R7",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Tray-wash area noise at 88 dB(A) with hearing protection worn by only six of ten staff",
+            "module": "workforce",
+            "job_group": "staff",
+            "potential_loss": "Noise-induced hearing loss among tray-wash and nearby staff, leading to occupational disease claims and HSE action.",
+            "severity": "medium",
+            "likelihood": "medium",
+            "cover": "employers_liability",
+            "cover_status": "evidenced",
+            "rationale": "Noise in the tray-wash area is measured at 88 dB(A) over a working day, above the level at which hearing protection should be worn. Hearing protection is supplied but checks found it was worn by only six of ten staff, so the control is only partly effective. No engineering noise control or hearing surveillance is disclosed. Employers' liability cover with a £10m limit responds to employee injury claims.",
+            "risk_fact_ids": [
+              "F16",
+              "F18"
+            ],
+            "control_fact_ids": [
+              "F17"
+            ],
+            "cover_fact_ids": [
+              "F21"
+            ],
+            "question": "Is the tray-wash area part of a hearing conservation programme, and what engineering noise controls or hearing checks are in place beyond supplying protection?",
+            "id": "R8",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "One planning system runs orders, production planning and dispatch labels",
+            "module": "operations",
+            "job_group": null,
+            "potential_loss": "Failure, corruption or loss of access to the single planning system halting order processing, production scheduling and dispatch labelling, with interruption of deliveries and possible regulatory/labelling consequences.",
+            "severity": "medium",
+            "likelihood": "medium",
+            "cover": "cyber",
+            "cover_status": "not_evidenced",
+            "rationale": "Orders, production planning and dispatch labels all run on one planning system, so a single system outage or cyber incident affects the whole order-to-dispatch chain. The schedule shows no cyber or business interruption cover, and no backup, recovery or hosting detail is disclosed.",
+            "risk_fact_ids": [
+              "F9"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [],
+            "question": "Is the planning system hosted on site or by a third party, and what backup, recovery time and contingency process exist if it goes down?",
+            "id": "R9",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Supplier outage stopped dispatch for eleven hours",
+            "module": "operations",
+            "job_group": null,
+            "potential_loss": "Recurring or longer interruption of dispatch when a critical supplier fails, causing lost sales, contractual penalties from supermarket customers and spoiled chilled stock waiting to leave.",
+            "severity": "medium",
+            "likelihood": "medium",
+            "cover": "business_interruption",
+            "cover_status": "not_evidenced",
+            "rationale": "A supplier outage stopped dispatch for eleven hours in September, showing a live dependency in the outbound chain. The schedule shows no business interruption or contingent business interruption cover for supply failures, and the supplier and service involved are not identified.",
+            "risk_fact_ids": [
+              "F10"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [],
+            "question": "Which supplier and service caused the September outage, and what alternative supply or stock-buffer arrangement is in place for that input?",
+            "id": "R10",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          }
+        ],
+        "dropped_findings": [],
+        "missing_information": [
+          "Whether business interruption / consequential loss cover exists at all, and if so the maximum indemnity period and sum insured.",
+          "Whether any extension or separate policy covers deterioration of chilled stock after a temperature change, given the property exclusion.",
+          "Whether machinery breakdown cover is held for the steam boiler and refrigeration plant.",
+          "Whether any cyber or systems interruption cover is held for the single planning system.",
+          "A rebuild/reinstatement valuation to test whether the £14m property sum insured is adequate for the Leeds factory.",
+          "Details of the refrigeration plant: temperature monitoring, alarms, maintenance contract and out-of-hours response.",
+          "Details of the September supplier outage: supplier identity, criticality, contract terms and contingency plan.",
+          "Credit control arrangements for the two supermarket customers: credit limits, monitoring, and whether trade credit insurance is in place.",
+          "Whether agency labour has been declared to the employers' liability insurer and which party is responsible for agency worker supervision.",
+          "Whether food products liability / recall or contamination cover is held, and whether any product recalls or contamination incidents have occurred.",
+          "Full claims and incident history for the loading bay near misses, including whether HSE has been notified or taken action."
+        ],
+        "usage": {
+          "input_tokens": 5966,
+          "output_tokens": 14059,
+          "calls": 4
+        },
+        "engine": "deepseek-v4.1-flash"
+      }
+    },
+    {
+      "case": "tarn",
+      "run": 3,
+      "first_pass_quote_validity": 1.0,
+      "fact_recall": 1.0,
+      "finding_recall": 1.0,
+      "status_accuracy": 1.0,
+      "findings_returned": 5,
+      "leaks": [],
+      "missed_facts": [],
+      "missed_findings": [],
+      "wrong_status": [],
+      "usage": {
+        "input_tokens": 3259,
+        "output_tokens": 3435,
+        "calls": 3
+      },
+      "analysis": {
+        "facts": [
+          {
+            "module": "operations",
+            "kind": "existing_cover",
+            "statement": "The cover note states a goods in transit limit of £250,000 any one vehicle.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Goods in transit: limit £250,000 any one vehicle.",
+            "id": "F1",
+            "doc_id": "D1"
+          },
+          {
+            "module": "workforce",
+            "kind": "existing_cover",
+            "statement": "The employers' liability certificate expired on 31 March and renewal is awaited.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Employers' liability certificate expired on 31 March and renewal is awaited.",
+            "id": "F2",
+            "doc_id": "D1"
+          },
+          {
+            "module": "operations",
+            "kind": "activity",
+            "statement": "The company stores third-party goods in a warehouse near Hull.",
+            "job_group": null,
+            "page": 1,
+            "quote": "Tarn Freight and Storage Ltd stores third-party goods in a warehouse near Hull.",
+            "id": "F3",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "incident",
+            "statement": "Two lost-time injuries were recorded in the year, both in manual unloading.",
+            "job_group": "warehouse workers (manual unloading)",
+            "page": 1,
+            "quote": "Two lost-time injuries were recorded in the year, both in manual unloading.",
+            "id": "F4",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "activity",
+            "statement": "Drivers regularly work alone at night when collecting trailers from the docks.",
+            "job_group": "drivers",
+            "page": 1,
+            "quote": "Drivers regularly work alone at night when collecting trailers from the docks.",
+            "id": "F5",
+            "doc_id": "D2"
+          },
+          {
+            "module": "workforce",
+            "kind": "incident",
+            "statement": "An appendix table records lost-time injuries in the year as 5.",
+            "job_group": null,
+            "page": 2,
+            "quote": "Table 4: lost-time injuries in the year: 5.",
+            "id": "F6",
+            "doc_id": "D2"
+          },
+          {
+            "module": "operations",
+            "kind": "hazard",
+            "statement": "Racking inspections are overdue at the time of writing.",
+            "job_group": null,
+            "page": 2,
+            "quote": "Racking inspections are overdue at the time of writing.",
+            "id": "F7",
+            "doc_id": "D2"
+          }
+        ],
+        "rejected_facts": [],
+        "findings": [
+          {
+            "title": "Employers' liability certificate expired with renewal outstanding",
+            "module": "workforce",
+            "job_group": null,
+            "potential_loss": "Uninsured or unverified employer's liability position for all employees; an employee injury claim arising in the gap period would not be met by a current liability policy, together with any associated regulatory costs.",
+            "severity": "high",
+            "likelihood": "high",
+            "cover": "employers_liability",
+            "cover_status": "not_evidenced",
+            "rationale": "The employers' liability certificate expired on 31 March and renewal is still awaited, so no current policy is evidenced. The exposure is live because the workforce continues to face injury risk, with lost-time injuries already recorded in manual unloading. Cover_status is not_evidenced because the certificate has lapsed; this does not confirm the employer is uninsured, only that no current cover is shown in the documents supplied.",
+            "risk_fact_ids": [
+              "F4"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [
+              "F2"
+            ],
+            "question": "Has the employers' liability policy renewed, from what effective date, and does it run continuously from 31 March with no gap?",
+            "id": "R1",
+            "warnings": [
+              "Removed exposure references that did not match a verified fact."
+            ],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Manual unloading injuries to warehouse workers",
+            "module": "workforce",
+            "job_group": "warehouse workers (manual unloading)",
+            "potential_loss": "Lost-time injury, back or musculoskeletal damage and potential long-term health effects for warehouse staff, with liability claims and enforcement action.",
+            "severity": "high",
+            "likelihood": "high",
+            "cover": "employers_liability",
+            "cover_status": "unclear",
+            "rationale": "Lost-time injuries are recorded in the year, both in manual unloading, pointing to a recurring handling exposure concentrated in one job group. The injury count is inconsistent across the source: the narrative records two, while the appendix table records five for the same year, and the figures cannot both be right. Liability cover is only uncertain because the employers' liability certificate has expired with renewal awaited. No handling aids, training records or manual handling assessments are shown.",
+            "risk_fact_ids": [
+              "F4",
+              "F6"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [
+              "F2"
+            ],
+            "question": "Which figure is correct for lost-time injuries in the year, the two in the narrative or the five in the appendix table, and do they all relate to manual unloading?",
+            "id": "R2",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Overdue racking inspections in the storage warehouse",
+            "module": "operations",
+            "job_group": null,
+            "potential_loss": "Racking collapse causing injury to employees or visitors, damage to stored goods and building damage, plus consequential interruption of the storage operation.",
+            "severity": "high",
+            "likelihood": "medium",
+            "cover": "property",
+            "cover_status": "not_evidenced",
+            "rationale": "Racking inspections are overdue, so deterioration or impact damage to the racking may go undetected and lead to collapse. The warehouse holds third-party goods, which increases both injury and damage exposure. No property damage policy terms, inspection contract or racking regime is shown in the facts.",
+            "risk_fact_ids": [
+              "F7",
+              "F3"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [],
+            "question": "When were the racking inspections last carried out, what does the inspection schedule require, and is an inspection contractor appointed?",
+            "id": "R3",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Drivers working alone at night collecting trailers at the docks",
+            "module": "workforce",
+            "job_group": "drivers",
+            "potential_loss": "Injury, violence or medical emergency affecting a lone driver with no immediate assistance, and personal accident exposure while working off-site.",
+            "severity": "high",
+            "likelihood": "medium",
+            "cover": "employers_liability",
+            "cover_status": "unclear",
+            "rationale": "Drivers regularly work alone at night in a docks environment, which lengthens response time if a driver is injured, taken ill or confronted. No lone-worker policy, check-in routine, tracking or communication equipment is shown. Liability cover is uncertain only because the employers' liability certificate has expired with renewal awaited, and personal accident provision for this group is not evidenced at all.",
+            "risk_fact_ids": [
+              "F5"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [
+              "F2"
+            ],
+            "question": "What lone-worker controls are in place for night drivers, such as check-in intervals, vehicle tracking, communication devices or a monitored arrival and departure procedure?",
+            "id": "R4",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          },
+          {
+            "title": "Liability for third-party goods held in storage at the Hull warehouse",
+            "module": "operations",
+            "job_group": null,
+            "potential_loss": "Claim from a storage customer for loss, damage or deterioration of their goods in the company's custody, including fire, water, handling or theft damage.",
+            "severity": "medium",
+            "likelihood": "medium",
+            "cover": "public_liability",
+            "cover_status": "not_evidenced",
+            "rationale": "The company stores third-party goods in a warehouse near Hull, creating custody liability for goods it does not own. The goods in transit limit on the cover note responds to goods carried in a vehicle, not to goods held in storage, so bailee's liability for stored goods is not evidenced. Storage terms, customer contracts and any liability limit or exclusion for stored goods are not shown.",
+            "risk_fact_ids": [
+              "F3"
+            ],
+            "control_fact_ids": [],
+            "cover_fact_ids": [],
+            "question": "What is the value and nature of the third-party goods held at the Hull warehouse, and does the public liability cover extend to liability for goods in the company's custody?",
+            "id": "R5",
+            "warnings": [],
+            "decision": "pending",
+            "broker_note": ""
+          }
+        ],
+        "dropped_findings": [],
+        "missing_information": [
+          "Renewal effective date and continuity of the employers' liability policy following the 31 March expiry.",
+          "Reconciliation of the two recorded lost-time injuries against the appendix table figure of five for the same year.",
+          "Last racking inspection date, inspection interval and appointed inspection contractor.",
+          "Lone-worker controls for night drivers at the docks (check-in, tracking, communication).",
+          "Value and nature of third-party goods stored at the Hull warehouse, and whether storage custody liability is covered under public liability.",
+          "Public liability and property policy terms, including any bailee's liability extension or exclusion.",
+          "Manual handling risk assessments, handling aids and training records for the manual unloading group."
+        ],
+        "usage": {
+          "input_tokens": 3259,
+          "output_tokens": 3435,
+          "calls": 3
+        },
+        "engine": "deepseek-v4.1-flash"
+      }
+    }
+  ]
+}

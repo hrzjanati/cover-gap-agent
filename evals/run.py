@@ -1,17 +1,20 @@
-"""Scores the agent on the synthetic cases. Calls the Claude API and costs money.
+"""Scores the agent on the synthetic cases. Calls the configured model and costs money.
 
 uv run python evals/run.py --runs 3
 """
 
 import argparse
 import json
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
+
+from dotenv import load_dotenv
 
 from covergap.evidence import normalise
 from covergap.graph import analyse
 from covergap.ingest import read_pdf
-from covergap.llm import ClaudeLLM
+from covergap.llm import default_llm
 from covergap.schemas import Analysis, Document
 
 HERE = Path(__file__).parent
@@ -75,21 +78,25 @@ def score(gold: dict, documents: list[Document], result: Analysis) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--runs", type=int, default=1)
-    parser.add_argument("--effort", default="medium")
     args = parser.parse_args()
     gold = json.loads((HERE / "gold.json").read_text())
-    llm = ClaudeLLM(effort=args.effort)
-    rows = []
-    for run in range(1, args.runs + 1):
-        for name, target in gold.items():
-            documents = load_case(name)
-            result = analyse(documents, llm)
-            row = {"case": name, "run": run, **score(target, documents, result)}
-            rows.append({**row, "analysis": result.model_dump(mode="json")})
-            print(json.dumps(row, indent=2, ensure_ascii=False))
+    load_dotenv()
+    llm = default_llm()
+
+    def evaluate(job: tuple[int, str]) -> dict:
+        run, name = job
+        documents = load_case(name)
+        result = analyse(documents, llm)
+        row = {"case": name, "run": run, **score(gold[name], documents, result)}
+        print(json.dumps(row, indent=2, ensure_ascii=False))
+        return {**row, "analysis": result.model_dump(mode="json")}
+
+    jobs = [(run, name) for run in range(1, args.runs + 1) for name in gold]
+    with ThreadPoolExecutor(6) as pool:
+        rows = list(pool.map(evaluate, jobs))
     out = HERE / "results" / f"{datetime.now(UTC):%Y%m%d-%H%M%S}.json"
     out.parent.mkdir(exist_ok=True)
-    meta = {"model": llm.name, "effort": args.effort, "rows": rows}
+    meta = {"model": llm.name, "rows": rows}
     out.write_text(json.dumps(meta, indent=2, ensure_ascii=False))
     print(f"Saved {out}")
 

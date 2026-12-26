@@ -9,5 +9,5 @@ from run import load_case
 
 
 @pytest.fixture
-def northmoor():
-    return load_case("northmoor")
+def fennbridge():
+    return load_case("fennbridge")

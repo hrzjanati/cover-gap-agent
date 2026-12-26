@@ -10,11 +10,11 @@ OUT = Path(__file__).parent / "cases"
 MARK = "SYNTHETIC DOCUMENT - fictional company, created for testing"
 
 CASES = {
-    "northmoor/annual-report.pdf": [
+    "fennbridge/annual-report.pdf": [
         (
-            "Northmoor Foods Ltd - Annual review",
+            "Fennbridge Foods Ltd - Annual review",
             [
-                "Northmoor Foods Ltd makes chilled ready meals at a single factory in Leeds.",
+                "Fennbridge Foods Ltd makes chilled ready meals at a single factory in Leeds.",
                 "The factory runs three shifts and employs 412 people.",
                 "Around 70% of revenue comes from two supermarket customers on 60-day terms.",
             ],
@@ -36,7 +36,7 @@ CASES = {
             ],
         ),
     ],
-    "northmoor/hse-report.pdf": [
+    "fennbridge/hse-report.pdf": [
         (
             "Health and safety report",
             [
@@ -75,7 +75,7 @@ CASES = {
             ],
         ),
     ],
-    "northmoor/insurance-schedule.pdf": [
+    "fennbridge/insurance-schedule.pdf": [
         (
             "Summary of insurance",
             [

@@ -92,6 +92,7 @@ class Document(BaseModel):
     id: str
     name: str
     pages: list[Page]
+    source_url: str | None = None
 
     def page(self, number: int) -> Page | None:
         return next((p for p in self.pages if p.number == number), None)

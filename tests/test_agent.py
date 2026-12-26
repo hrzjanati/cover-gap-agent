@@ -1,12 +1,14 @@
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from run import score
 
 from covergap.evidence import check_fact, check_finding
-from covergap.graph import analyse
+from covergap.graph import analyse, split
 from covergap.ingest import IngestError, read_pdf
+from covergap.llm import AvalAILLM
 from covergap.prompts import EXTRACT_SYSTEM
 from covergap.schemas import (
     Document,
@@ -63,6 +65,10 @@ def finding(**changes):
 def test_finding_needs_verified_exposure_and_cover_needs_evidence():
     facts = {"F1": Fact(id="F1", doc_id="D1", **draft("Staff lift heavy boxes").model_dump())}
     assert "no verified evidence" in check_finding(finding(risk_fact_ids=["F99"]), facts, 1)
+    policy = draft("Staff lift heavy boxes", kind="existing_cover").model_dump()
+    expired = {"F2": Fact(id="F2", doc_id="D1", **policy)}
+    kept = check_finding(finding(risk_fact_ids=[], cover_fact_ids=["F2"]), expired, 1)
+    assert "policy wording only" in kept.warnings[0]
     checked = check_finding(finding(cover_status="evidenced", cover_fact_ids=["F1"]), facts, 1)
     assert checked.cover_status == "unclear"
     assert len(checked.warnings) == 2
@@ -90,18 +96,18 @@ def test_failed_quote_gets_one_repair_round():
     assert result.usage.calls == len(llm.prompts) == 3
 
 
-def test_sample_rejects_the_invented_quote(northmoor):
-    result = analyse(northmoor, StubLLM())
+def test_sample_rejects_the_invented_quote(fennbridge):
+    result = analyse(fennbridge, StubLLM())
     assert len(result.facts) == 12
     assert [r.fact.statement for r in result.rejected_facts] == ["The factory flooded last year."]
     assert not any(f.warnings for f in result.findings)
 
 
-def test_scorer_reports_misses_and_leaks(northmoor):
-    gold = json.loads((Path(__file__).parents[1] / "evals/gold.json").read_text())["northmoor"]
-    result = analyse(northmoor, StubLLM())
+def test_scorer_reports_misses_and_leaks(fennbridge):
+    gold = json.loads((Path(__file__).parents[1] / "evals/gold.json").read_text())["fennbridge"]
+    result = analyse(fennbridge, StubLLM())
     result.missing_information.append("Janet Example")
-    row = score(gold, northmoor, result)
+    row = score(gold, fennbridge, result)
     assert row["leaks"] == ["janet example"]
     assert row["missed_findings"] == ["repetitive lifting", "system outage", "customer default"]
     assert row["status_accuracy"] == 1.0
@@ -122,3 +128,33 @@ def test_gold_evidence_exists_in_the_documents():
 def test_non_pdf_is_refused():
     with pytest.raises(IngestError, match="not a PDF"):
         read_pdf(b"hello", "x.pdf", "D1")
+
+
+def test_avalai_retries_output_that_breaks_the_schema(monkeypatch):
+    monkeypatch.setenv("AVALAI_API_KEY", "test")
+    llm = AvalAILLM()
+    answers = ["{}", '{"facts": []}']
+
+    def create(**request):
+        assert request["response_format"]["json_schema"]["schema"]["additionalProperties"] is False
+        return SimpleNamespace(
+            usage=SimpleNamespace(prompt_tokens=10, completion_tokens=5),
+            choices=[
+                SimpleNamespace(
+                    finish_reason="stop", message=SimpleNamespace(content=answers.pop(0))
+                )
+            ],
+        )
+
+    completions = SimpleNamespace(create=create)
+    llm.client = SimpleNamespace(chat=SimpleNamespace(completions=completions))
+    result, usage = llm.structured("system", "prompt", DraftFacts)
+    assert result.facts == []
+    assert (usage.calls, usage.input_tokens) == (2, 20)
+
+
+def test_long_documents_are_split_without_losing_pages():
+    pages = [Page(number=n, text="x" * 15_000) for n in range(1, 8)]
+    parts = split(Document(id="D1", name="long.pdf", pages=pages))
+    assert len(parts) == 4
+    assert [p.number for part in parts for p in part] == list(range(1, 8))

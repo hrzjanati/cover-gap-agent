@@ -5,8 +5,10 @@ import threading
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Annotated
+from uuid import uuid4
 
 import uvicorn
+from dotenv import load_dotenv
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, PlainTextResponse
 from pydantic import BaseModel, Field
@@ -14,14 +16,15 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .graph import analyse
 from .ingest import MAX_BYTES, IngestError, read_pdf
-from .llm import ClaudeLLM, ModelError
+from .llm import ModelError, default_llm
 from .report import render
 from .schemas import Decision, Document
 from .store import Case, Store
 from .stub import StubLLM
 
 STATIC = Path(__file__).parent / "static"
-SAMPLE = Path(__file__).parents[2] / "evals" / "cases" / "northmoor"
+SAMPLE = Path(__file__).parents[2] / "evals" / "cases" / "fennbridge"
+REAL_RUN = Path(__file__).parent / "samples" / "cranswick-2026.json"
 MAX_FILES = 6
 
 
@@ -30,7 +33,7 @@ class Review(BaseModel):
     broker_note: str = Field(default="", max_length=2000)
 
 
-def create_app(store: Store | None = None, llm_factory=ClaudeLLM) -> FastAPI:
+def create_app(store: Store | None = None, llm_factory=default_llm) -> FastAPI:
     app = FastAPI(title="Cover gap agent")
     hosts = os.getenv("COVERGAP_HOSTS", "localhost,127.0.0.1,testserver").split(",")
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
@@ -96,7 +99,15 @@ def create_app(store: Store | None = None, llm_factory=ClaudeLLM) -> FastAPI:
         if not paths:
             raise HTTPException(404, "Sample files are not installed")
         documents = [read_pdf(p.read_bytes(), p.name, f"D{i}") for i, p in enumerate(paths, 1)]
-        return run("Northmoor Foods Ltd (fictional)", documents, StubLLM)
+        return run("Fennbridge Foods Ltd (fictional)", documents, StubLLM)
+
+    @app.post("/api/sample/real", status_code=201)
+    def open_real_run() -> Case:
+        """A saved model run on a public report. Page text is left out, so quotes link to the PDF."""
+        saved = Case.model_validate_json(REAL_RUN.read_text())
+        case = saved.model_copy(update={"id": uuid4().hex})
+        store.save(case)
+        return case
 
     @app.get("/api/cases/{case_id}")
     def get_case(case_id: str) -> Case:
@@ -138,4 +149,5 @@ def create_app(store: Store | None = None, llm_factory=ClaudeLLM) -> FastAPI:
 
 
 def main() -> None:
+    load_dotenv()
     uvicorn.run(create_app(), host="127.0.0.1", port=int(os.getenv("PORT", "8400")))
