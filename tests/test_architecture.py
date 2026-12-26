@@ -22,7 +22,13 @@ PACKAGES = {  # third-party packages that each layer may use
     "infrastructure": {"pydantic", "openai", "anthropic", "pypdf", "sqlite3"},
     "controllers": {"pydantic", "fastapi"},
 }
-OUTSIDE = {"sqlite3", "http", "socket", "urllib.request"}  # standard library, but still the outside
+OUTSIDE = {
+    "importlib",
+    "sqlite3",
+    "http",
+    "socket",
+    "urllib.request",
+}  # standard library, but still the outside
 
 
 def imports(source: str) -> set[str]:
@@ -42,8 +48,8 @@ def problems(source: str, app: str, layer: str) -> list[str]:
     for name in imports(source):
         package, *rest = name.split(".")
         if package == "covergap":
-            inside = rest[0] == "helpers" or (
-                rest[0] in APPS[app] and len(rest) > 1 and rest[1] in LAYERS[layer]
+            inside = rest[:1] == ["helpers"] or (
+                len(rest) > 1 and rest[0] in APPS[app] and rest[1] in LAYERS[layer]
             )
         elif any(name == o or name.startswith(f"{o}.") for o in OUTSIDE):
             inside = package in PACKAGES[layer]
@@ -84,6 +90,8 @@ def test_helpers_depend_on_nothing_here():
         "from covergap.cases.infrastructure import store",
         "from covergap.web.views import pages",
         "import covergap.other",
+        "import covergap",
+        "import importlib",
         "import httpx",
         "import sqlite3",
     ],

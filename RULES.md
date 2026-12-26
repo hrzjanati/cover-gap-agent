@@ -49,7 +49,8 @@ If a page and the code disagree, find out which is right and fix the other in th
 ## 5. Text and languages
 
 - Every text on the page comes from `locale/*.json`, in all four languages: English, Spanish, French
-  and Austrian German. No text for people inside a component.
+  and Austrian German. No text for people inside a component. Exception: text that is stored with a
+  finding, such as notes and rejection reasons, stays in English.
 - An error has a code, and each language has a text for that code.
 
 ## 6. No dead code, no duplicate code

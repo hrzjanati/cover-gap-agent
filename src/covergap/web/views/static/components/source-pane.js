@@ -3,12 +3,12 @@ import {t} from '../helpers/i18n.js';
 import {findQuote} from '../helpers/text.js';
 
 function pageText(fact, doc) {
-  const text = doc.pages.find(p => p.number === fact.page)?.text;
+  const text = doc.pages.find(p => p.number === fact.page)?.text.normalize('NFKC');
   if (text === undefined) {  // the saved public run leaves page text out
     return [el('mark', {}, fact.quote), '\n\n',
       link(t('source.open', {page: fact.page}), `${doc.source_url}#page=${fact.page}`)];
   }
-  const hit = findQuote(text, fact.quote);
+  const hit = findQuote(text, fact.quote.normalize('NFKC'));
   if (!hit) return [text];
   return [text.slice(0, hit.index), el('mark', {}, hit[0]), text.slice(hit.index + hit[0].length)];
 }

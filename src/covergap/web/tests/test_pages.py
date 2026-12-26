@@ -36,7 +36,7 @@ def test_page_has_the_basics(page):
         assert len(page.all(tag)) == 1, tag
     ids = [attrs["id"] for _, attrs in page.tags if "id" in attrs]
     assert len(ids) == len(set(ids))
-    assert {"header", "message", "progress", "screen"} == set(ids)
+    assert {"header", "message", "progress", "notice", "screen"} == set(ids)
 
 
 def test_every_file_that_the_page_names_is_served(page, client):

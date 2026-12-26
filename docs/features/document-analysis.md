@@ -10,7 +10,8 @@ Turns a company's PDFs into checked facts and findings.
 - Steps: extract, verify, repair once, assess, second look at the workforce, validate.
 - One analysis runs at a time. A second request gets status 409.
 - Uses AvalAI if `AVALAI_API_KEY` is set, otherwise the Claude API. `COVERGAP_MODEL` changes the model.
-- The fictional example uses hand-written output instead of a model.
+- The fictional example uses hand-written output instead of a model. It goes through the same steps, so
+  it also waits for a running analysis.
 
 ## Limits
 

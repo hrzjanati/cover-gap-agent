@@ -52,6 +52,8 @@ test('shows time in words', () => {
 
 test('finds a quote across line breaks, and treats it as text', () => {
   assert.equal(findQuote('The worker\u2019s\nroute (A) is', "worker's route (a)")[0], 'worker\u2019s\nroute (A)');
+  assert.equal(findQuote('at high-\nrisk \u201csites\u201d', 'high-risk "sites"')[0], 'high-\nrisk \u201csites\u201d');
+  assert.equal(findQuote('is un-\nmarked', 'unmarked')[0], 'un-\nmarked');
   assert.equal(findQuote('abc', 'a.c'), null);
 });
 

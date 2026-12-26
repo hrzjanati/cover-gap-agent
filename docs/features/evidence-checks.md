@@ -5,7 +5,8 @@ Plain code that stands between the model and the broker.
 ## Behaviour
 
 - A quote must be on the page that the model named. Line breaks, quotation marks and hyphens inside
-  words may differ, words and numbers may not.
+  words may differ, words and numbers may not. Whole words and
+  numbers only: "insured" does not match "uninsured", and "5" does not match "15".
 - A finding needs a checked fact. If only a control implies the exposure, the finding says so.
 - Cover is evidenced only if a cited policy passage names it. A general insurance statement makes it
   unclear.
@@ -22,4 +23,4 @@ Plain code that stands between the model and the broker.
 | --- | --- |
 | Checks, ranking and unused workforce facts | `analysis/services/evidence.py` |
 | Comparing text | `helpers/text.py` |
-| Tests | `analysis/tests/test_agent.py` |
+| Tests | `analysis/tests/test_agent.py`, `helpers/tests/test_text.py` |

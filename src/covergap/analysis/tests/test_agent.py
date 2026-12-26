@@ -192,6 +192,10 @@ def test_any_failure_inside_the_pdf_library_is_a_readable_error(monkeypatch):
     assert error.value.payload()["code"] == "pdf_unreadable"
 
 
+def test_half_characters_are_replaced():
+    assert pdf.clean("a\ud800b") == "a?b"
+
+
 @pytest.mark.parametrize(
     ("kind", "status", "code"),
     [

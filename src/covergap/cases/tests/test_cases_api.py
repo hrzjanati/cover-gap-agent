@@ -55,6 +55,19 @@ def test_bad_upload_and_unknown_case(client):
     assert (reply.status_code, reply.json()["code"]) == (404, "case_not_found")
 
 
+def test_an_unexpected_failure_is_reported_without_details(tmp_path):
+    def broken():
+        raise RuntimeError("secret detail")
+
+    client = TestClient(create_app(Store(str(tmp_path / "t.db")), broken))
+    pdf = (SAMPLE / "hse-report.pdf").read_bytes()
+    files = {"files": ("hse-report.pdf", pdf, "application/pdf")}
+    reply = client.post("/api/cases", data={"company": "A"}, files=files)
+    assert (reply.status_code, reply.json()["code"]) == (500, "analysis_failed")
+    assert client.get("/api/progress").json()["error"] == reply.json()
+    assert client.post("/api/cases", data={"company": "  "}, files=files).status_code == 422
+
+
 def test_delete(client):
     case_id = client.post("/api/sample").json()["id"]
     assert client.delete(f"/api/cases/{case_id}").status_code == 204

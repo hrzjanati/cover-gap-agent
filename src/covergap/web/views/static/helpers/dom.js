@@ -1,5 +1,7 @@
 /** Small DOM helpers. Text always goes in as text, never as HTML. */
 
+import {t} from './i18n.js';
+
 export const byId = id => document.getElementById(id);
 
 const present = children => children.flat().filter(child => child !== null && child !== undefined);
@@ -20,4 +22,4 @@ export const fill = (id, ...children) => byId(id).replaceChildren(...present(chi
 
 export const link = (text, href) => el('a', {href, target: '_blank', rel: 'noopener'}, text);
 
-export const labelled = (label, text) => el('p', {}, el('strong', {}, `${label}: `), text);
+export const labelled = (label, text) => el('p', {}, el('strong', {}, label, t('app.colon')), text);

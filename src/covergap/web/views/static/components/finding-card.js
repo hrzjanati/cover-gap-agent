@@ -26,8 +26,9 @@ function evidence(finding, facts, {opened, onSource}) {
 }
 
 /** Accept, Reject and the note. Returns the elements, and how to show a new decision in place. */
-function review({id, broker_note: savedNote}, onReview) {
+function review({id, broker_note: savedNote}, {onReview, onDraft}) {
   const note = el('textarea', {id: `${id}-note`, value: savedNote, maxLength: 2000, rows: 2});
+  note.oninput = () => onDraft(id, note.value);
   note.onchange = () => onReview(id, {note: note.value});
   const buttons = Object.entries({accepted: 'finding.accept', rejected: 'finding.reject'}).map(([decision, key]) =>
     chip(t(key), () => onReview(id, {decision, note: note.value}), {id: `${id}-${decision}`, value: decision}));
@@ -40,12 +41,12 @@ function review({id, broker_note: savedNote}, onReview) {
  * One finding. `show` marks a new decision without replacing the card: a card replaced while the
  * mouse is down loses the click, the focus and any note that is being written.
  */
-export function findingCard(finding, facts, {onReview, ...actions}) {
-  const {element: controls, show: showDecision} = review(finding, onReview);
+export function findingCard(finding, facts, actions) {
+  const {element: controls, show: showDecision} = review(finding, actions);
   const element = el('article', {id: finding.id},
     el('h3', {className: 'title-medium'}, finding.title),
     el('div', {className: 'tags'},
-      tag(`${t(`cover.${finding.cover}`)}: ${t(`status.${finding.cover_status}`)}`, finding.cover_status),
+      tag(t(`cover.${finding.cover}`) + t('app.colon') + t(`status.${finding.cover_status}`), finding.cover_status),
       tag(t('finding.levels', {severity: t(`level.${finding.severity}`), likelihood: t(`level.${finding.likelihood}`)})),
       finding.job_group ? tag(finding.job_group) : null),
     el('p', {}, finding.rationale),
@@ -53,7 +54,7 @@ export function findingCard(finding, facts, {onReview, ...actions}) {
     finding.broker_angle ? labelled(t('finding.angle'), finding.broker_angle) : null,
     finding.question ? el('div', {className: 'ask'}, labelled(t('finding.ask'), finding.question)) : null,
     finding.note ? small(finding.note) : null,
-    finding.warnings.map(warning => small(`${t('finding.check')}: ${warning}`)),
+    finding.warnings.map(warning => small(t('finding.check') + t('app.colon') + warning)),
     evidence(finding, facts, actions), controls);
   const show = ({decision}) => {
     element.className = `card finding ${MARK[decision]}`.trim();

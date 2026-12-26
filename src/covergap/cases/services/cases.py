@@ -1,5 +1,6 @@
 """Use cases around a case: analyse, review, sign off, delete."""
 
+import logging
 import threading
 from collections.abc import Callable
 from uuid import uuid4
@@ -12,6 +13,8 @@ from covergap.cases.models.case import Case
 from covergap.cases.services.ports import CaseStore
 from covergap.helpers.errors import AppError
 
+logger = logging.getLogger(__name__)
+
 
 class NotFoundError(AppError):
     pass
@@ -19,6 +22,10 @@ class NotFoundError(AppError):
 
 class ConflictError(AppError):
     """The request is valid, but not in the current state."""
+
+
+class AnalysisFailedError(AppError):
+    """Something unexpected. The details are in the log, not in the reply."""
 
 
 class CaseService:
@@ -43,18 +50,22 @@ class CaseService:
     ) -> Case:
         if not self.busy.acquire(blocking=False):
             raise ConflictError("analysis_running", "Another analysis is running")
-        error = AppError("analysis_failed", "The analysis failed").payload()
+        error = None
         self.progress.start()
         try:
             documents = read_documents(files, self.read_document)
             analysis = analyse(documents, make_llm(), self.progress)
             case = Case(company=company, documents=documents, analysis=analysis)
             self.store.save(case)
-            error = None
             return case
         except AppError as exc:
             error = exc.payload()
             raise
+        except Exception as exc:
+            logger.exception("Analysis failed")
+            failure = AnalysisFailedError("analysis_failed", "The analysis failed")
+            error = failure.payload()
+            raise failure from exc
         finally:
             self.progress.finish(error)
             self.busy.release()

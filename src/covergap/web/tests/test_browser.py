@@ -53,6 +53,72 @@ def test_a_click_right_after_writing_a_note_is_kept(case):
     expect(case.locator("#R2-note")).to_have_value("half written")
 
 
+def answer_analysis_later(page):
+    """Starts an upload and holds back the server's reply. Returns the held request."""
+    held = []
+    pattern = re.compile(r"/api/cases$")
+    page.route(pattern, lambda r: held.append(r) if r.request.method == "POST" else r.continue_())
+    page.fill("#company-name", "Slow Ltd")
+    page.set_input_files("#files", str(SAMPLE / "hse-report.pdf"))
+    page.click("#upload [type=submit]")
+    expect(page.locator("#progress .card")).to_be_visible()
+    return held
+
+
+def test_a_finished_analysis_does_not_take_over_the_open_case(page):
+    held = answer_analysis_later(page)
+    page.click("#example-fictional")
+    page.locator("#R1-note").press_sequentially("For Fennbridge")
+    other = page.request.post(f"{page.url}api/sample/real").json()
+    held[0].fulfill(status=201, json=other)
+    expect(page.locator("#notice")).to_contain_text("Cranswick plc")
+    expect(page.locator("#R1-note")).to_have_value("For Fennbridge")
+    with page.expect_response("**/findings/R1") as saved:
+        page.click("#notice button")
+    assert other["id"] not in saved.value.url
+    expect(page.locator("#summary h2")).to_have_text("Cranswick plc")
+    assert (
+        page.request.get(f"{page.url.split('#')[0]}api/cases/{other['id']}").json()["analysis"][
+            "findings"
+        ][0]["broker_note"]
+        == ""
+    )
+
+
+def test_the_form_works_again_after_a_failed_analysis(page):
+    held = answer_analysis_later(page)
+    page.select_option("#language", "fr")
+    expect(page.locator("#upload h2")).to_have_text("Analyser une entreprise")
+    expect(page.locator("#upload [type=submit]")).to_be_disabled()
+    held[0].fulfill(status=500, json={"detail": "x", "code": "analysis_failed", "params": {}})
+    expect(page.locator("#message")).to_contain_text("a échoué")
+    expect(page.locator("#upload [type=submit]")).to_be_enabled()
+
+
+def test_a_note_that_could_not_be_saved_is_kept(case):
+    case.route("**/findings/*", lambda route: route.abort())
+    case.fill("#R1-note", "Do not lose me")
+    case.click("#filter-people")
+    case.click("#filter-all")
+    expect(case.locator("#message")).to_contain_text("failed")
+    expect(case.locator("#R1-note")).to_have_value("Do not lose me")
+    case.unroute("**/findings/*")
+    case.click("#R1-accepted")
+    expect(case.locator("#message")).to_have_text("")
+
+
+def test_links_to_findings_stop_below_the_header(page):
+    case = page
+    case.click("#example-real")
+    expect(case.locator("#top a").first).to_be_visible()
+    case.set_viewport_size({"width": 320, "height": 800})
+    case.locator("#top a").first.click()
+    case.wait_for_timeout(700)  # smooth scrolling
+    header = case.locator("#header").bounding_box()
+    target = case.locator(case.locator("#top a").first.get_attribute("href")).bounding_box()
+    assert header["height"] <= target["y"] <= header["height"] + 60
+
+
 def test_review_sign_off_and_report(case):
     count = case.locator("#findings article").count()
     expect(case.locator("#approve")).to_be_disabled()
@@ -60,6 +126,7 @@ def test_review_sign_off_and_report(case):
         case.click(f"#R{number}-{'rejected' if number == 2 else 'accepted'}")
     expect(case.locator("#approve")).to_be_enabled()
     case.click("#approve")
+    expect(case.locator("#report")).to_be_focused()
     with case.expect_popup() as opened:
         case.click("#report")
     expect(opened.value.locator("body")).to_contain_text("# Cover review: Fennbridge")
@@ -156,13 +223,14 @@ def test_server_errors_are_translated(page, tmp_path):
     expect(page.locator("#message")).to_contain_text("broken.pdf n\u2019a pas pu")
 
 
-@pytest.mark.parametrize("width", [320, 390, 768, 1280])
+@pytest.mark.parametrize("width", [320, 390, 600, 768, 1280])
 @pytest.mark.parametrize("code", ["en", "de-AT"])
 def test_nothing_overflows(case, width, code):
     case.select_option("#language", code)
     case.set_viewport_size({"width": width, "height": 800})
     wide = "document.documentElement.scrollWidth"
     assert case.evaluate(wide) <= width
+    assert case.locator("#header").bounding_box()["height"] <= 130
     case.click("#home")
     expect(case.locator("#upload")).to_be_visible()
     assert case.evaluate(wide) <= width

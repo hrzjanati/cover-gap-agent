@@ -1,5 +1,6 @@
 {
   "app.tagline": "Points faibles, garanties concernées et page qui le prouve",
+  "app.colon": " : ",
   "app.home": "Tous les dossiers",
   "app.language": "Langue",
   "app.dark": "Utiliser le thème sombre",
@@ -23,7 +24,7 @@
   "upload.working": "Analyse en cours",
   "upload.privacy": "Le texte est envoyé au fournisseur du modèle configuré. N’envoyez que des documents que vous pouvez partager.",
   "demo.title": "Démonstration en ligne",
-  "demo.review": "Vous pouvez examiner les dossiers enregistrés, les valider et ouvrir le rapport ici. Vos décisions restent dans cet onglet et disparaissent à sa fermeture.",
+  "demo.review": "Vous pouvez examiner les dossiers enregistrés, les valider et ouvrir le rapport ici. Vos décisions restent dans cet onglet et disparaissent si vous le fermez ou le rechargez.",
   "demo.own": "Pour analyser vos propres PDF, il faut l’application complète et une clé de modèle.",
   "demo.computer": "L’exécuter sur votre ordinateur",
   "demo.codespaces": "L’exécuter dans GitHub Codespaces",
@@ -57,6 +58,8 @@
     "other": "Environ {count} minutes restantes"
   },
   "progress.elapsed": "{time} écoulées",
+  "progress.ready": "L’analyse de {name} est prête.",
+  "progress.show": "Voir le résultat",
   "progress.keepsRunning": "Vous pouvez laisser cette page ouverte ou la recharger. L’analyse continue et le résultat est enregistré.",
   "case.facts": {
     "one": "{count} fait vérifié",
@@ -135,7 +138,7 @@
   "cover.marine_cargo": "Marchandises transportées",
   "cover.trade_credit": "Assurance-crédit",
   "cover.cyber": "Cyber",
-  "cover.group_personal_accident": "Accidents corporels collective",
+  "cover.group_personal_accident": "Accidents corporels collectifs",
   "cover.other": "Autre",
   "status.evidenced": "attestée",
   "status.unclear": "incertaine",

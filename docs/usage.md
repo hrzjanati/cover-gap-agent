@@ -86,7 +86,7 @@ agreed to that.
 
 | What you see | What to do |
 | --- | --- |
-| No Claude API credentials found | No key was read. Check `.env` in the project folder, then restart |
+| No model key was found | No key was read. Check `.env` in the project folder, then restart |
 | The provider rejected the key | Check the key for missing characters |
 | Rate limited or out of credit | Wait a minute, then check the credit with the provider |
 | Could not be reached | Check that your network allows the provider's address |

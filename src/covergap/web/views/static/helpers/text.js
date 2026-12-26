@@ -12,9 +12,15 @@ export function timeLeft(seconds) {
   return t('progress.minutes', {count: Math.ceil(seconds / 60)});
 }
 
-/** Finds a quote in page text, allowing for line breaks and curly apostrophes. */
+/** Finds a quote in page text. Allows what the server allows: line breaks, hyphens and quote marks. */
 export function findQuote(text, quote) {
-  const word = part => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/['\u2018\u2019]/g, "['\u2018\u2019]");
+  const letter = char => {
+    if (/['\u2018\u2019]/.test(char)) return "['\u2018\u2019]";
+    if (/["\u201c\u201d]/.test(char)) return '["\u201c\u201d]';
+    if (/[-\u2010-\u2014]/.test(char)) return '[-\u2010-\u2014]?\\s*';
+    return char.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  };
+  const word = part => [...part].map(letter).join('(?:[-\u00ad\u2010]\\s*\\n\\s*)?');
   return text.match(new RegExp(quote.trim().split(/\s+/).map(word).join('\\s+'), 'i'));
 }
 

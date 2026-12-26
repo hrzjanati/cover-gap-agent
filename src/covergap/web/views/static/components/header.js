@@ -32,6 +32,6 @@ export function header({currentCase, onHome, onLanguage, ...actions}) {
     currentCase ? iconButton('back', t('app.home'), onHome, {id: 'home'}) : null,
     el('div', {className: 'app-title'}, el('h1', {className: 'title-large'}, 'Cover gap agent'),
       el('p', {className: 'body-medium soft tagline'}, t('app.tagline'))),
-    languageMenu(onLanguage), themeButton(),
+    themeButton(), languageMenu(onLanguage),
     currentCase ? caseAction(currentCase, actions) : null);
 }

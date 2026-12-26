@@ -10,14 +10,16 @@ One HTML page made of small components, in four languages and two themes.
 - Languages: English, Spanish, French and German as written in Austria (`de-AT`). The page starts in
   the browser's language, or in English. The choice is remembered.
 - Themes: light and dark. The page follows the system until the user chooses.
+- If an analysis finishes while another case is open, that case stays open and a message offers the
+  result.
 - Errors arrive with a code, and the page shows the text for that code.
 
 The [UI guide](../ui-guide.md) has the rules for colour, type, spacing, buttons and upload.
 
 ## Limits
 
-- Findings, quotes, notes and the report are not translated. Findings are in the language that the model
-  wrote, quotes in the language of the document, and the report in English.
+- Everything inside a finding stays as it was written: the model's text, the quotes, and the notes,
+  warnings and rejection reasons that the checks add in English. The report is in English.
 - The translations have not been checked by a native speaker.
 - Changing the language on the start page clears the upload form.
 
@@ -28,7 +30,7 @@ The [UI guide](../ui-guide.md) has the rules for colour, type, spacing, buttons 
 | Templates | `web/views/templates/base.html`, `web/views/templates/index.html` |
 | Rendering and routes | `web/views/pages.py`, `web/controllers/pages.py` |
 | State and actions | `web/views/static/app.js` |
-| Shared components | `web/views/static/components/header.js`, `web/views/static/components/button.js`, `web/views/static/components/disclosure.js` |
+| Shared components | `web/views/static/components/header.js`, `web/views/static/components/button.js`, `web/views/static/components/disclosure.js`, `web/views/static/components/result-notice.js` |
 | Helpers | `web/views/static/helpers/api.js`, `web/views/static/helpers/dom.js`, `web/views/static/helpers/i18n.js`, `web/views/static/helpers/icons.js`, `web/views/static/helpers/settings.js`, `web/views/static/helpers/text.js` |
 | Styles and first paint | `web/views/static/styles.css`, `web/views/static/theme.js` |
 | Error codes | `helpers/errors.py`, `helpers/tests/test_text.py` |

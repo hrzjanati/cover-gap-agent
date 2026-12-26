@@ -1,5 +1,6 @@
 {
   "app.tagline": "Weak points, the cover they touch and the page that proves it",
+  "app.colon": ": ",
   "app.home": "All cases",
   "app.language": "Language",
   "app.dark": "Use dark theme",
@@ -23,7 +24,7 @@
   "upload.working": "Analysing",
   "upload.privacy": "Text is sent to the configured model provider. Upload only documents you may share.",
   "demo.title": "Online demo",
-  "demo.review": "You can review the saved cases, sign off and open the report here. Your decisions stay in this tab and disappear when you close it.",
+  "demo.review": "You can review the saved cases, sign off and open the report here. Your decisions stay in this tab and disappear when you close or reload it.",
   "demo.own": "Analysing your own PDFs needs the full app and a model key.",
   "demo.computer": "Run it on your computer",
   "demo.codespaces": "Run it in GitHub Codespaces",
@@ -57,6 +58,8 @@
     "other": "About {count} minutes left"
   },
   "progress.elapsed": "{time} elapsed",
+  "progress.ready": "The analysis of {name} is ready.",
+  "progress.show": "Show result",
   "progress.keepsRunning": "You can leave this page open or reload it. The analysis keeps running and the result is saved.",
   "case.facts": {
     "one": "{count} verified fact",

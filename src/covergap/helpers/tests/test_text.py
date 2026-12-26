@@ -1,7 +1,7 @@
 import pytest
 
 from covergap.helpers.errors import AppError
-from covergap.helpers.text import label, normalise
+from covergap.helpers.text import contains, label, normalise
 
 
 def test_label():
@@ -17,10 +17,30 @@ def test_label():
         ("5-\n10 staff", "5-10 staff", True),
         ("5-10 staff", "510 staff", False),
         ("not insured", "insured", False),
+        ("high\u2010risk", "high-risk", True),
+        ("un\u00ad\nmarked", "unmarked", True),
+        ("a\u2014b", "a - b", True),
     ],
 )
 def test_normalise_ignores_typography_only(one, other, same):
     assert (normalise(one) == normalise(other)) is same
+
+
+@pytest.mark.parametrize(
+    ("page", "quote", "found"),
+    [
+        ("uninsured against flood", "insured against flood", False),
+        ("insured against floods", "insured against flood", False),
+        ("15 injuries were reported", "5 injuries were reported", False),
+        ("1,250 staff", "250 staff", False),
+        ("a rate of 0.5", "a rate of 0", False),
+        ("a total of 5.", "a total of 5", True),
+        ("our operations1 grew", "our operations", True),  # footnote mark
+        ("they said (in 2026) that", "(in 2026)", True),
+    ],
+)
+def test_a_quote_needs_whole_words_and_numbers(page, quote, found):
+    assert contains(page, quote) is found
 
 
 def test_errors_carry_a_code_for_translation():

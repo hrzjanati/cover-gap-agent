@@ -1,5 +1,6 @@
 {
   "app.tagline": "Schwachstellen, die betroffene Deckung und die Seite, die es belegt",
+  "app.colon": ": ",
   "app.home": "Alle Fälle",
   "app.language": "Sprache",
   "app.dark": "Dunkles Design verwenden",
@@ -23,7 +24,7 @@
   "upload.working": "Analyse läuft",
   "upload.privacy": "Der Text wird an den eingestellten Modellanbieter gesendet. Laden Sie nur Dokumente hoch, die Sie weitergeben dürfen.",
   "demo.title": "Online-Demo",
-  "demo.review": "Hier können Sie die gespeicherten Fälle prüfen, freigeben und den Bericht öffnen. Ihre Entscheidungen bleiben in diesem Tab und verschwinden beim Schließen.",
+  "demo.review": "Hier können Sie die gespeicherten Fälle prüfen, freigeben und den Bericht öffnen. Ihre Entscheidungen bleiben in diesem Tab und verschwinden beim Schließen oder Neuladen.",
   "demo.own": "Für eigene PDFs brauchen Sie die vollständige App und einen Modellschlüssel.",
   "demo.computer": "Auf dem eigenen Computer ausführen",
   "demo.codespaces": "In GitHub Codespaces ausführen",
@@ -57,6 +58,8 @@
     "other": "Noch etwa {count} Minuten"
   },
   "progress.elapsed": "{time} vergangen",
+  "progress.ready": "Die Analyse von {name} ist fertig.",
+  "progress.show": "Ergebnis anzeigen",
   "progress.keepsRunning": "Sie können diese Seite offen lassen oder neu laden. Die Analyse läuft weiter und das Ergebnis wird gespeichert.",
   "case.facts": {
     "one": "{count} geprüfter Fakt",

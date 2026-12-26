@@ -31,12 +31,13 @@ export function fileDrop() {
       }))));
   }
   function add(chosen) {
-    showError('');
+    const problems = [];
     for (const file of chosen) {
       const problem = fileProblem(file, files);
-      if (problem) showError(problem);
+      if (problem) problems.push(problem);
       else files.push(file);
     }
+    showError(problems.join(' '));
     draw();
   }
   const drag = active => event => {

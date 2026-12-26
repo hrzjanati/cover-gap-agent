@@ -8,6 +8,7 @@ import {findingCard} from './components/finding-card.js';
 import {findingFilters} from './components/finding-filters.js';
 import {header} from './components/header.js';
 import {progressPanel} from './components/progress-panel.js';
+import {resultNotice} from './components/result-notice.js';
 import {riskOverview} from './components/risk-overview.js';
 import {scoringNotes} from './components/scoring-notes.js';
 import {sourcePane} from './components/source-pane.js';
@@ -21,7 +22,9 @@ import {savedLanguage, saveLanguage} from './helpers/settings.js';
 
 const POLL_MS = 1000;
 const STARTING = {percent: 0, elapsed: 0, total: 0};
-const state = {currentCase: null, area: 'all', cell: null, opened: new Set(), cards: new Map(), source: null};
+const state = {currentCase: null, area: 'all', cell: null, opened: new Set(), cards: new Map(), source: null, analysing: false};
+const drafts = new Map();  // notes that are not saved yet, by case and finding
+const failed = new Set();  // drafts whose saving failed: their error stays on the page
 let watching = false;
 let queue = Promise.resolve();
 
@@ -38,7 +41,7 @@ async function act(work, button = null, busyText = '') {
     button.disabled = disabled;
     words.textContent = label;
   };
-  showMessage('');
+  if (!failed.size) showMessage('');
   setButton(true, busyText);
   try {
     await work();
@@ -66,6 +69,7 @@ function drawHeader() {
     onApprove: () => inOrder(async () => {
       state.currentCase = await api.approve(currentCase.id);
       drawHeader();
+      byId('report').focus();
     }),
   }));
 }
@@ -84,11 +88,18 @@ function shownFindings() {
 }
 
 function drawFindings() {
-  const {analysis, documents} = state.currentCase;
+  const {id: caseId, analysis, documents} = state.currentCase;
   const facts = Object.fromEntries(analysis.facts.map(f => [f.id, f]));
   const onSource = fact => state.source.show(fact, documents.find(d => d.id === fact.doc_id));
+  const actions = {
+    opened: state.opened,
+    onSource,
+    onDraft: (findingId, note) => drafts.set(`${caseId}/${findingId}`, note),
+    onReview: (findingId, change) => review(caseId, findingId, change),
+  };
+  const withDraft = f => ({...f, broker_note: drafts.get(`${caseId}/${f.id}`) ?? f.broker_note});
   const shown = shownFindings();
-  state.cards = new Map(shown.map(f => [f.id, findingCard(f, facts, {opened: state.opened, onSource, onReview: review})]));
+  state.cards = new Map(shown.map(f => [f.id, findingCard(withDraft(f), facts, actions)]));
   fill('filters', findingFilters({findings: analysis.findings, selected: state.cell ? null : state.area, onSelect: key => select(key)}));
   fill('findings', shown.length ? [...state.cards.values()].map(card => card.element) : el('p', {className: 'body-medium soft'}, t('findings.none')),
     detailLists(state.currentCase));
@@ -104,16 +115,30 @@ function select(area, cell = null) {
   });
 }
 
-/** Saves a decision, a note or both. Without a decision, the finding keeps the one it has. */
-function review(findingId, {decision, note}) {
-  const caseId = state.currentCase.id;
+/**
+ * Saves a decision, a note or both. Without a decision, the finding keeps the one it has. The case may
+ * no longer be the open one: leaving a note field to open another case still saves the note.
+ */
+function review(caseId, findingId, {decision, note}) {
+  const key = `${caseId}/${findingId}`;
+  const isOpen = () => state.currentCase?.id === caseId;
+  const find = ({analysis}) => analysis.findings.find(f => f.id === findingId);
   return inOrder(async () => {
-    const before = state.currentCase;
-    const kept = before.analysis.findings.find(f => f.id === findingId).decision;
-    const saved = await api.decide(caseId, findingId, decision ?? kept, note);
+    const before = isOpen() ? state.currentCase : await api.getCase(caseId);
+    let saved;
+    try {
+      saved = await api.decide(caseId, findingId, decision ?? find(before).decision, note);
+    } catch (error) {
+      failed.add(key);
+      throw error;
+    }
+    failed.delete(key);
+    if (drafts.get(key) === note) drafts.delete(key);
+    if (!failed.size) showMessage('');
+    if (!isOpen()) return;
     state.currentCase = saved;
     if (decision) {
-      state.cards.get(findingId)?.show(saved.analysis.findings.find(f => f.id === findingId));
+      state.cards.get(findingId)?.show(find(saved));
       drawRisk();
     }
     if (decision || before.approved_at) drawHeader();
@@ -137,7 +162,15 @@ function drawCase() {
 function openCase(currentCase) {
   Object.assign(state, {currentCase, area: 'all', cell: null, opened: new Set()});
   drawCase();
+  leavePage();
+}
+
+/** Moves to a new screen: its top, for the eyes and for a screen reader. */
+function leavePage() {
+  failed.clear();
+  fill('notice');
   scrollTo(0, 0);
+  byId('screen').focus({preventScroll: true});
 }
 
 async function openStart() {
@@ -156,6 +189,8 @@ async function openStart() {
         await openStart();
       }),
     })));
+  setAnalysing(state.analysing);
+  leavePage();
 }
 
 async function changeLanguage(code) {
@@ -166,15 +201,30 @@ async function changeLanguage(code) {
   byId('language').focus();
 }
 
+/** Blocks a second upload. The form may be redrawn meanwhile, so the state is kept here. */
+function setAnalysing(analysing) {
+  state.analysing = analysing;
+  const submit = document.querySelector('#upload [type=submit]');
+  if (submit) submit.disabled = analysing;
+}
+
+function showResult(result) {
+  if (!state.currentCase) openCase(result);
+  else fill('notice', resultNotice(result.company, () => inOrder(async () => openCase(await api.getCase(result.id)))));
+}
+
 async function analyse(button, form) {
   const job = {active: true};
+  setAnalysing(true);
   showProgress(STARTING);
   watch(job);
   await act(async () => {
     try {
-      openCase(await api.createCase(form));
+      const result = await api.createCase(form);
+      await inOrder(() => showResult(result));
     } finally {
       job.active = false;
+      setAnalysing(false);
       showProgress(null);
     }
   }, button, t('upload.working'));
@@ -185,10 +235,6 @@ async function watch(job = null) {
   if (watching) return;
   watching = true;
   let seen = false;
-  const setSubmit = disabled => {
-    const submit = document.querySelector('#upload [type=submit]');
-    if (submit) submit.disabled = disabled;
-  };
   try {
     while (!job || job.active) {
       const progress = await api.progress().catch(() => null);
@@ -196,9 +242,9 @@ async function watch(job = null) {
       if (progress?.running) {
         seen = true;
         showProgress(progress);
-        setSubmit(true);
+        setAnalysing(true);
       } else if (progress && !job) {
-        setSubmit(false);
+        setAnalysing(false);
         if (seen && !state.currentCase) await openStart();
         if (seen && progress.error) showMessage(errorText({...progress.error, message: progress.error.detail}));
         break;
@@ -207,10 +253,12 @@ async function watch(job = null) {
     }
   } finally {
     watching = false;
-    showProgress(null);
+    if (!job) showProgress(null);
   }
 }
 
+new ResizeObserver(([entry]) =>
+  document.documentElement.style.setProperty('--header-height', `${entry.target.offsetHeight}px`)).observe(byId('header'));
 await act(() => loadLanguage(pickLanguage(savedLanguage(), navigator.languages)));
 await act(openStart);
 watch();

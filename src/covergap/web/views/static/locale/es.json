@@ -1,5 +1,6 @@
 {
   "app.tagline": "Puntos débiles, la cobertura que afectan y la página que lo demuestra",
+  "app.colon": ": ",
   "app.home": "Todos los casos",
   "app.language": "Idioma",
   "app.dark": "Usar tema oscuro",
@@ -23,7 +24,7 @@
   "upload.working": "Analizando",
   "upload.privacy": "El texto se envía al proveedor del modelo configurado. Sube solo documentos que puedas compartir.",
   "demo.title": "Demostración en línea",
-  "demo.review": "Aquí puedes revisar los casos guardados, aprobarlos y abrir el informe. Tus decisiones se quedan en esta pestaña y desaparecen al cerrarla.",
+  "demo.review": "Aquí puedes revisar los casos guardados, aprobarlos y abrir el informe. Tus decisiones se quedan en esta pestaña y desaparecen al cerrarla o recargarla.",
   "demo.own": "Para analizar tus propios PDF necesitas la aplicación completa y una clave del modelo.",
   "demo.computer": "Ejecutar en tu ordenador",
   "demo.codespaces": "Ejecutar en GitHub Codespaces",
@@ -57,6 +58,8 @@
     "other": "Quedan unos {count} minutos"
   },
   "progress.elapsed": "{time} transcurridos",
+  "progress.ready": "El análisis de {name} está listo.",
+  "progress.show": "Ver resultado",
   "progress.keepsRunning": "Puedes dejar esta página abierta o recargarla. El análisis continúa y el resultado se guarda.",
   "case.facts": {
     "one": "{count} dato verificado",
@@ -135,7 +138,7 @@
   "cover.marine_cargo": "Transporte de mercancías",
   "cover.trade_credit": "Crédito comercial",
   "cover.cyber": "Ciberriesgo",
-  "cover.group_personal_accident": "Accidentes colectivo",
+  "cover.group_personal_accident": "Accidentes colectivos",
   "cover.other": "Otra",
   "status.evidenced": "acreditada",
   "status.unclear": "dudosa",

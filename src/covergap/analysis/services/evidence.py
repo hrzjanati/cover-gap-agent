@@ -12,7 +12,7 @@ from covergap.analysis.models.schemas import (
     Level,
     Module,
 )
-from covergap.helpers.text import normalise
+from covergap.helpers.text import contains, normalise
 
 MIN_QUOTE = 12
 EL_NOTE = (
@@ -33,9 +33,9 @@ def check_fact(fact: DraftFact, doc: Document) -> str | None:
     quote = normalise(fact.quote)
     if len(quote) < MIN_QUOTE:
         return "quote is too short to be evidence"
-    if quote in normalise(page.text):
+    if contains(normalise(page.text), quote):
         return None
-    elsewhere = [p.number for p in doc.pages if quote in normalise(p.text)]
+    elsewhere = [p.number for p in doc.pages if contains(normalise(p.text), quote)]
     if elsewhere:
         return f"quote is on page {elsewhere[0]}, not page {fact.page}"
     return "quote was not found in the document"

@@ -10,6 +10,11 @@ from covergap.analysis.services.ports import MAX_FILE_BYTES, DocumentError
 MAX_PAGES = 300
 
 
+def clean(text: str) -> str:
+    """A damaged font can give half characters, which cannot be saved."""
+    return text.encode("utf-8", "replace").decode()
+
+
 def _pages(data: bytes, name: str) -> list[Page]:
     reader = PdfReader(io.BytesIO(data))
     if reader.is_encrypted:
@@ -19,7 +24,8 @@ def _pages(data: bytes, name: str) -> list[Page]:
             "pdf_too_long", f"{name}: more than {MAX_PAGES} pages", name=name, limit=MAX_PAGES
         )
     return [
-        Page(number=i, text=page.extract_text() or "") for i, page in enumerate(reader.pages, 1)
+        Page(number=i, text=clean(page.extract_text() or ""))
+        for i, page in enumerate(reader.pages, 1)
     ]
 
 

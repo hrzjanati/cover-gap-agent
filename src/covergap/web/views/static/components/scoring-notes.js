@@ -15,6 +15,6 @@ export const scoringNotes = () => disclosure(t('scoring.title'), [
   el('p', {}, t('scoring.method')),
   el('p', {}, el('strong', {}, t('scoring.warning'))),
   el('ul', {}, Object.entries(STANDARDS).map(([code, [name, url]]) =>
-    el('li', {}, link(name, url), `: ${t(`standard.${code}`)}`))),
+    el('li', {}, link(name, url), t('app.colon'), t(`standard.${code}`)))),
   el('p', {}, t('scoring.limits')),
 ]);

@@ -6,17 +6,28 @@ from typing import Annotated
 
 from fastapi import APIRouter, FastAPI, File, Form, Request, UploadFile
 from fastapi.responses import JSONResponse, PlainTextResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StringConstraints
 
 from covergap.analysis.models.schemas import Decision
 from covergap.analysis.services.ports import LLM, MAX_FILE_BYTES, DocumentError, ModelError
 from covergap.cases.models.case import Case
-from covergap.cases.services.cases import CaseService, ConflictError, NotFoundError
+from covergap.cases.services.cases import (
+    AnalysisFailedError,
+    CaseService,
+    ConflictError,
+    NotFoundError,
+)
 from covergap.cases.views.report import render
 from covergap.helpers.errors import AppError
 
 MAX_FILES = 6
-STATUS = {NotFoundError: 404, ConflictError: 409, DocumentError: 422, ModelError: 502}
+STATUS = {
+    NotFoundError: 404,
+    ConflictError: 409,
+    DocumentError: 422,
+    AnalysisFailedError: 500,
+    ModelError: 502,
+}
 
 
 class Review(BaseModel):
@@ -65,7 +76,9 @@ def case_routes(service: CaseService, make_llm: Callable[[], LLM], examples: Exa
 
     @router.post("/cases", status_code=201)
     def create_case(
-        company: Annotated[str, Form(min_length=1, max_length=200)],
+        company: Annotated[
+            str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200), Form()
+        ],
         files: Annotated[list[UploadFile], File()],
     ) -> Case:
         if len(files) > MAX_FILES:

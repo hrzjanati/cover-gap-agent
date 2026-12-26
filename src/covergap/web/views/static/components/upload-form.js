@@ -5,7 +5,7 @@ import {fileDrop} from './file-drop.js';
 
 export function uploadForm({onSubmit}) {
   const drop = fileDrop();
-  const company = el('input', {id: 'company-name', name: 'company', required: true, maxLength: 200, autocomplete: 'off'});
+  const company = el('input', {id: 'company-name', name: 'company', required: true, maxLength: 200, pattern: '.*\\S.*', autocomplete: 'off'});
   const submit = event => {
     event.preventDefault();
     const files = drop.take();
